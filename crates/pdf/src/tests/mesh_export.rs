@@ -5,11 +5,11 @@
 use craft::pdf::syntax::content::{TypedIter, ops::TypedInstruction};
 use craft::pdf::syntax::object::{Name, Object};
 use craft_geom::{Rect, shapes};
-use vectorcraft_color::Color;
-use vectorcraft_doc::live::{GradientMesh, MeshAppearance};
-use vectorcraft_doc::{ColorMode, Document, Node, NodeKind};
-use vectorcraft_testkit::pdf::{PdfPage, first_extra, pdf_with};
-use vectorcraft_testkit::raster::{assert_similar, render_artboard};
+use snipevector_color::Color;
+use snipevector_doc::live::{GradientMesh, MeshAppearance};
+use snipevector_doc::{ColorMode, Document, Node, NodeKind};
+use snipevector_testkit::pdf::{PdfPage, first_extra, pdf_with};
+use snipevector_testkit::raster::{assert_similar, render_artboard};
 
 use super::import_fidelity::stream;
 use crate::*;

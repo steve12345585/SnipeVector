@@ -2,7 +2,7 @@ use std::f64::consts::PI;
 
 use craft_geom::{Anchor, AnchorKind, FillRule, PathData, SubPath};
 use kurbo::{ParamCurve, Point, Rect, Shape as _};
-use vectorcraft_pathops::*;
+use snipevector_pathops::*;
 
 const NZ: FillRule = FillRule::NonZero;
 

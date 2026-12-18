@@ -1,16 +1,16 @@
 [package]
-name = "vectorcraft-format"
+name = "snipevector-format"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft native .vectorcraft format (versioned JSON, embedded images)"
+description = "Snipe Vector native .snipevector format (versioned JSON, embedded images)"
 
 [lints]
 workspace = true
 
 [dependencies]
-vectorcraft-doc = { workspace = true }
-vectorcraft-brush = { workspace = true }
+snipevector-doc = { workspace = true }
+snipevector-brush = { workspace = true }
 craft-vectorcraft-format = { workspace = true }
 craft-gzip = { workspace = true }
 serde ={ workspace = true }
@@ -25,6 +25,6 @@ flate2 = { workspace = true }
 rustix = { workspace = true, features = ["std", "fs", "process"] }
 
 [dev-dependencies]
-vectorcraft-testkit = { workspace = true }
+snipevector-testkit = { workspace = true }
 proptest = { workspace = true }
 craft-geom = { workspace = true }

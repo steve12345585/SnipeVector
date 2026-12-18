@@ -3,8 +3,8 @@
 
 use craft_geom::{Rect, shapes};
 use serde_json::json;
-use vectorcraft_color::{Color, Paint};
-use vectorcraft_doc::{Appearance, Document, Node};
+use snipevector_color::{Color, Paint};
+use snipevector_doc::{Appearance, Document, Node};
 
 use crate::*;
 

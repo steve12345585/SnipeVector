@@ -2,10 +2,10 @@
 
 use craft_geom::Rect;
 use serde_json::json;
-use vectorcraft_color::Paint;
-use vectorcraft_doc::{Document, NodeId, NodeKind, TextObject, appearance::stroke_paint_bounds};
-use vectorcraft_testkit::fixtures::{exec, session_with};
-use vectorcraft_testkit::raster::{Image, render_view};
+use snipevector_color::Paint;
+use snipevector_doc::{Document, NodeId, NodeKind, TextObject, appearance::stroke_paint_bounds};
+use snipevector_testkit::fixtures::{exec, session_with};
+use snipevector_testkit::raster::{Image, render_view};
 
 /// Mean red and blue of the solid ink (no green: the ramp has none, the paper and anti-aliased
 /// edges do) in columns `x0..x1`.

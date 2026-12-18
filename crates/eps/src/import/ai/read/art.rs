@@ -9,10 +9,10 @@ use super::{
     Affine, AnchorKind, Appearance, AppearanceItem, Arc, BezPath, CANVAS_CENTRE, FillLayer, ImageBlob, ImageObject, Inks, Instance, LinkInfo, Node,
     NodeId, NodeKind, Obj, OpacityMask, PageBox, Paint, PathData, PathEl, Point, Reader, Rect, StrokeLayer, V, ps,
 };
-use vectorcraft_doc::PlacedDocument;
-use vectorcraft_doc::links::{hash_bytes, missing_placeholder};
-use vectorcraft_doc::placed_document::key_for;
-use vectorcraft_pdf::is_postscript;
+use snipevector_doc::PlacedDocument;
+use snipevector_doc::links::{hash_bytes, missing_placeholder};
+use snipevector_doc::placed_document::key_for;
+use snipevector_pdf::is_postscript;
 
 /// Open-check results by content and nesting depth: the remaining depth changes their warnings.
 type EpsChecks = Vec<((String, usize), Option<Vec<String>>)>;
@@ -61,7 +61,7 @@ fn readable_eps(bytes: &[u8]) -> Option<Vec<String>> {
     let Some(_reading) = ReadingEps::enter() else { return Some(vec![]) };
     #[cfg(any(test, feature = "work-count"))]
     crate::INCLUDED_EPS_READS.with(|n| n.set(n.get() + 1));
-    let warnings = vectorcraft_doc::placed_document::with_previews(|| {
+    let warnings = snipevector_doc::placed_document::with_previews(|| {
         crate::import_names(bytes, true, false, crate::NameEncoding::default()).ok().map(|r| r.warnings)
     });
     EPS_CHECKS.with_borrow_mut(|c| {
@@ -149,8 +149,8 @@ impl<'a> Reader<'a> {
             return Ok(());
         }
         let target = self.space().transform_rect_bbox(art_box);
-        let opts = vectorcraft_pdf::ImportOptions { layers: false, ..Default::default() };
-        let read = match vectorcraft_pdf::import_with_report(&pdf, &opts) {
+        let opts = snipevector_pdf::ImportOptions { layers: false, ..Default::default() };
+        let read = match snipevector_pdf::import_with_report(&pdf, &opts) {
             Ok(r) => r,
             Err(e) => {
                 self.warn(&format!("{NON_NATIVE_ART_UNREAD} ({e})"));
@@ -528,18 +528,18 @@ impl<'a> Reader<'a> {
         self.image_link = None;
         let space = self.raster.as_ref().and_then(|r| r.space.clone()).unwrap_or_default();
         let Some((m, n)) = Self::image_operands(&vals) else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         let [_, _, _, _, w, h, bits, kind, alpha, _, binary, rest @ ..] = n.as_slice() else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         // ImageMask 1: the image is transparent and takes a color (version 7 specification §8.1).
         let image_mask = rest.first() == Some(&1.0);
         let (w, h) = (*w as u64, *h as u64);
         if w == 0 || h == 0 || ![1.0, 8.0].contains(bits) {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         }
         let channels = channels(&space, *kind);
@@ -583,10 +583,10 @@ impl<'a> Reader<'a> {
         let ink = ink.map(|(paint, named)| {
             // Its colour counts toward the document's colour model, as a fill's does (Registration
             // says nothing of it).
-            let registration = matches!(&paint, Paint::Solid { swatch: Some(s), .. } if s == vectorcraft_color::swatch::REGISTRATION);
+            let registration = matches!(&paint, Paint::Solid { swatch: Some(s), .. } if s == snipevector_color::swatch::REGISTRATION);
             match paint.color().filter(|_| !registration) {
-                Some(vectorcraft_color::Color::Rgb { .. }) => self.rgb_colors += 1,
-                Some(vectorcraft_color::Color::Cmyk { .. }) => self.cmyk_colors += 1,
+                Some(snipevector_color::Color::Rgb { .. }) => self.rgb_colors += 1,
+                Some(snipevector_color::Color::Cmyk { .. }) => self.cmyk_colors += 1,
                 _ => {}
             }
             self.spots.extend(named);
@@ -645,11 +645,11 @@ impl<'a> Reader<'a> {
             craft_image_codecs::SampleType::U8,
             rgba,
         ) else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         let Some(png) = crate::import::png(&img) else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         self.add_raster(ImageBlob::new("image/png", png), None, &m, (w as u32, h as u32), None)
@@ -680,7 +680,7 @@ impl<'a> Reader<'a> {
             .ok()
             .and_then(|img| crate::import::png(&img));
         let Some(png) = written else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         self.add_raster(ImageBlob::new("image/png", png), alpha, m, (w, h), Some(paint))
@@ -691,7 +691,7 @@ impl<'a> Reader<'a> {
     fn mask_paint(&self) -> Paint {
         match &self.gs.fill {
             p @ Paint::Solid { .. } => p.clone(),
-            _ => Paint::solid(vectorcraft_color::Color::BLACK),
+            _ => Paint::solid(snipevector_color::Color::BLACK),
         }
     }
 
@@ -706,29 +706,29 @@ impl<'a> Reader<'a> {
         let path = self.image_link.take();
         let operands = Self::image_operands(&vals);
         let (Some(path), Some((m, n))) = (path, operands) else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         let (&[a, b, c, d, tx, ty], &[_, _, _, _, w, h, bits, ..]) = (m.as_slice(), n.as_slice()) else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         if !(1.0..=MAX_SIDE).contains(&w) || !(1.0..=MAX_SIDE).contains(&h) || ![1.0, 8.0].contains(&bits) {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         }
         let (w, h) = (w as u32, h as u32);
         let Some(to_doc) = self.image_space() else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         let xf = to_doc * Affine::new([a, b, c, d, tx, ty]) * FLIP;
         if !xf.as_coeffs().iter().all(|v| v.is_finite()) || xf.determinant().abs() < 1e-12 {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         }
         let Some(png) = missing_placeholder() else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         // The placeholder is all the document has of the file: what a missing link shows.
@@ -806,7 +806,7 @@ impl<'a> Reader<'a> {
             return Ok(());
         }
         let [a, b, c, d, tx, ty] = m else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         let xf = self.space() * Affine::new([*a, *b, *c, *d, *tx, *ty]) * FLIP;
@@ -823,16 +823,16 @@ impl<'a> Reader<'a> {
         // downwards, (u, -v): pixels → (u, -v) → art space. Flipping the matrix's result instead
         // gives the same place only when the image isn't rotated (b = c = 0).
         let [a, b, c, d, tx, ty] = m else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         let Some(to_doc) = self.image_space() else {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         };
         let xf = to_doc * Affine::new([*a, *b, *c, *d, *tx, *ty]) * FLIP;
         if !xf.as_coeffs().iter().all(|v| v.is_finite()) || xf.determinant().abs() < 1e-12 {
-            self.image_left_out("an image VectorCraft can't read was left out");
+            self.image_left_out("an image Snipe Vector can't read was left out");
             return Ok(());
         }
         let mask = alpha.and_then(|a| self.alpha_mask(a, w, h, xf));
@@ -1279,7 +1279,11 @@ fn eps_box(eps: &[u8]) -> Option<Rect> {
 /// Does `eps` have a native document's begin comment line, without reading that document?
 fn native_eps(eps: &[u8]) -> bool {
     eps.split(|b| *b == b'\r' || *b == b'\n')
-        .any(|line| line.strip_prefix(crate::BEGIN_DATA.as_bytes()).is_some_and(|name| name.trim_ascii() == crate::NATIVE.as_bytes()))
+        .any(|line| {
+            line.strip_prefix(crate::BEGIN_DATA.as_bytes())
+                .or_else(|| line.strip_prefix(crate::LEGACY_BEGIN_DATA.as_bytes()))
+                .is_some_and(|name| name.trim_ascii() == crate::NATIVE.as_bytes())
+        })
 }
 
 /// Does the file name at the end of `path` (`/` or `\` separators) end in `.ai` or `.ait`, any case?
@@ -1326,7 +1330,7 @@ pub(super) fn relative_path(folder: &str, name: &str) -> Option<String> {
 /// placeholder): the blob's own key and the path's. Images of other files that show the same pixels
 /// have keys of their own, and reading one file's pixels in changes that file's images only.
 fn linked_key(blob: &ImageBlob, path: &str) -> String {
-    format!("{}-{}", blob.content_key(), vectorcraft_doc::links::hash_bytes(path.as_bytes()))
+    format!("{}-{}", blob.content_key(), snipevector_doc::links::hash_bytes(path.as_bytes()))
 }
 
 pub(super) fn sane(r: Rect) -> bool {
@@ -1352,7 +1356,7 @@ pub(super) fn two(v: &str) -> Option<(f64, f64)> {
 /// A CMYK sample in RGB.
 fn cmyk_rgb([c, m, y, k]: [u8; 4]) -> [u8; 3] {
     let f = |v: u8| f32::from(v) / 255.0;
-    let rgb = vectorcraft_color::Color::cmyk(f(c), f(m), f(y), f(k)).to_rgba8(1.0);
+    let rgb = snipevector_color::Color::cmyk(f(c), f(m), f(y), f(k)).to_rgba8(1.0);
     [rgb[0], rgb[1], rgb[2]]
 }
 

@@ -1,12 +1,12 @@
 //! Object → Vector Halftone in the menus.
 
 use serde_json::json;
-use vectorcraft_engine::Session;
+use snipevector_engine::Session;
 
-use crate::{VectorcraftApp, dialogs, menus};
+use crate::{SnipeVectorApp, dialogs, menus};
 
-fn app() -> VectorcraftApp {
-    let mut app = crate::testing::windowed(VectorcraftApp::new(Session::new(), Default::default()));
+fn app() -> SnipeVectorApp {
+    let mut app = crate::testing::windowed(SnipeVectorApp::new(Session::new(), Default::default()));
     app.run("file.new", json!({"width": 200, "height": 200})).unwrap();
     app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 50, "height": 50})).unwrap();
     app

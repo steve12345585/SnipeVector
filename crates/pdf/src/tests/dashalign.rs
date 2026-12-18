@@ -2,9 +2,9 @@
 //! PDF dash array.
 
 use craft_geom::{Rect, shapes};
-use vectorcraft_color::{Color, Paint};
-use vectorcraft_doc::{Appearance, AppearanceItem, Dash, Document, Node, NodeId, StrokeLayer};
-use vectorcraft_testkit::raster::{assert_similar, render_artboard};
+use snipevector_color::{Color, Paint};
+use snipevector_doc::{Appearance, AppearanceItem, Dash, Document, Node, NodeId, StrokeLayer};
+use snipevector_testkit::raster::{assert_similar, render_artboard};
 
 use crate::tests_stroke::{line_doc, painted_boxes};
 use crate::*;

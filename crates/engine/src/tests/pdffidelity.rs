@@ -4,9 +4,9 @@
 
 use craft_geom::Rect;
 use serde_json::{Value, json};
-use vectorcraft_color::{Color, Paint};
-use vectorcraft_doc::{AppearanceItem, Document, Node};
-use vectorcraft_render::{Rendered, Renderer};
+use snipevector_color::{Color, Paint};
+use snipevector_doc::{AppearanceItem, Document, Node};
+use snipevector_render::{Rendered, Renderer};
 
 use crate::*;
 
@@ -49,7 +49,7 @@ fn assert_faithful(what: &str, s: &Session, image: bool, rough: &Document) {
     assert!(r.warnings.is_empty(), "{what}: {:?}", r.warnings);
     assert_eq!(String::from_utf8_lossy(&r.bytes).contains("/Subtype/Image"), image, "{what}: image XObject");
     let canvas = render(d);
-    let diff = mean_diff(&canvas, &render(&vectorcraft_pdf::import(&r.bytes).unwrap()));
+    let diff = mean_diff(&canvas, &render(&snipevector_pdf::import(&r.bytes).unwrap()));
     let before = mean_diff(&canvas, &render(rough));
     assert!(diff < 0.02 && diff < before / 4.0, "{what}: read back {:.2}% off (the old way {:.2}%)", diff * 100.0, before * 100.0);
 }

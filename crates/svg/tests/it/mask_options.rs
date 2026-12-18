@@ -1,13 +1,13 @@
 //! Opacity-mask options survive SVG (M3.87): exported masks list the options that differ from the
-//! defaults in `data-vectorcraft-mask`, and import restores them and the original mask art (without
+//! defaults in `data-snipevector-mask`, and import restores them and the original mask art (without
 //! the backdrop rectangle and inverting filter that draw the options in SVG).
 
 use craft_geom::{Rect, shapes};
 use craft_svg::tree::draw::resvg;
-use vectorcraft_color::{Color, Paint};
-use vectorcraft_doc::{Appearance, Document, Node, OpacityMask};
-use vectorcraft_svg::{ExportOptions, export, import_with_report};
-use vectorcraft_testkit::raster::{Image, render_artboard};
+use snipevector_color::{Color, Paint};
+use snipevector_doc::{Appearance, Document, Node, OpacityMask};
+use snipevector_svg::{ExportOptions, export, import_with_report};
+use snipevector_testkit::raster::{Image, render_artboard};
 
 /// A red square masked by white art over its left half.
 fn masked(clip: bool, invert: bool) -> Document {
@@ -37,8 +37,8 @@ fn an_inverted_unclipped_mask_round_trips() {
     {
         let s = export(&masked(clip, invert), &ExportOptions::default());
         match attr {
-            Some(a) => assert!(s.contains(&format!("data-vectorcraft-mask=\"{a}\"")), "{s}"),
-            None => assert!(!s.contains("data-vectorcraft-mask"), "{s}"),
+            Some(a) => assert!(s.contains(&format!("data-snipevector-mask=\"{a}\"")), "{s}"),
+            None => assert!(!s.contains("data-snipevector-mask"), "{s}"),
         }
         let (back, warnings) = import_with_report(&s).unwrap();
         assert!(warnings.is_empty(), "{warnings:?}");

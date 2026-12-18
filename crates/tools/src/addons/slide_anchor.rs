@@ -6,8 +6,8 @@
 
 use craft_geom::{Point, SubPath};
 use serde_json::json;
-use vectorcraft_doc::{NodeId, NodeKind};
-use vectorcraft_pathops::addons::pathtools::{slide_stops, slide_t_at};
+use snipevector_doc::{NodeId, NodeKind};
+use snipevector_pathops::addons::pathtools::{slide_stops, slide_t_at};
 
 use crate::{Action, Cursor, Mods, Overlay, PointerEvent, PointerKind, Tool, ToolContext, ToolKey};
 
@@ -131,7 +131,7 @@ mod tests {
     use super::*;
     use crate::testutil::*;
     use craft_geom::PathData;
-    use vectorcraft_doc::{Appearance, Document, Node, Selection};
+    use snipevector_doc::{Appearance, Document, Node, Selection};
 
     /// A document with an open zigzag (100, 100), (200, 100), (300, 100) and a circle-ish curve.
     fn doc_with_line() -> (Document, NodeId) {

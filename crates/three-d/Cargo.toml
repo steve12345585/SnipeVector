@@ -1,5 +1,5 @@
 [package]
-name = "vectorcraft-three-d"
+name = "snipevector-three-d"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -10,7 +10,7 @@ workspace = true
 
 [dependencies]
 craft-geom = { workspace = true }
-vectorcraft-pathops = { workspace = true }
+snipevector-pathops = { workspace = true }
 craft-pbr = { workspace = true }
 
 [dev-dependencies]

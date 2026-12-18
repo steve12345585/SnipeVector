@@ -4,8 +4,8 @@
 
 use craft_geom::PathData;
 use serde_json::{Value, json};
-use vectorcraft_doc::{Document, LiveShape, Node, NodeId, NodeKind};
-use vectorcraft_pathops::addons::pathtools as pt;
+use snipevector_doc::{Document, LiveShape, Node, NodeId, NodeKind};
+use snipevector_pathops::addons::pathtools as pt;
 
 use super::super::super::pathops::{Beside, remove_each};
 use super::super::super::{CommandSpec, bad, checked_ids_or_selection, cmd, has_selection, switch_or};

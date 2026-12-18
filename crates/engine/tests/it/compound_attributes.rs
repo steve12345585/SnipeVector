@@ -2,9 +2,9 @@
 
 use craft_geom::{Affine, FillRule, PathData};
 use serde_json::{Value, json};
-use vectorcraft_doc::{NodeId, NodeKind};
-use vectorcraft_engine::Session;
-use vectorcraft_render::{RenderOptions, Renderer};
+use snipevector_doc::{NodeId, NodeKind};
+use snipevector_engine::Session;
+use snipevector_render::{RenderOptions, Renderer};
 
 fn run(s: &mut Session, command: &str, params: Value) -> Value {
     s.execute(command, &params).unwrap()

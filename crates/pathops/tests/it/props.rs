@@ -5,7 +5,7 @@ use std::f64::consts::PI;
 use craft_geom::{FillRule, PathData, SubPath};
 use kurbo::{ParamCurve, Point, Rect, Shape as _};
 use proptest::prelude::*;
-use vectorcraft_pathops::*;
+use snipevector_pathops::*;
 
 const NZ: FillRule = FillRule::NonZero;
 

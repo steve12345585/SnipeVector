@@ -18,10 +18,10 @@ use craft::ui::pickers::Select;
 use craft::behavior::IconId;
 use egui::Ui;
 use serde_json::{Value, json};
-use vectorcraft_engine::cmd::swatchlib::DOCUMENT_SWATCHES;
+use snipevector_engine::cmd::swatchlib::DOCUMENT_SWATCHES;
 
 use super::{MODES, PALETTES, ignore_color, palette_label};
-use crate::VectorcraftApp;
+use crate::SnipeVectorApp;
 use crate::panels::{SelectionTarget, selection_target, swatches};
 
 /// Where the rows are shown.
@@ -47,13 +47,13 @@ pub(crate) struct RowsData {
 
 impl RowsData {
     /// The lists for the active document.
-    pub(crate) fn of(app: &VectorcraftApp) -> Self {
-        // PLAN: assumed `swatches::library_entries(app: &VectorcraftApp) -> Vec<Entry<String>>` (color-w10).
+    pub(crate) fn of(app: &SnipeVectorApp) -> Self {
+        // PLAN: assumed `swatches::library_entries(app: &SnipeVectorApp) -> Vec<Entry<String>>` (color-w10).
         RowsData { libraries: swatches::library_entries(app), groups: swatch_groups(app), target: None }
     }
 
     /// The lists for the active document, for rows that show the selection's settings.
-    pub(crate) fn of_selection(app: &VectorcraftApp) -> Self {
+    pub(crate) fn of_selection(app: &SnipeVectorApp) -> Self {
         RowsData { target: Some(selection_target(app)), ..Self::of(app) }
     }
 }
@@ -88,7 +88,7 @@ pub(crate) struct Sampler {
 }
 
 /// The names of the active document's colour groups.
-pub(super) fn swatch_groups(app: &VectorcraftApp) -> Vec<String> {
+pub(super) fn swatch_groups(app: &SnipeVectorApp) -> Vec<String> {
     app.session.active().map(|d| d.doc.swatch_groups.iter().map(|g| g.name.clone()).collect()).unwrap_or_default()
 }
 

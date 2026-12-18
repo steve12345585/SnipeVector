@@ -493,7 +493,7 @@ pub(super) fn material(outline: &[(Rect, craft_geom::SubPath)], cell: Rect) -> O
     );
     let rule = FillRule::NonZero;
     let part =
-        vectorcraft_pathops::try_boolean(&r, rule, &near, rule, vectorcraft_pathops::BoolOp::Intersect, vectorcraft_pathops::DEFAULT_PRECISION)
+        snipevector_pathops::try_boolean(&r, rule, &near, rule, snipevector_pathops::BoolOp::Intersect, snipevector_pathops::DEFAULT_PRECISION)
             .ok()?;
     rings(&part, rule, cell.width(), MAX_PLANE_POINTS).ok()
 }

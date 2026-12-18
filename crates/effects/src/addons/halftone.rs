@@ -18,9 +18,9 @@ use std::sync::{Arc, OnceLock};
 use craft_geom::hit::fill_contains;
 use craft_geom::{Affine, BezPath, CubicBez, FillRule, PathData, Point, Rect, shapes};
 use serde_json::{Value, json};
-use vectorcraft_doc::color::{BlendMode, Color, Paint};
-use vectorcraft_doc::{Appearance, Document, Node, NodeId};
-use vectorcraft_pathops::{self as po, BoolOp};
+use snipevector_doc::color::{BlendMode, Color, Paint};
+use snipevector_doc::{Appearance, Document, Node, NodeId};
+use snipevector_pathops::{self as po, BoolOp};
 
 use crate::catalog::{EffectInfo, Lengths};
 use crate::util::{flag, num, text};
@@ -843,7 +843,7 @@ mod tests {
     use super::*;
     use craft_geom::Shape;
     use craft_geom::kurbo::PathEl;
-    use vectorcraft_doc::Effect;
+    use snipevector_doc::Effect;
 
     /// A black square's samples: `side` points of black from (10, 10), white around it.
     fn black_square(side: f64, h: &Halftone) -> (Samples, Rect) {

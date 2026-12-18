@@ -1,9 +1,9 @@
 [package]
-name = "vectorcraft-pathops"
+name = "snipevector-pathops"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "VectorCraft path operations: booleans (Pathfinder), shape builder regions, offset, outline stroke, simplify"
+description = "Snipe Vector path operations: booleans (Pathfinder), shape builder regions, offset, outline stroke, simplify"
 
 [lints]
 workspace = true
@@ -15,5 +15,5 @@ thiserror = { workspace = true }
 linesweeper = { workspace = true }
 
 [dev-dependencies]
-vectorcraft-testkit = { workspace = true }
+snipevector-testkit = { workspace = true }
 proptest = { workspace = true }

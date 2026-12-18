@@ -22,16 +22,16 @@ use craft::ui::runtime::env::Label;
 use craft::ui::style::{ComponentStyle, DataColor, StyleColor, StyleCx};
 use craft_geom::{BezPath, Point, Rect};
 use egui::{Color32, Pos2, Response, Vec2};
-use vectorcraft_doc::{Node, NodeId, NodeKind};
-use vectorcraft_engine::DocState;
-use vectorcraft_pdf::TilingPage;
-use vectorcraft_tools::Overlay;
+use snipevector_doc::{Node, NodeId, NodeKind};
+use snipevector_engine::DocState;
+use snipevector_pdf::TilingPage;
+use snipevector_tools::Overlay;
 
 use super::BodyKind;
 use super::artboards;
 use super::grid::pref_color;
 use super::outline::OVERLAY_MAX_ANCHORS;
-use crate::VectorcraftApp;
+use crate::SnipeVectorApp;
 use crate::doc_windows::Win;
 
 #[cfg(test)]
@@ -77,7 +77,7 @@ const MISSING_BADGE_TEXT: f32 = 11.0;
 /// hyphenation exceptions change.
 #[derive(Default)]
 pub struct HiddenChars {
-    /// The fonts' generation ([`vectorcraft_text::FontDb::generation`]) and the hyphenation
+    /// The fonts' generation ([`snipevector_text::FontDb::generation`]) and the hyphenation
     /// exceptions the marks were laid out with.
     pub(super) inputs: (u64, String),
     /// Each text object shown, by id: the node it was laid out from and its marks in document space.
@@ -88,11 +88,11 @@ pub struct HiddenChars {
 /// changes, all type is checked again.
 #[derive(Clone, Debug, PartialEq)]
 pub(super) struct SpellingInputs {
-    /// The fonts' generation ([`vectorcraft_text::FontDb::generation`]).
+    /// The fonts' generation ([`snipevector_text::FontDb::generation`]).
     fonts: u64,
     /// The hyphenation exceptions, which move line breaks.
     hyphenation: String,
-    /// The custom dictionary's generation ([`vectorcraft_engine::cmd::spelling::dictionary_generation`]).
+    /// The custom dictionary's generation ([`snipevector_engine::cmd::spelling::dictionary_generation`]).
     dictionary: u64,
     /// The document the lines are of.
     doc: u64,
@@ -169,7 +169,7 @@ pub(crate) struct Marks {
 }
 
 /// Drops the hidden-character and spelling memos and the text nodes they hold.
-pub(crate) fn release_text_marks(app: &mut VectorcraftApp) {
+pub(crate) fn release_text_marks(app: &mut SnipeVectorApp) {
     app.canvas.hidden_chars.marks.clear();
     app.canvas.spelling = SpellingMarks::default();
     app.canvas.text_nodes = TextNodes::default();
@@ -177,13 +177,13 @@ pub(crate) fn release_text_marks(app: &mut VectorcraftApp) {
 
 /// The marks of one canvas pass over `view`. The memos of [`crate::CanvasCache`] are kept while their
 /// gate is on and dropped, with the text nodes they hold, when it is off.
-pub(crate) fn marks_of(app: &mut VectorcraftApp, view: &CanvasView) -> Marks {
+pub(crate) fn marks_of(app: &mut SnipeVectorApp, view: &CanvasView) -> Marks {
     let mut m = Marks { original: original_band(app), ..Marks::default() };
     let revolve_edit = super::revolve_editing(app);
     let edges = app.ui.view.edges && !revolve_edit;
     let hidden_gate = edges && app.ui.view.hidden_chars;
     let spelling_gate = app.ui.view.auto_spell_check && !revolve_edit;
-    let inside_gate = edges && app.session.draw_mode == vectorcraft_engine::DrawMode::Inside;
+    let inside_gate = edges && app.session.draw_mode == snipevector_engine::DrawMode::Inside;
     let tiling_gate = app.session.active().is_some_and(|d| d.print_tiling) || app.session.tool_id() == "printTiling";
     let slices_gate = !app.session.slices_hidden();
     if !hidden_gate {
@@ -231,7 +231,7 @@ pub(crate) fn marks_of(app: &mut VectorcraftApp, view: &CanvasView) -> Marks {
     }
     if tiling_gate {
         // Settings that can't print have no pages to show.
-        let pages = cached(&mut app.canvas.print_tiling, key, || vectorcraft_engine::cmd::printtiling::pages(&st.doc).unwrap_or_default());
+        let pages = cached(&mut app.canvas.print_tiling, key, || snipevector_engine::cmd::printtiling::pages(&st.doc).unwrap_or_default());
         m.tiles = tiles_of(&pages, view);
         for page in pages.iter() {
             let boxes = if page.printed { &mut m.tile_boxes } else { &mut m.tile_boxes_dim };
@@ -245,9 +245,9 @@ pub(crate) fn marks_of(app: &mut VectorcraftApp, view: &CanvasView) -> Marks {
         m.slice_numbers = prefs.show_slice_numbers;
         for a in layout.iter() {
             let origin = match a.source {
-                vectorcraft_doc::SliceSource::User => SliceOrigin::User,
-                vectorcraft_doc::SliceSource::Object => SliceOrigin::Layer,
-                vectorcraft_doc::SliceSource::Auto => SliceOrigin::Auto,
+                snipevector_doc::SliceSource::User => SliceOrigin::User,
+                snipevector_doc::SliceSource::Object => SliceOrigin::Layer,
+                snipevector_doc::SliceSource::Auto => SliceOrigin::Auto,
             };
             // PLAN: `SliceItem::id` is `Option<u32>`; a stored slice's node id is `NodeId(u64)`.
             m.slices.push(SliceItem::new(a.number, a.id.and_then(|id| u32::try_from(id.0).ok()), a.rect, origin));
@@ -261,7 +261,7 @@ pub(crate) fn marks_of(app: &mut VectorcraftApp, view: &CanvasView) -> Marks {
 
 /// Puts the marks of one pass on the canvas body of `space`, over the art and under the tool's
 /// widgets. Nothing shows in Presentation Mode. The marks follow the active document in every body.
-pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui, space: &CanvasSpace, _win: Win, _kind: BodyKind) {
+pub(crate) fn show(app: &mut SnipeVectorApp, ui: &mut egui::Ui, space: &CanvasSpace, _win: Win, _kind: BodyKind) {
     if app.ui.screen_mode == 3 {
         return;
     }
@@ -345,7 +345,7 @@ fn collect_hidden(texts: &[Arc<Node>], view: &CanvasView, kept: &mut HiddenChars
     let mut last = std::mem::take(&mut kept.marks);
     // The inputs are read before any layout: when fonts load during this pass, the next pass lays
     // all type out again.
-    let inputs = (vectorcraft_text::FontDb::global().generation(), vectorcraft_text::hyphenation_exceptions());
+    let inputs = (snipevector_text::FontDb::global().generation(), snipevector_text::hyphenation_exceptions());
     if kept.inputs != inputs {
         last.clear();
         kept.inputs = inputs;
@@ -369,9 +369,9 @@ fn collect_hidden(texts: &[Arc<Node>], view: &CanvasView, kept: &mut HiddenChars
 fn collect_spelling(st: &DocState, texts: &[Arc<Node>], view: &CanvasView, kept: &mut SpellingMarks, out: &mut Vec<(Point, Point)>) {
     let mut last = std::mem::take(&mut kept.lines);
     let inputs = SpellingInputs {
-        fonts: vectorcraft_text::FontDb::global().generation(),
-        hyphenation: vectorcraft_text::hyphenation_exceptions(),
-        dictionary: vectorcraft_engine::cmd::spelling::dictionary_generation(),
+        fonts: snipevector_text::FontDb::global().generation(),
+        hyphenation: snipevector_text::hyphenation_exceptions(),
+        dictionary: snipevector_engine::cmd::spelling::dictionary_generation(),
         doc: st.uid,
         // Ignore All only adds words while the document is open.
         ignored: st.spelling_ignored.len(),
@@ -415,7 +415,7 @@ pub(crate) fn inside_arms(view: &CanvasView, bounds: Rect) -> Vec<[Pos2; 2]> {
 
 /// Simplify's Show Original Path: the paths its preview ran on, as they were before it, with their
 /// layers' colours. Nothing when they have more than [`OVERLAY_MAX_ANCHORS`] anchor points.
-fn original_band(app: &VectorcraftApp) -> Vec<(BezPath, [u8; 3])> {
+fn original_band(app: &SnipeVectorApp) -> Vec<(BezPath, [u8; 3])> {
     let paths = crate::dialogs::path_ops::original_paths(app);
     let Some(st) = app.session.active().filter(|_| paths.iter().map(|(_, path)| path.anchor_count()).sum::<usize>() <= OVERLAY_MAX_ANCHORS) else {
         return vec![];
@@ -463,8 +463,8 @@ impl HiddenMarks {
     /// after the lines that end a paragraph or the story. Type on a path has the marks over its
     /// characters, ¶ and the break mark at its breaks, and # after its last character when the path
     /// holds all of the text.
-    pub(crate) fn of(tx: &vectorcraft_doc::TextObject) -> Vec<PlacedMark> {
-        let lay = vectorcraft_text::layout(vectorcraft_text::FontDb::global(), tx);
+    pub(crate) fn of(tx: &snipevector_doc::TextObject) -> Vec<PlacedMark> {
+        let lay = snipevector_text::layout(snipevector_text::FontDb::global(), tx);
         let text = tx.plain_text();
         // The ascent of the line holding `byte`, which sizes the mark.
         let ascent = |byte: usize| lay.lines.iter().find(|l| (l.start..l.end).contains(&byte)).or(lay.lines.first()).map_or(0.0, |l| l.ascent);
@@ -711,7 +711,7 @@ pub(crate) fn wave(a: Pos2, b: Pos2) -> Vec<Pos2> {
 /// eye) on the type or on one of its fills or strokes, as the helpx page says "Auto spell check
 /// isn't available for text with effects applied".
 fn auto_spell_checks(n: &Node) -> bool {
-    let shown = |fx: &[vectorcraft_doc::Effect]| fx.iter().any(|e| e.visible);
+    let shown = |fx: &[snipevector_doc::Effect]| fx.iter().any(|e| e.visible);
     !shown(&n.appearance.effects) && !n.appearance.items.iter().any(|i| shown(i.effects()))
 }
 
@@ -719,14 +719,14 @@ fn auto_spell_checks(n: &Node) -> bool {
 /// object whose glyphs `p` is on, when that object isn't locked and Auto Spell Check marks it and
 /// its word at `p` is one it underlines, with what its language's dictionary suggests instead. For the context menu's suggestions, Ignore All and Add
 /// to Dictionary ([Check and correct spelling](https://helpx.adobe.com/illustrator/desktop/design-with-text/edit-format-text/check-and-correct-spelling.html)).
-pub(crate) fn misspelled_word_at(app: &mut VectorcraftApp, p: Point) -> Option<crate::state::ContextSpelling> {
+pub(crate) fn misspelled_word_at(app: &mut SnipeVectorApp, p: Point) -> Option<crate::state::ContextSpelling> {
     let st = app.session.active()?;
     // The topmost type whose glyphs `p` is on, and whether it or a layer or group holding it is
     // locked: a word under other type isn't the one right-clicked, whether that type's word there
     // is right or not.
     let mut top: Option<(NodeId, bool)> = None;
     // Back to front as drawn at `p`: an Intertwine group's members by their tier there, those of
-    // one tier in their stacking order ([`vectorcraft_doc::intertwine`]).
+    // one tier in their stacking order ([`snipevector_doc::intertwine`]).
     fn walk_at(nodes: &[Arc<Node>], p: Point, locked: bool, f: &mut impl FnMut(&Node, bool)) {
         for n in nodes.iter().filter(|n| n.visible) {
             let locked = locked || n.locked;
@@ -734,7 +734,7 @@ pub(crate) fn misspelled_word_at(app: &mut VectorcraftApp, p: Point) -> Option<c
             let Some(children) = n.children() else { continue };
             if matches!(n.kind, NodeKind::Intertwine { .. }) {
                 let mut drawn = children.to_vec();
-                drawn.sort_by_key(|c| vectorcraft_doc::intertwine::tier_at(c, p));
+                drawn.sort_by_key(|c| snipevector_doc::intertwine::tier_at(c, p));
                 walk_at(&drawn, p, locked, f);
             } else {
                 walk_at(children, p, locked, f);
@@ -747,8 +747,8 @@ pub(crate) fn misspelled_word_at(app: &mut VectorcraftApp, p: Point) -> Option<c
         if n.geometric_bounds().is_none_or(|b| !b.contains(p)) {
             return;
         }
-        let lay = vectorcraft_text::layout(vectorcraft_text::FontDb::global(), tx);
-        let on = vectorcraft_text::selection_quads(&lay, 0, tx.plain_text().len()).iter().any(|q| in_quad(q.map(|c| tx.xf * c), p));
+        let lay = snipevector_text::layout(snipevector_text::FontDb::global(), tx);
+        let on = snipevector_text::selection_quads(&lay, 0, tx.plain_text().len()).iter().any(|q| in_quad(q.map(|c| tx.xf * c), p));
         if on {
             top = Some((n.id, locked));
         }
@@ -759,11 +759,11 @@ pub(crate) fn misspelled_word_at(app: &mut VectorcraftApp, p: Point) -> Option<c
     if locked || !auto_spell_checks(n) {
         return None;
     }
-    let (words, _) = vectorcraft_engine::cmd::spelling::misspellings(tx, &st.spelling_ignored, MAX_UNDERLINED);
-    let lay = vectorcraft_text::layout(vectorcraft_text::FontDb::global(), tx);
+    let (words, _) = snipevector_engine::cmd::spelling::misspellings(tx, &st.spelling_ignored, MAX_UNDERLINED);
+    let lay = snipevector_text::layout(snipevector_text::FontDb::global(), tx);
     let w = words
         .into_iter()
-        .find(|w| vectorcraft_text::selection_quads(&lay, w.range.start, w.range.end).iter().any(|q| in_quad(q.map(|c| tx.xf * c), p)))?;
+        .find(|w| snipevector_text::selection_quads(&lay, w.range.start, w.range.end).iter().any(|q| in_quad(q.map(|c| tx.xf * c), p)))?;
     let word = tx.plain_text().get(w.range.clone())?.to_string();
     let uid = st.uid;
     let suggestions = app
@@ -788,15 +788,15 @@ fn in_quad(q: [Point; 4], p: Point) -> bool {
 
 /// The document-space segments under the unknown words of `tx`: for each word, the bottom edge of
 /// each piece of it on a line, from the start of the line to its end.
-fn underlines(tx: &vectorcraft_doc::TextObject, ignored: &std::collections::BTreeSet<String>) -> Vec<(Point, Point)> {
-    let (words, _) = vectorcraft_engine::cmd::spelling::misspellings(tx, ignored, MAX_UNDERLINED);
+fn underlines(tx: &snipevector_doc::TextObject, ignored: &std::collections::BTreeSet<String>) -> Vec<(Point, Point)> {
+    let (words, _) = snipevector_engine::cmd::spelling::misspellings(tx, ignored, MAX_UNDERLINED);
     if words.is_empty() {
         return vec![];
     }
-    let lay = vectorcraft_text::layout(vectorcraft_text::FontDb::global(), tx);
+    let lay = snipevector_text::layout(snipevector_text::FontDb::global(), tx);
     words
         .iter()
-        .flat_map(|w| vectorcraft_text::selection_quads(&lay, w.range.start, w.range.end))
+        .flat_map(|w| snipevector_text::selection_quads(&lay, w.range.start, w.range.end))
         // Clockwise from the top left: q[3] and q[2] are the bottom left and right.
         .map(|q| (tx.xf * q[3], tx.xf * q[2]))
         .collect()
@@ -804,14 +804,14 @@ fn underlines(tx: &vectorcraft_doc::TextObject, ignored: &std::collections::BTre
 
 /// View › Show Text Threads: for each thread with a selected frame, a line in its first frame's
 /// layer colour from each frame's out port to the next frame's in port, both showing the arrow of a
-/// threaded port, where the tools draw the ports of selected type ([`vectorcraft_tools::text`]).
-/// Only frames with ports ([`vectorcraft_tools::text::ported`]) are joined: a link to or from a
+/// threaded port, where the tools draw the ports of selected type ([`snipevector_tools::text`]).
+/// Only frames with ports ([`snipevector_tools::text::ported`]) are joined: a link to or from a
 /// frame in perspective, which has none, gets no line. With more than
-/// [`vectorcraft_tools::text::PORTS_MAX`] such frames selected the tools draw no ports, and only
+/// [`snipevector_tools::text::PORTS_MAX`] such frames selected the tools draw no ports, and only
 /// the lines are drawn here. `zoom`: screen pixels to the document unit.
-pub(in crate::canvas) fn thread_overlays(app: &VectorcraftApp, zoom: f64) -> Vec<Overlay> {
+pub(in crate::canvas) fn thread_overlays(app: &SnipeVectorApp, zoom: f64) -> Vec<Overlay> {
     use std::collections::HashSet;
-    use vectorcraft_tools::text::{Port, PortState, port_centre, ported, ports_shown, push_port};
+    use snipevector_tools::text::{Port, PortState, port_centre, ported, ports_shown, push_port};
     let Some(st) = app.session.active() else { return vec![] };
     let px = 1.0 / zoom.max(1e-9);
     let boxes = ports_shown(&st.doc, &st.selection.objects);
@@ -859,7 +859,7 @@ pub(in crate::canvas) fn thread_overlays(app: &VectorcraftApp, zoom: f64) -> Vec
 
 /// View → Show Live Paint Gaps: the gaps of the selected Live Paint groups in each group's Gap
 /// Preview Color ([`crate::dialogs::live_paint_gaps::selected_gaps`]). Cached per revision.
-pub(in crate::canvas) fn live_paint_gap_overlays(app: &mut VectorcraftApp) -> Vec<Overlay> {
+pub(in crate::canvas) fn live_paint_gap_overlays(app: &mut SnipeVectorApp) -> Vec<Overlay> {
     let Some(st) = app.session.active() else { return vec![] };
     let key = (st.uid, st.revision);
     let gaps = match &app.canvas.live_paint_gaps {
@@ -876,7 +876,7 @@ pub(in crate::canvas) fn live_paint_gap_overlays(app: &mut VectorcraftApp) -> Ve
 /// Teeth View → Show Curvature Comb draws on each segment.
 const COMB_SAMPLES: usize = 16;
 /// The comb's length at zoom 1, in screen points squared: a curve that bends with a radius of
-/// 100 screen points has teeth 20 screen points long at any zoom. VectorCraft's own value.
+/// 100 screen points has teeth 20 screen points long at any zoom. Snipe Vector's own value.
 const COMB_SCALE: f64 = 2000.0;
 
 /// View → Show Curvature Comb: on each selected path, and each path of a selected compound path, a
@@ -884,7 +884,7 @@ const COMB_SCALE: f64 = 2000.0;
 /// and a line through the teeth's tips, in the path's layer color. At most
 /// [`craft_geom::curvature::MAX_COMB_TEETH`] teeth in all, shared among the subpaths by their
 /// number of segments, so a large selection gets fewer teeth everywhere.
-pub(in crate::canvas) fn curvature_comb_overlays(app: &VectorcraftApp, zoom: f64) -> Vec<Overlay> {
+pub(in crate::canvas) fn curvature_comb_overlays(app: &SnipeVectorApp, zoom: f64) -> Vec<Overlay> {
     use craft_geom::curvature::{MAX_COMB_TEETH, comb_closes, curvature_comb};
     let Some(st) = app.session.active() else { return vec![] };
     if !(zoom.is_finite() && zoom > 0.0) {

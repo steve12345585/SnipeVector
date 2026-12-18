@@ -11,9 +11,9 @@
 //! composite is drawn through.
 
 use craft_geom::{Affine, Rect};
-use vectorcraft_color::cms::PROCESS_PLATES;
-use vectorcraft_doc::separated::{InkPlate, MAX_NAME, MAX_PLATES, MAX_SAMPLES, Separated};
-use vectorcraft_doc::{Document, Node, NodeKind};
+use snipevector_color::cms::PROCESS_PLATES;
+use snipevector_doc::separated::{InkPlate, MAX_NAME, MAX_PLATES, MAX_SAMPLES, Separated};
+use snipevector_doc::{Document, Node, NodeKind};
 
 /// Where a plate's program is.
 #[derive(Clone, Debug, PartialEq)]
@@ -420,7 +420,7 @@ fn plate_image(eps: &[u8]) -> Result<PlateImage, String> {
         }
         NodeKind::Path { clipping: true, .. } | NodeKind::Layer { .. } | NodeKind::Group { .. } | NodeKind::RulerGuide { .. } => {}
         NodeKind::Path { .. } | NodeKind::Compound { .. } => {
-            art |= n.visible && n.appearance.items.iter().any(|i| i.visible() && !matches!(i.paint(), vectorcraft_color::Paint::None))
+            art |= n.visible && n.appearance.items.iter().any(|i| i.visible() && !matches!(i.paint(), snipevector_color::Paint::None))
         }
         _ => art |= n.visible,
     });
@@ -473,14 +473,14 @@ fn first_clip(d: &Document) -> Option<Node> {
     // The clipping paths together clip to where they overlap.
     for outer in clips.iter().rev() {
         if let (NodeKind::Path { path: o, rule: or, .. }, NodeKind::Path { path, rule, .. }) = (&outer.kind, &mut innermost.kind) {
-            *path = vectorcraft_pathops::boolean(path, *rule, o, *or, vectorcraft_pathops::BoolOp::Intersect);
+            *path = snipevector_pathops::boolean(path, *rule, o, *or, snipevector_pathops::BoolOp::Intersect);
             *rule = craft_geom::FillRule::NonZero;
         }
     }
     // An even-odd clipping path is kept as the same area under the nonzero rule, the rule of the
     // clip groups the Links commands make and match again.
     if let NodeKind::Path { path, rule: rule @ craft_geom::FillRule::EvenOdd, .. } = &mut innermost.kind
-        && let Ok(nonzero) = vectorcraft_pathops::try_boolean_n(&[(&*path, craft_geom::FillRule::EvenOdd)], |inside| !inside.is_empty())
+        && let Ok(nonzero) = snipevector_pathops::try_boolean_n(&[(&*path, craft_geom::FillRule::EvenOdd)], |inside| !inside.is_empty())
     {
         (*path, *rule) = (nonzero, craft_geom::FillRule::NonZero);
     }

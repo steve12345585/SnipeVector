@@ -15,10 +15,10 @@ use craft::layers::ui::tree::{
 use craft::ui::contract::{Entry, PlainData, ReorderMove};
 use craft::ui::list::LabelUnderline;
 use craft::ui::style::DataColor;
-use vectorcraft_doc::Guide;
-use vectorcraft_engine::{DocState, OpenRows};
+use snipevector_doc::Guide;
+use snipevector_engine::{DocState, OpenRows};
 
-use super::{Arc, Color32, Document, LiveShape, Node, NodeId, NodeKind, PanelOptions, Value, VectorcraftApp};
+use super::{Arc, Color32, Document, LiveShape, Node, NodeId, NodeKind, PanelOptions, Value, SnipeVectorApp};
 
 /// The name painted for a row in `lang`: a generated `<Kind>` name is translated, anything else is
 /// user data (an unnamed text object shows its text, which can look like `<Path>`; only an empty
@@ -33,7 +33,7 @@ pub(super) fn painted_name(n: &Node, name: &str, lang: crate::i18n::Lang) -> Str
 
 /// The name the panel shows for `n` in `lang`: its XML ID while Identify Objects By is XML ID,
 /// otherwise [`painted_name`].
-pub(crate) fn shown_name(app: &VectorcraftApp, n: &Node, lang: crate::i18n::Lang) -> String {
+pub(crate) fn shown_name(app: &SnipeVectorApp, n: &Node, lang: crate::i18n::Lang) -> String {
     listed_name(n, by_xml_id(app), lang)
 }
 
@@ -44,7 +44,7 @@ const HORIZONTAL_GUIDE_ICON: &str = "dc-guide-horizontal";
 const VERTICAL_GUIDE_ICON: &str = "dc-guide-vertical";
 
 /// Whether Identify Objects By is XML ID.
-fn by_xml_id(app: &VectorcraftApp) -> bool {
+fn by_xml_id(app: &SnipeVectorApp) -> bool {
     app.session.prefs.identify_objects_by == "xmlId"
 }
 
@@ -220,7 +220,7 @@ pub(super) struct DocLayers<'a> {
 
 impl<'a> DocLayers<'a> {
     /// The rows of `st`, the document `app` shows, listed now.
-    pub(super) fn new(app: &VectorcraftApp, st: &'a DocState) -> Self {
+    pub(super) fn new(app: &SnipeVectorApp, st: &'a DocState) -> Self {
         Self { st, rows: Cow::Owned(LayerRows::new(app, st)) }
     }
 
@@ -245,7 +245,7 @@ impl Deref for DocLayers<'_> {
 
 impl LayerRows {
     /// The rows of `st`, the document `app` shows.
-    pub(super) fn new(app: &VectorcraftApp, st: &DocState) -> Self {
+    pub(super) fn new(app: &SnipeVectorApp, st: &DocState) -> Self {
         let doc = &st.doc;
         let ruler = doc.ruler_guides();
         let guide_rows = ruler.iter().enumerate().filter_map(|(i, g)| Some((g.id?, i))).collect();
@@ -261,7 +261,7 @@ impl LayerRows {
             open: st.layers_open.clone(),
             highlighted: st.highlighted_rows(),
             current: st.current_layer(),
-            guides: vectorcraft_engine::cmd::guide_indexes(doc, &st.selection.guides),
+            guides: snipevector_engine::cmd::guide_indexes(doc, &st.selection.guides),
             ruler,
             guide_rows,
             full: super::rows::full_layers(doc, &selected),
@@ -285,7 +285,7 @@ impl LayerRows {
     /// What the rows of `st` are listed from: the document and its revision (which every edit and
     /// selection change moves), the open rows, isolation mode, the highlighted rows and the current
     /// layer, the Panel Options, Identify Objects By and the language.
-    pub(super) fn key(app: &VectorcraftApp, st: &DocState) -> u64 {
+    pub(super) fn key(app: &SnipeVectorApp, st: &DocState) -> u64 {
         let mut hasher = DefaultHasher::new();
         let opts = &app.ui.layers_panel;
         (
@@ -374,7 +374,7 @@ impl LayerRows {
         let Some(g) = self.doc.node(group) else { return false };
         let around = self.doc.ancestry(group).unwrap_or_default();
         !moving.iter().any(|m| around.contains(m))
-            && !vectorcraft_engine::cmd::locked_within(&self.doc, group)
+            && !snipevector_engine::cmd::locked_within(&self.doc, group)
             && self.root.is_none_or(|r| around.contains(&r))
             && super::rows::takes(g, objects, moving, &self.doc)
     }

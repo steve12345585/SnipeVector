@@ -19,7 +19,7 @@ use std::hash::{BuildHasher, Hash};
 use std::mem::size_of;
 
 use craft_geom::{Anchor, BezPath, SubPath};
-use vectorcraft_doc::Node;
+use snipevector_doc::Node;
 
 use crate::PtrHasher;
 

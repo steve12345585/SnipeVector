@@ -1,7 +1,7 @@
 use craft_geom::shapes;
-use vectorcraft_color::cms::{self, IccProfile, ProfileKind};
-use vectorcraft_color::{Color, Paint};
-use vectorcraft_doc::{Appearance, Node};
+use snipevector_color::cms::{self, IccProfile, ProfileKind};
+use snipevector_color::{Color, Paint};
+use snipevector_doc::{Appearance, Node};
 
 use super::jpeg::{self, ColorModel, JpegOptions, Method};
 use super::*;

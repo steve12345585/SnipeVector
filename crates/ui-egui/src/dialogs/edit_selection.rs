@@ -4,16 +4,16 @@
 //! which Edit Views shares ([`super::saved_names`]).
 
 use serde_json::{Value, json};
-use vectorcraft_engine::doc::SavedSelection;
+use snipevector_engine::doc::SavedSelection;
 
 use super::saved_names::{self, SavedNames};
-use crate::VectorcraftApp;
+use crate::SnipeVectorApp;
 
 /// The dialog kind of Edit Selection.
 pub const KIND: &str = "editSelection";
 
 /// Open Edit Selection on the active document's saved selections.
-pub fn open(app: &mut VectorcraftApp) -> Result<Value, String> {
+pub fn open(app: &mut SnipeVectorApp) -> Result<Value, String> {
     let names = app.run("select.savedList", json!({}))?;
     let names: Vec<String> = names.as_array().map(|a| a.iter().filter_map(|n| n.as_str().map(str::to_owned)).collect()).unwrap_or_default();
     if names.is_empty() {
@@ -32,10 +32,10 @@ mod tests {
 
     use super::super::saved_names::{SavedNamesDialog, id_of};
     use super::KIND;
-    use crate::VectorcraftApp;
+    use crate::SnipeVectorApp;
 
-    fn app() -> VectorcraftApp {
-        let mut app = crate::testing::windowed(VectorcraftApp::new(vectorcraft_engine::Session::new(), crate::Services::default()));
+    fn app() -> SnipeVectorApp {
+        let mut app = crate::testing::windowed(SnipeVectorApp::new(snipevector_engine::Session::new(), crate::Services::default()));
         app.run("file.new", json!({})).unwrap();
         app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
         for n in ["Logo", "Icons", "Text"] {
@@ -44,29 +44,29 @@ mod tests {
         app
     }
 
-    fn ctx(app: &VectorcraftApp) -> egui::Context {
+    fn ctx(app: &SnipeVectorApp) -> egui::Context {
         app.ui_ctx.clone().expect("the test context")
     }
 
-    fn host<R>(app: &VectorcraftApp, f: impl FnOnce(&mut DialogHost) -> R) -> R {
+    fn host<R>(app: &SnipeVectorApp, f: impl FnOnce(&mut DialogHost) -> R) -> R {
         app.dialogs().expect("a window").with(f)
     }
 
-    fn is_open(app: &VectorcraftApp) -> bool {
+    fn is_open(app: &SnipeVectorApp) -> bool {
         host(app, |h| h.get_by_id::<SavedNamesDialog>(id_of(KIND)).is_some())
     }
 
-    fn set(app: &VectorcraftApp, k: &str, v: serde_json::Value) {
+    fn set(app: &SnipeVectorApp, k: &str, v: serde_json::Value) {
         let ctx = ctx(app);
         host(app, |h| h.set_json_field(&ctx, id_of(KIND), k, v)).unwrap();
     }
 
-    fn names(app: &mut VectorcraftApp) -> serde_json::Value {
+    fn names(app: &mut SnipeVectorApp) -> serde_json::Value {
         app.run("select.savedList", json!({})).unwrap()
     }
 
     /// OK as a click: the edits wait for the pump, which sends them to the command and answers.
-    fn press_ok(app: &mut VectorcraftApp) -> Option<HeldOk> {
+    fn press_ok(app: &mut SnipeVectorApp) -> Option<HeldOk> {
         let ctx = ctx(app);
         host(app, |h| h.confirm_by_id(&ctx, id_of(KIND)));
         crate::dialogs::host::pump(app, &ctx);
@@ -74,12 +74,12 @@ mod tests {
     }
 
     /// The next OK of a dialog whose edits were accepted closes it, as the pass that draws it would.
-    fn finish(app: &VectorcraftApp) {
+    fn finish(app: &SnipeVectorApp) {
         let ctx = ctx(app);
         host(app, |h| h.confirm_by_id(&ctx, id_of(KIND)));
     }
 
-    fn cancel(app: &VectorcraftApp) {
+    fn cancel(app: &SnipeVectorApp) {
         let ctx = ctx(app);
         host(app, |h| h.cancel_by_id(&ctx, id_of(KIND)));
     }
@@ -122,7 +122,7 @@ mod tests {
 
     #[test]
     fn it_needs_a_saved_selection() {
-        let mut app = crate::testing::windowed(VectorcraftApp::new(vectorcraft_engine::Session::new(), crate::Services::default()));
+        let mut app = crate::testing::windowed(SnipeVectorApp::new(snipevector_engine::Session::new(), crate::Services::default()));
         app.run("file.new", json!({})).unwrap();
         assert!(super::open(&mut app).is_err());
         assert!(!app.any_dialog_open());

@@ -1,9 +1,9 @@
 //! Painting a previously unpainted zero-width stroke restores the existing 1 pt default.
 
 use serde_json::json;
-use vectorcraft_doc::NodeId;
-use vectorcraft_engine::{Session, ViewInfo};
-use vectorcraft_tools::{PointerEvent, PointerKind};
+use snipevector_doc::NodeId;
+use snipevector_engine::{Session, ViewInfo};
+use snipevector_tools::{PointerEvent, PointerKind};
 
 fn fixture() -> (Session, NodeId) {
     let mut s = Session::new();

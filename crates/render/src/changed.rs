@@ -5,7 +5,7 @@ use std::collections::HashSet;
 use std::sync::Arc;
 
 use craft_geom::{Affine, Rect};
-use vectorcraft_doc::{Document, Node, NodeId, NodeKind, SymbolBoxes};
+use snipevector_doc::{Document, Node, NodeId, NodeKind, SymbolBoxes};
 
 use crate::placed_document::{LayerMode, enter_layer};
 
@@ -44,7 +44,7 @@ pub fn placed_area(doc: &Document, files: &HashSet<String>) -> Changed {
         doc.symbols.iter().map(|s| &s.art).chain(doc.graph_designs.iter().map(|g| &g.art)).chain(doc.patterns.iter().flat_map(|p| &p.art));
     if doc.pattern_edit.is_some()
         || elsewhere.any(|n| shows(n, files))
-        || vectorcraft_brush::library(doc).iter().any(|b| b.art().into_iter().any(|n| shows(n, files)))
+        || snipevector_brush::library(doc).iter().any(|b| b.art().into_iter().any(|n| shows(n, files)))
     {
         return Changed::Everything;
     }
@@ -382,7 +382,7 @@ fn same_but_anchors(a: &Node, b: &Node) -> bool {
         }
         _ => false,
     };
-    let none = vectorcraft_doc::Extras::default();
+    let none = snipevector_doc::Extras::default();
     kinds
         && *id == b.id
         && *name == b.name
@@ -403,8 +403,8 @@ fn same_but_anchors(a: &Node, b: &Node) -> bool {
 /// stroke a solid color, and no stroke with dashes, a width profile, pressure, tilt, bearing,
 /// rotation or wheel, arrowheads, a brush or effects?
 fn local_paint(n: &Node) -> bool {
-    use vectorcraft_doc::AppearanceItem;
-    let solid = |p: &vectorcraft_color::Paint| matches!(p, vectorcraft_color::Paint::Solid { .. } | vectorcraft_color::Paint::None);
+    use snipevector_doc::AppearanceItem;
+    let solid = |p: &snipevector_color::Paint| matches!(p, snipevector_color::Paint::Solid { .. } | snipevector_color::Paint::None);
     n.appearance.effects.is_empty()
         && !crate::fx::has_fx(n)
         && !crate::fx::has_object_fx(n)

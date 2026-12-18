@@ -3,7 +3,7 @@
 use craft_geom::kurbo::ParamCurveArclen;
 use craft_geom::{Affine, Anchor, ParamCurve, PathData, Point, Rect, SubPath, Vec2};
 use serde_json::Value;
-use vectorcraft_pathops::addons::pathtools::insert_at;
+use snipevector_pathops::addons::pathtools::insert_at;
 
 use crate::util::{
     catmull_rom, fit_piece, flag, map_handles_within, map_nonlinear_within, mean_size, noise, normal_at, num, pieces, seed, seg_cubic, smooth_points,

@@ -16,7 +16,7 @@
 //! tab's Start At box) and `startNumber` (its number, 1 to 999999999). The dialog also keeps the
 //! values it opened with and the type and range it acts on, which are not fields.
 //!
-//! Start At is VectorCraft's own: on, OK gives the first numbered paragraph the number in the
+//! Start At is Snipe Vector's own: on, OK gives the first numbered paragraph the number in the
 //! field (`text.setFormat` `startNumber`), and the numbered paragraphs after it count on from it;
 //! off, the paragraphs count on from the paragraph before (`restartNumbering` false). The box is on
 //! when the paragraphs have a number of their own, off when none has, and blank when they differ.
@@ -47,10 +47,10 @@ use craft::ui::text::NumberField;
 use craft::ui::tile_grid::{CaptionPlace, Tile, TileGrid};
 use egui::{Context, Ui};
 use serde_json::{Map, Value, json};
-use vectorcraft_doc::Selection as ArtworkSelection;
-use vectorcraft_doc::text::{LIST_HANGING_INDENT, LIST_LEVELS, MAX_LIST_START, NumberStyle, ParaList};
+use snipevector_doc::Selection as ArtworkSelection;
+use snipevector_doc::text::{LIST_HANGING_INDENT, LIST_LEVELS, MAX_LIST_START, NumberStyle, ParaList};
 
-use crate::VectorcraftApp;
+use crate::SnipeVectorApp;
 use crate::panels::paragraph::BulletGlyph;
 
 use super::host::preview_canvas;
@@ -145,7 +145,7 @@ pub(crate) struct Preview {
 }
 
 impl Preview {
-    fn owns_interaction(&self, app: &VectorcraftApp) -> bool {
+    fn owns_interaction(&self, app: &SnipeVectorApp) -> bool {
         let Some(selection) = &self.selection else { return false };
         app.session.active().is_some_and(|state| {
             (state.uid, state.reverts) == self.document
@@ -153,7 +153,7 @@ impl Preview {
         })
     }
 
-    fn update(&mut self, app: &mut VectorcraftApp, fields: Map<String, Value>) {
+    fn update(&mut self, app: &mut SnipeVectorApp, fields: Map<String, Value>) {
         let Some(state) = app.session.active().filter(|state| (state.uid, state.reverts) == self.document) else { return };
         if !self.owns_interaction(app) {
             self.live = LivePreview::default();
@@ -171,7 +171,7 @@ impl Preview {
         }
     }
 
-    fn apply(&mut self, app: &mut VectorcraftApp, fields: Map<String, Value>) -> Result<(), String> {
+    fn apply(&mut self, app: &mut SnipeVectorApp, fields: Map<String, Value>) -> Result<(), String> {
         if !changes(&fields) {
             if self.owns_interaction(app) {
                 std::mem::take(&mut self.live).cancel(app);
@@ -192,7 +192,7 @@ impl Preview {
         std::mem::take(&mut self.live).commit(app, CMD, Value::Object(fields)).map(drop)
     }
 
-    fn cancel(self, app: &mut VectorcraftApp) {
+    fn cancel(self, app: &mut SnipeVectorApp) {
         if self.owns_interaction(app) {
             self.live.cancel(app);
         }
@@ -210,7 +210,7 @@ fn kind(list: Option<ParaList>) -> &'static str {
 
 /// Open Bullets and Numbering on the paragraph attributes the Paragraph panel shows, on tab `tab`
 /// (`bullets` or `numbers`; without it, Numbers when the paragraphs are a numbered list).
-pub fn open(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+pub fn open(app: &mut SnipeVectorApp, p: &Value) -> Result<Value, String> {
     use crate::panels::paragraph::{shared_para, shared_para_field};
     let key = "tab";
     let tab = match p.get(key) {
@@ -635,7 +635,7 @@ impl StackDialog for BulletsDialog {
 }
 
 /// Shows the draft on its opening drawing and answers OK before the dialog closes.
-pub(crate) fn pump(app: &mut VectorcraftApp, _ctx: &Context) {
+pub(crate) fn pump(app: &mut SnipeVectorApp, _ctx: &Context) {
     let Some(host) = app.dialogs() else { return };
     let Some(mut preview) = app.bullets_preview.take() else { return };
     let active_document = app.session.active().is_some_and(|state| (state.uid, state.reverts) == preview.document);
@@ -674,13 +674,13 @@ pub(crate) fn pump(app: &mut VectorcraftApp, _ctx: &Context) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use vectorcraft_doc::text::{Bullet, ListAlign};
-    use vectorcraft_engine::Session;
-    use vectorcraft_engine::doc::{NodeId, NodeKind, ParaStyle};
+    use snipevector_doc::text::{Bullet, ListAlign};
+    use snipevector_engine::Session;
+    use snipevector_engine::doc::{NodeId, NodeKind, ParaStyle};
 
     /// A selected area type object with two paragraphs, in an app with a window for its dialogs.
-    fn app() -> (VectorcraftApp, u64) {
-        let mut app = crate::testing::windowed(VectorcraftApp::new(Session::new(), Default::default()));
+    fn app() -> (SnipeVectorApp, u64) {
+        let mut app = crate::testing::windowed(SnipeVectorApp::new(Session::new(), Default::default()));
         app.run("file.new", json!({"width": 400, "height": 400})).unwrap();
         let id = app.run("text.create", json!({"x": 10, "y": 10, "text": "One\nTwo", "area": {"width": 200, "height": 100}})).unwrap()["id"]
             .as_u64()
@@ -689,7 +689,7 @@ mod tests {
         (app, id)
     }
 
-    fn paras(app: &VectorcraftApp, id: u64) -> (ParaStyle, ParaStyle) {
+    fn paras(app: &SnipeVectorApp, id: u64) -> (ParaStyle, ParaStyle) {
         match &app.session.active().unwrap().doc.node(NodeId(id)).unwrap().kind {
             NodeKind::Text(t) => (t.para_at(0).clone(), t.para_at(1).clone()),
             _ => panic!("not text"),
@@ -697,50 +697,50 @@ mod tests {
     }
 
     /// The first paragraph's list and indents.
-    fn first(app: &VectorcraftApp, id: u64) -> (Option<ParaList>, f64, f64) {
+    fn first(app: &SnipeVectorApp, id: u64) -> (Option<ParaList>, f64, f64) {
         let p = paras(app, id).0;
         (p.list, p.left_indent, p.first_line_indent)
     }
 
     /// The context the app's dialogs open on.
-    fn window(app: &VectorcraftApp) -> Context {
+    fn window(app: &SnipeVectorApp) -> Context {
         app.ui_ctx.clone().expect("the app has a window")
     }
 
     /// Runs `f` on the open dialog.
-    fn with_dialog<R>(app: &VectorcraftApp, f: impl FnOnce(&mut BulletsDialog) -> R) -> R {
+    fn with_dialog<R>(app: &SnipeVectorApp, f: impl FnOnce(&mut BulletsDialog) -> R) -> R {
         app.dialogs().expect("a window").with(|h| f(h.get_mut::<BulletsDialog>().expect("Bullets and Numbering is open")))
     }
 
-    fn is_open(app: &VectorcraftApp) -> bool {
+    fn is_open(app: &SnipeVectorApp) -> bool {
         app.dialogs().expect("a window").with(|h| h.is_open::<BulletsDialog>())
     }
 
     /// The open dialog's fields, as automation reads them.
-    fn fields(app: &VectorcraftApp) -> Value {
+    fn fields(app: &SnipeVectorApp) -> Value {
         with_dialog(app, |d| d.json_fields()).expect("the dialog lists its fields")
     }
 
     /// The open dialog's id and key.
-    fn top(app: &VectorcraftApp) -> (DialogId, Option<String>) {
+    fn top(app: &SnipeVectorApp) -> (DialogId, Option<String>) {
         let open = app.dialogs().expect("a window").with(|h| h.open_dialogs());
         let top = open.last().expect("a dialog is open");
         (top.id, top.key.clone())
     }
 
     /// Sets field `key` of the open dialog, as automation does.
-    fn set(app: &mut VectorcraftApp, key: &str, v: Value) {
+    fn set(app: &mut SnipeVectorApp, key: &str, v: Value) {
         let (ctx, (id, _)) = (window(app), top(app));
         app.dialogs().expect("a window").with(|h| h.set_json_field(&ctx, id, key, v)).unwrap_or_else(|e| panic!("{key}: {e}"));
     }
 
     /// One frame's pump.
-    fn frame(app: &mut VectorcraftApp) {
+    fn frame(app: &mut SnipeVectorApp) {
         let ctx = window(app);
         crate::dialogs::host::pump(app, &ctx);
     }
 
-    fn press_ok(app: &mut VectorcraftApp) {
+    fn press_ok(app: &mut SnipeVectorApp) {
         let (ctx, (id, _)) = (window(app), top(app));
         let host = app.dialogs().unwrap();
         host.with(|h| {
@@ -751,29 +751,29 @@ mod tests {
     }
 
     /// Files OK and closes with the accepted answer, as the view or automation does.
-    fn ok(app: &mut VectorcraftApp) {
+    fn ok(app: &mut SnipeVectorApp) {
         press_ok(app);
         let (ctx, (id, _)) = (window(app), top(app));
         assert!(app.dialogs().unwrap().with(|host| host.confirm_by_id(&ctx, id)), "the app accepted OK");
     }
 
     /// Cancel on the open dialog, as Esc gives it, then the frame's pump.
-    fn cancel(app: &mut VectorcraftApp) {
+    fn cancel(app: &mut SnipeVectorApp) {
         let (ctx, (id, _)) = (window(app), top(app));
         assert!(app.dialogs().expect("a window").with(|h| h.cancel_by_id(&ctx, id)));
         frame(app);
     }
 
-    fn pick_preset(app: &mut VectorcraftApp, list: &str, key: Option<&str>) {
+    fn pick_preset(app: &mut SnipeVectorApp, list: &str, key: Option<&str>) {
         with_dialog(app, |d| pick(d, list, key));
     }
 
     /// The `text.setFormat` parameters the open dialog would send.
-    fn sent(app: &VectorcraftApp) -> Map<String, Value> {
+    fn sent(app: &SnipeVectorApp) -> Map<String, Value> {
         with_dialog(app, |d| params(d))
     }
 
-    fn other_drawing(app: &mut VectorcraftApp) -> u64 {
+    fn other_drawing(app: &mut SnipeVectorApp) -> u64 {
         app.run("file.new", json!({"width": 600, "height": 400})).unwrap();
         let id = app.run("text.create", json!({"x": 15, "y": 10, "text": "Other\nDrawing", "area": {"width": 200, "height": 100}})).unwrap()["id"]
             .as_u64()
@@ -828,11 +828,11 @@ mod tests {
     #[test]
     fn bullets_preview_and_ok_leave_restored_paragraphs_unchanged() {
         let (mut app, id) = app();
-        let dir = vectorcraft_testkit::TempDir::new("bullets-revert");
+        let dir = snipevector_testkit::TempDir::new("bullets-revert");
         app.services.read = Some(Box::new(|path| std::fs::read(path).map_err(|e| e.to_string())));
         app.services.write = Some(Box::new(|path, bytes| std::fs::write(path, bytes).map_err(|e| e.to_string())));
         let saved = paras(&app, id);
-        app.run("file.saveAs", json!({"path": dir.join("Paragraphs.vectorcraft")})).unwrap();
+        app.run("file.saveAs", json!({"path": dir.join("Paragraphs.snipevector")})).unwrap();
         app.run("text.setFormat", json!({"ids": [id], "leftIndent": 19})).unwrap();
         let drawing = app.session.active().unwrap();
         let (uid, reverts) = (drawing.uid, drawing.reverts);
@@ -950,7 +950,7 @@ mod tests {
 
         use crate::tests::panel_harness::Panel;
 
-        let mut app = VectorcraftApp::new(Session::new(), Default::default());
+        let mut app = SnipeVectorApp::new(Session::new(), Default::default());
         app.run("file.new", json!({"width": 400, "height": 400})).unwrap();
         let id = app.run("text.create", json!({"x": 10, "y": 10, "text": "One\nTwo", "area": {"width": 200, "height": 100}})).unwrap()["id"]
             .as_u64()
@@ -1195,7 +1195,7 @@ mod tests {
         set(&mut app, "startAt", json!(true));
         set(&mut app, "startNumber", json!(4));
         frame(&mut app);
-        let starts = |app: &VectorcraftApp| {
+        let starts = |app: &SnipeVectorApp| {
             let (one, two) = paras(app, id);
             (one.list.and_then(|l| l.start), two.list.and_then(|l| l.start))
         };

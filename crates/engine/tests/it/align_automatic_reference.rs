@@ -2,8 +2,8 @@
 
 use craft_geom::Point;
 use serde_json::{Value, json};
-use vectorcraft_doc::NodeId;
-use vectorcraft_engine::Session;
+use snipevector_doc::NodeId;
+use snipevector_engine::Session;
 
 fn session() -> Session {
     let mut s = Session::new();

@@ -2,7 +2,7 @@
 //! Distribute spaces ruler guides selected without objects.
 
 use serde_json::{Value, json};
-use vectorcraft_tools::{Mods, PointerEvent, PointerKind};
+use snipevector_tools::{Mods, PointerEvent, PointerKind};
 
 use crate::*;
 

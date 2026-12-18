@@ -2,7 +2,7 @@
 
 use craft_geom::Rect;
 use serde_json::{Value, json};
-use vectorcraft_doc::NodeKind;
+use snipevector_doc::NodeKind;
 
 use crate::*;
 
@@ -21,7 +21,7 @@ fn ids_of(v: &Value, key: &str) -> Vec<NodeId> {
     v[key].as_array().unwrap().iter().map(|x| NodeId(x.as_u64().unwrap())).collect()
 }
 
-fn node(s: &Session, id: NodeId) -> vectorcraft_doc::Node {
+fn node(s: &Session, id: NodeId) -> snipevector_doc::Node {
     s.doc().unwrap().doc.node(id).cloned().unwrap()
 }
 
@@ -214,7 +214,7 @@ fn border_with_a_gap_from_two_contours_and_minus_front() {
     let ring = ids_of(&s.execute("object.pathfinder.minusFront", &json!({})).unwrap(), "ids");
     assert_eq!(ring.len(), 1);
     // 90 x 80 outer minus 66 x 56 inner, with sharp corners.
-    let area = vectorcraft_pathops::area(&ring_path(&s, ring[0]).0, ring_path(&s, ring[0]).1);
+    let area = snipevector_pathops::area(&ring_path(&s, ring[0]).0, ring_path(&s, ring[0]).1);
     assert!((area - (90.0 * 80.0 - 66.0 * 56.0)).abs() < 1.0, "{area}");
 }
 
@@ -230,7 +230,7 @@ fn ring_path(s: &Session, id: NodeId) -> (craft_geom::PathData, craft_geom::Fill
 }
 
 mod tool {
-    use vectorcraft_tools::{Mods, PointerEvent, PointerKind, ToolKey};
+    use snipevector_tools::{Mods, PointerEvent, PointerKind, ToolKey};
 
     use super::*;
     use crate::tooling::ViewInfo;
@@ -370,7 +370,7 @@ mod tool {
     /// over any fill); a shape that is not a Contour yet has none.
     #[test]
     fn a_selected_contour_shows_the_outline_it_was_made_from() {
-        use vectorcraft_tools::Overlay;
+        use snipevector_tools::Overlay;
         let (mut s, _) = ready();
         let paths = |s: &mut Session| -> Vec<(bool, f32)> {
             s.overlays(view())

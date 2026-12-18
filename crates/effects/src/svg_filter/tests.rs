@@ -1,6 +1,6 @@
 use craft_geom::{Affine, Point, Rect};
 use serde_json::json;
-use vectorcraft_doc::Effect;
+use snipevector_doc::Effect;
 
 use super::*;
 use crate::pixel::Channels;

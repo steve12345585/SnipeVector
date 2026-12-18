@@ -3,8 +3,8 @@
 use std::sync::Arc;
 
 use craft_geom::{Rect, shapes};
-use vectorcraft_color::{BlendMode, Color, Paint};
-use vectorcraft_doc::{Appearance, ColorMode, Document, Node, NodeId, OpacityMask};
+use snipevector_color::{BlendMode, Color, Paint};
+use snipevector_doc::{Appearance, ColorMode, Document, Node, NodeId, OpacityMask};
 
 use crate::*;
 

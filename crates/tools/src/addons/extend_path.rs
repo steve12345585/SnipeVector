@@ -7,8 +7,8 @@
 
 use craft_geom::{Point, SubPath};
 use serde_json::{Value, json};
-use vectorcraft_doc::{NodeId, NodeKind};
-use vectorcraft_pathops::addons::pathtools::{ExtendMode, extend_length_to, extend_open};
+use snipevector_doc::{NodeId, NodeKind};
+use snipevector_pathops::addons::pathtools::{ExtendMode, extend_length_to, extend_open};
 
 use crate::{Action, Cursor, Mods, Overlay, PointerEvent, PointerKind, Tool, ToolContext, ToolKey};
 
@@ -218,7 +218,7 @@ mod tests {
     use super::*;
     use crate::testutil::*;
     use craft_geom::PathData;
-    use vectorcraft_doc::{Appearance, Document, Node, Selection};
+    use snipevector_doc::{Appearance, Document, Node, Selection};
 
     /// A document with an open line from (100, 100) to (200, 100).
     fn doc_with_line() -> (Document, NodeId) {

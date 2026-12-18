@@ -1,9 +1,9 @@
 //! Radial gradients' focal points as two-point radial shadings, out and back in.
 
 use craft_geom::{Point, Rect, shapes};
-use vectorcraft_color::{Gradient, GradientGeom, GradientKind, GradientPaint, Paint};
-use vectorcraft_doc::{Appearance, Document, Node};
-use vectorcraft_testkit::raster::{assert_similar, render_artboard};
+use snipevector_color::{Gradient, GradientGeom, GradientKind, GradientPaint, Paint};
+use snipevector_doc::{Appearance, Document, Node};
+use snipevector_testkit::raster::{assert_similar, render_artboard};
 
 use crate::*;
 

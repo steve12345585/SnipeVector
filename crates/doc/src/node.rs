@@ -6,7 +6,7 @@ use craft_geom::corners::cut_corners;
 use craft_geom::shapes::{self, CornerKind};
 use craft_geom::{Affine, BezPath, FillRule, PathData, Point, Rect, Shape};
 use serde::{Deserialize, Serialize};
-use vectorcraft_color::{BlendMode, Color, Paint};
+use snipevector_color::{BlendMode, Color, Paint};
 
 use crate::appearance::Appearance;
 use crate::live::{BlendSpec, EnvelopeKind, GradientMesh, Outliner};
@@ -58,6 +58,7 @@ fn one() -> f32 {
 /// by field from where each lives, and read through a flat `NodeWire`.
 #[derive(Clone, Debug, PartialEq, Deserialize)]
 #[serde(from = "NodeWire")]
+#[repr(align(8))] // `geom_key` stores a mode tag in the low three bits of a node's address.
 pub struct Node {
     pub id: NodeId,
     pub name: Option<String>,

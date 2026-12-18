@@ -1,8 +1,8 @@
 //! Print Ink Fixes.
 
 use serde_json::{Value, json};
-use vectorcraft_color::Color;
-use vectorcraft_doc::NodeId;
+use snipevector_color::Color;
+use snipevector_doc::NodeId;
 
 use crate::Session;
 

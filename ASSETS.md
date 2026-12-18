@@ -18,7 +18,7 @@
 
 ## Printing-condition characterization data
 
-Fogra's terms (https://fogra.org/en/downloads/work-tools/characterisation-data): "Free use and redistribution of the Fogra characterisation data is permitted, including redistribution as part of commercial and non-commercial software, provided that the data are distributed unmodified and Fogra is identified as the source. The designation FOGRAxx may be used solely to identify the respective reference data. Such use does not imply certification, approval or endorsement by Fogra." VectorCraft computes its Coated CMYK (FOGRA51) and Uncoated CMYK (FOGRA52) working spaces from these files at run time; the files themselves are not changed.
+Fogra's terms (https://fogra.org/en/downloads/work-tools/characterisation-data): "Free use and redistribution of the Fogra characterisation data is permitted, including redistribution as part of commercial and non-commercial software, provided that the data are distributed unmodified and Fogra is identified as the source. The designation FOGRAxx may be used solely to identify the respective reference data. Such use does not imply certification, approval or endorsement by Fogra." Snipe Vector computes its Coated CMYK (FOGRA51) and Uncoated CMYK (FOGRA52) working spaces from these files at run time; the files themselves are not changed.
 
 | Asset | Author | Source | Licence | Notes |
 |---|---|---|---|---|
@@ -27,74 +27,68 @@ Fogra's terms (https://fogra.org/en/downloads/work-tools/characterisation-data):
 
 Every non-code asset in this repository (icons, images, fonts, example art, colour profiles, presets) is listed here with its author, source and licence. `cargo xtask assets` (part of `cargo xtask ci`) fails if an asset file is missing from this table.
 
-**Policy (mandatory):** VectorCraft contains **no Adobe iconography, images, artwork, presets, swatch/brush/symbol/pattern libraries or ICC profiles**. Every asset is either original work by VectorCraft contributors, or third-party material under an open licence (OSI open source, public domain / CC0, or Creative Commons that allows redistribution), and it is attributed below. Screenshots of Adobe software are never committed. The one exception is the ArtCraft name, wordmark and logos in `docs/brand/`: ArtCraft trademarks, not open source, usable only under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
+**Policy (mandatory):** Snipe Vector contains **no Adobe iconography, images, artwork, presets, swatch/brush/symbol/pattern libraries or ICC profiles**. Every asset is either original work by Snipe Vector contributors, or third-party material under an open licence (OSI open source, public domain / CC0, or Creative Commons that allows redistribution), and it is attributed below. Screenshots of Adobe software are never committed. The one exception is the Snipe name, wordmark and logos in `docs/brand/`: Snipe trademarks, not open source, usable only under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
 
 Generated-in-code art is original and has no file to list. This covers the default swatches, brushes, symbols, patterns, graphic styles, image-trace presets and the Learn panel's practice samples (`crates/ui-egui/src/panels/learn/samples.rs`).
 
-**Font files are never committed here.** Fonts shared by the Crafting Apps live in [storytold/craft-fonts](https://github.com/storytold/craft-fonts). The small Latin UI/document fonts below predate that rule and stay.
+**Font files are never committed here.** Fonts shared by the Snipe suite live in [steve12345585/snipe-fonts](https://github.com/steve12345585/snipe-fonts). The small Latin UI/document fonts below predate that rule and stay.
 
-**Optional build input: craft-fonts.** Builds made with `CRAFT_FONTS_DIR=<craft-fonts checkout>` (all official releases) embed the Japanese fonts listed in its [`ATTRIBUTION.md`](https://github.com/storytold/craft-fonts/blob/main/ATTRIBUTION.md): BIZ UDPGothic Regular and Bold, Shippori Mincho Regular and BIZ UDMincho Regular (web builds: BIZ UDPGothic Regular only), all under the SIL Open Font License 1.1. They are not files in this repository; release packages carry each one's `OFL-<family>.txt`. Builds without `CRAFT_FONTS_DIR` embed none of them. Desktop builds with a checkout whose opt-in `fonts/latin-manifest.txt` lists Noto Sans Condensed SemiBold (The Noto Project Authors, SIL Open Font License 1.1, from the [notofonts/latin-greek-cyrillic NotoSans-v2.015 release](https://github.com/notofonts/latin-greek-cyrillic/releases/tag/NotoSans-v2.015)) also embed that face, for document tab titles.
+**Optional build input: craft-fonts.** Builds made with `CRAFT_FONTS_DIR=<snipe-fonts checkout>` (all official releases) embed the Japanese fonts listed in its [`ATTRIBUTION.md`](https://github.com/steve12345585/snipe-fonts/blob/main/ATTRIBUTION.md): BIZ UDPGothic Regular and Bold, Shippori Mincho Regular and BIZ UDMincho Regular (web builds: BIZ UDPGothic Regular only), all under the SIL Open Font License 1.1. They are not files in this repository; release packages carry each one's `OFL-<family>.txt`. Builds without `CRAFT_FONTS_DIR` embed none of them. Desktop builds with a checkout whose opt-in `fonts/latin-manifest.txt` lists Noto Sans Condensed SemiBold (The Noto Project Authors, SIL Open Font License 1.1, from the [notofonts/latin-greek-cyrillic NotoSans-v2.015 release](https://github.com/notofonts/latin-greek-cyrillic/releases/tag/NotoSans-v2.015)) also embed that face, for document tab titles.
 
 | Asset | Author | Source | Licence | Notes |
 |---|---|---|---|---|
-| `epaint_default_fonts/fonts/egui-icons.ttf` (egui dependency) | John Slegers (emoji-icon-font) | https://github.com/storytold/egui/blob/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts/egui-icons.txt; original https://github.com/jslegers/emoji-icon-font | MIT (full text in NOTICE) | Small special-icon subset embedded by default_fonts |
-| `epaint_default_fonts/fonts/emoji-icon-font.ttf` (egui dependency) | John Slegers | https://github.com/storytold/egui/blob/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts/emoji-icon-font-mit-license.txt; original https://github.com/jslegers/emoji-icon-font | MIT (full text in NOTICE) | Parent face embedded by monochrome_emoji_fonts |
-| `docs/brand/artcraft-logo-white.png` | ArtCraft team (project owner) | https://getartcraft.com/ | ArtCraft trademark, see docs/brand/LICENSE-brand.txt (not open source) | Used in README only; not shipped in the app |
-| `docs/brand/artcraft-logo-white.svg` | ArtCraft team (project owner) | https://getartcraft.com/ | ArtCraft trademark, see docs/brand/LICENSE-brand.txt (not open source) | Used in README only; not shipped in the app |
-| `docs/brand/artcraft-logo.png` | ArtCraft team (project owner) | https://getartcraft.com/ | ArtCraft trademark, see docs/brand/LICENSE-brand.txt (not open source) | Used in README only; not shipped in the app |
-| `docs/brand/artcraft-logo.svg` | ArtCraft team (project owner) | https://getartcraft.com/ | ArtCraft trademark, see docs/brand/LICENSE-brand.txt (not open source) | Used in README only; not shipped in the app |
-| `docs/brand/artcraft-mark-black.png` | ArtCraft team (project owner) | https://getartcraft.com/ | ArtCraft trademark, see docs/brand/LICENSE-brand.txt (not open source) | Used in README only; not shipped in the app |
-| `docs/brand/artcraft-mark-black.svg` | ArtCraft team (project owner) | https://getartcraft.com/ | ArtCraft trademark, see docs/brand/LICENSE-brand.txt (not open source) | Used in README only; not shipped in the app |
-| `docs/brand/artcraft-mark.png` | ArtCraft team (project owner) | https://getartcraft.com/ | ArtCraft trademark, see docs/brand/LICENSE-brand.txt (not open source) | Used in README only; not shipped in the app |
-| `docs/brand/artcraft-mark.svg` | ArtCraft team (project owner) | https://getartcraft.com/ | ArtCraft trademark, see docs/brand/LICENSE-brand.txt (not open source) | Used in README only; not shipped in the app |
-| `assets/app-icon/LICENSE.txt` | (licence/readme text) | VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/app-icon/README.md` | (licence/readme text) | VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/app-icon/hicolor/128x128/apps/ai.storyteller.vectorcraft.png` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/hicolor/16x16/apps/ai.storyteller.vectorcraft.png` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/hicolor/24x24/apps/ai.storyteller.vectorcraft.png` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/hicolor/256x256/apps/ai.storyteller.vectorcraft.png` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/hicolor/32x32/apps/ai.storyteller.vectorcraft.png` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/hicolor/48x48/apps/ai.storyteller.vectorcraft.png` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/hicolor/512x512/apps/ai.storyteller.vectorcraft.png` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/hicolor/scalable/apps/ai.storyteller.vectorcraft.svg` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/vectorcraft-1024.png` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/vectorcraft-macos-512.png` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/vectorcraft-nightly-1024.png` | Project owner (ArtCraft team) | Recoloured from the stable app tile by `packaging/nightly-icons.py`, original artwork drawn in ArtCraft for VectorCraft | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | Nightly `.app` master: the full tile with Apple's margin, 1024 px |
-| `assets/app-icon/vectorcraft-nightly.icns` | Project owner (ArtCraft team) | Recoloured from the stable app tile by `packaging/nightly-icons.py`, original artwork drawn in ArtCraft for VectorCraft | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | Nightly macOS icon set, 16 to 1024 px |
-| `assets/app-icon/vectorcraft-nightly.ico` | Project owner (ArtCraft team) | Recoloured from the stable app tile by `packaging/nightly-icons.py`, original artwork drawn in ArtCraft for VectorCraft | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | Nightly Windows icons, 16 to 256 px |
-| `assets/app-icon/vectorcraft-nightly.png` | Project owner (ArtCraft team) | Recoloured from the stable app tile by `packaging/nightly-icons.py`, original artwork drawn in ArtCraft for VectorCraft | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | Nightly feed art and window icon, 1024 px |
-| `assets/app-icon/vectorcraft-small.svg` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/vectorcraft.icns` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/vectorcraft.ico` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `assets/app-icon/vectorcraft.svg` | Project owner (ArtCraft team) | Original artwork drawn in ArtCraft for VectorCraft, vectorised and rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (engraved dragon) |
-| `packaging/macos/dmg/background.svg` | Xus Badia (contributed in #493) | Original artwork for VectorCraft's DMG window; links the app icon `assets/app-icon/vectorcraft-small.svg` | MIT OR Apache-2.0 (licensed by the contributor under the project licence) | DMG background source. Text in Inter and JetBrains Mono (OFL-1.1, `assets/fonts`), not embedded; paper grain generated by an SVG `feTurbulence` filter |
+| `epaint_default_fonts/fonts/egui-icons.ttf` (egui dependency) | John Slegers (emoji-icon-font) | https://github.com/steve12345585/snipe-egui/blob/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts/egui-icons.txt; original https://github.com/jslegers/emoji-icon-font | MIT (full text in NOTICE) | Small special-icon subset embedded by default_fonts |
+| `epaint_default_fonts/fonts/emoji-icon-font.ttf` (egui dependency) | John Slegers | https://github.com/steve12345585/snipe-egui/blob/6d518fc799681571963842f95b55a6b68431b15a/crates/epaint_default_fonts/fonts/emoji-icon-font-mit-license.txt; original https://github.com/jslegers/emoji-icon-font | MIT (full text in NOTICE) | Parent face embedded by monochrome_emoji_fonts |
+| `docs/brand/snipe-vector-wordmark.png` | Snipe (project owner) | Original artwork | Snipe trademark, see docs/brand/LICENSE-brand.txt (not open source) | Used in README only; not shipped in the app |
+| `docs/brand/snipe-vector-icon.png` | Snipe (project owner) | Original artwork | Snipe trademark, see docs/brand/LICENSE-brand.txt (not open source) | Used in README only; not shipped in the app |
+| `assets/app-icon/LICENSE.txt` | (licence/readme text) | Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/app-icon/README.md` | (licence/readme text) | Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/app-icon/hicolor/128x128/apps/com.snipebrowser.snipe-vector.png` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/hicolor/16x16/apps/com.snipebrowser.snipe-vector.png` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/hicolor/24x24/apps/com.snipebrowser.snipe-vector.png` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/hicolor/256x256/apps/com.snipebrowser.snipe-vector.png` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/hicolor/32x32/apps/com.snipebrowser.snipe-vector.png` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/hicolor/48x48/apps/com.snipebrowser.snipe-vector.png` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/hicolor/512x512/apps/com.snipebrowser.snipe-vector.png` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/hicolor/64x64/apps/com.snipebrowser.snipe-vector.png` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/hicolor/scalable/apps/com.snipebrowser.snipe-vector.svg` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/snipevector-1024.png` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/snipevector-macos-512.png` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/snipevector-nightly-1024.png` | Project owner (Snipe) | LEGACY pre-rename art (engraved dragon), recoloured by `packaging/nightly-icons.py`; replacement pending (see BRANDING-ASSETS-NEEDED.md) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | Nightly `.app` master: the full tile with Apple's margin, 1024 px |
+| `assets/app-icon/snipevector-nightly.icns` | Project owner (Snipe) | LEGACY pre-rename art (engraved dragon), recoloured by `packaging/nightly-icons.py`; replacement pending (see BRANDING-ASSETS-NEEDED.md) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | Nightly macOS icon set, 16 to 1024 px |
+| `assets/app-icon/snipevector-nightly.ico` | Project owner (Snipe) | LEGACY pre-rename art (engraved dragon), recoloured by `packaging/nightly-icons.py`; replacement pending (see BRANDING-ASSETS-NEEDED.md) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | Nightly Windows icons, 16 to 256 px |
+| `assets/app-icon/snipevector-nightly.png` | Project owner (Snipe) | LEGACY pre-rename art (engraved dragon), recoloured by `packaging/nightly-icons.py`; replacement pending (see BRANDING-ASSETS-NEEDED.md) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | Nightly feed art and window icon, 1024 px |
+| `assets/app-icon/snipevector-small.svg` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/snipevector.icns` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/snipevector.ico` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `assets/app-icon/snipevector.svg` | Project owner (Snipe) | Original artwork by the project owner (SNIPEVector-icon.png); PNG renders generated locally (interim raster-embedded SVG masters) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) | App icon (SV monogram + scope badge) |
+| `packaging/macos/dmg/background.svg` | Xus Badia (contributed in #493) | Original artwork for Snipe Vector's DMG window; links the app icon `assets/app-icon/snipevector-small.svg` | MIT OR Apache-2.0 (licensed by the contributor under the project licence) | DMG background source. Text in Inter and JetBrains Mono (OFL-1.1, `assets/fonts`), not embedded; paper grain generated by an SVG `feTurbulence` filter |
 | `packaging/macos/dmg/background.tiff` | Xus Badia (contributed in #493) | Rendered from `packaging/macos/dmg/background.svg` by `packaging/macos/dmg/generate.py` | MIT OR Apache-2.0 | 1x + 2x DMG background; includes the app icon (see its rows), text rendered from OFL-1.1 fonts and LittleCMS's built-in sRGB profile ("No copyright, use freely") |
 | `packaging/macos/dmg/DS_Store` | Xus Badia (layout, #493) | Written by `packaging/macos/dmg/generate.py` | MIT OR Apache-2.0 | Finder view settings for the DMG (window, icon size and positions, background alias); no machine data |
-| `assets/cursors/cursor-anchor-point.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-direct-anchor-selected.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-direct-anchor.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-loaded-text-link.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-loaded-text.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-mark-bracket.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-mark-edge.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-mark-line-level.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-mark-line-rising.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-mark-ring.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-mark-square.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-mark-star.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-move.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-not-allowed.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-pen-convert.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-pen-curvature.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-pen-join.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-pen-new.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-reshape-segment.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-resize-h.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-resize-nesw.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-resize-nwse.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-resize-v.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/cursors/cursor-type-vertical.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-anchor-point.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-direct-anchor-selected.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-direct-anchor.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-loaded-text-link.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-loaded-text.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-mark-bracket.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-mark-edge.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-mark-line-level.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-mark-line-rising.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-mark-ring.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-mark-square.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-mark-star.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-move.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-not-allowed.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-pen-convert.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-pen-curvature.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-pen-join.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-pen-new.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-reshape-segment.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-resize-h.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-resize-nesw.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-resize-nwse.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-resize-v.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/cursors/cursor-type-vertical.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
 | `assets/fonts/Inter-Medium.ttf` | Rasmus Andersson / The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) | Open-source typeface, not product iconography or artwork |
 | `assets/fonts/Inter-Regular.ttf` | Rasmus Andersson / The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) | Open-source typeface, not product iconography or artwork |
 | `assets/fonts/Inter-SemiBold.ttf` | Rasmus Andersson / The Inter Project Authors | https://github.com/rsms/inter | OFL-1.1 (`assets/fonts/OFL-Inter.txt`) | Open-source typeface, not product iconography or artwork |
@@ -137,222 +131,222 @@ Generated-in-code art is original and has no file to list. This covers the defau
 | `assets/icons/cloud.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/combine.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/copy.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
-| `assets/icons/dc-actions.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-al-bottom.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-al-center.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-al-hcenter.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-al-left.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-al-right.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-al-top.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-al-vcenter.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-align.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-alignto-artboard.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-alignto-key.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-alignto-selection.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-anchor.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-anchor-smooth.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-appearance.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-arc.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-arc-three-point.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | The Three-Point Arc tool: an arc through its two ends and a third point |
-| `assets/icons/dc-arrow-down.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-arrow-extend.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-arrow-fill.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | The Selection and Direct Selection arrows' fill, painted black or white under their outline |
-| `assets/icons/dc-arrow-left.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-arrow-right.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-arrow-tip.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-arrow-up.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-artboard.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-artboard-options.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-artboards.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-blend.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-blend-align-page.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/icons/dc-blend-align-path.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 | |
-| `assets/icons/dc-bloat.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-blob-brush.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-cap-butt.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-cap-round.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-cap-square.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-center-hide.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-center-show.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-circle-points.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a circle with three dots on its edge) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-clear.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-color-guide.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-contour.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a solid rounded square inside four corner arcs, its offset outline); not derived from any other application's icon | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-corner-tool.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-crystallize.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-cube.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-curvature-circle.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (an arch with the circle that touches it at its top, and that circle's center) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-cycle-sizes.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (two stacked triangles, a panel's Cycle Display Sizes control) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dash-align.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dash-exact.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dimension.svg` | Osama Amin | Original work, drawn for VectorCraft: a dimension line with arrowheads between two extension lines | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dir-off.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dir-on.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-direct.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dist-bottom.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dist-hcenter.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dist-hspace.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dist-left.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dist-right.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dist-top.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dist-vcenter.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-dist-vspace.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-draw-behind.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-draw-inside.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-draw-normal.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-ellipse.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-fill-area.svg` | VectorCraft contributors | Original work, drawn for VectorCraft: three crossing lines with the triangle they enclose filled | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-fill-none.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-filter.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-flare.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-folder.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-free-distort.svg` | VectorCraft contributors | Original work, drawn for VectorCraft: a quadrilateral with a handle on each corner | MIT OR Apache-2.0 | |
-| `assets/icons/dc-free-transform.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-fx.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-gamut.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-grad-conic.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-grad-diamond.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-grad-freeform.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-grad-linear.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-grad-radial.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-grad-stroke-across.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-grad-stroke-along.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-grad-stroke-within.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-gradient.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-graph-area.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-graph-bar.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-graph-column.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-graph-line.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-graph-pie.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-graph-radar.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-graph-scatter.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-graph-stacked-bar.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-graph-stacked-column.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-graphic-styles.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-grid-view.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-group-select.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-guide-horizontal.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a ruler down the left with a line across) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-guide-vertical.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a ruler along the top with a line down) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-help.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a question mark in a circle) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-join-bevel.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-join-miter.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-join-round.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-join.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-knife.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-lasso-enclosing.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-lasso-polygonal.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-lasso.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-line-cut.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-line.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-list-view.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-live-bucket.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-live-select.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-mask-none.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-measure.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-measure-inspect.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-mesh.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-mirror-cut.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-new-fill.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-new-item.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-new-stroke.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-new-sublayer.svg` | VectorCraft contributors | Original work, drawn for VectorCraft: a layer row with a new-item square nested under it | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-objects-on-path.svg` | VectorCraft contributors | Original work, drawn for VectorCraft: three small squares along a curve | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-options.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-bullets.svg` | VectorCraft contributors | Original work, drawn for VectorCraft: three dots, each before a line | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-center.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-justify-all.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-justify-center.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-justify-left.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-justify-right.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-left.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-ltr.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-numbers.svg` | VectorCraft contributors | Original work, drawn for VectorCraft: the digits 1, 2 and 3, each before a line | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-right.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-para-rtl.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-parametric-shape.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-path-eraser.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pathfinder.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-perspective-select.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-perspective.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pf-crop.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pf-divide.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pf-exclude.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pf-intersect.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pf-merge.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pf-minus-back.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pf-minus-front.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pf-outline.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pf-trim.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pf-unite.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-place-symbol.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-polar-grid.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-polygon.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-print-tiling.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-pucker.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-puppet.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-quick-pen.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a line and a half circle with a dot at each point) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-rearrange.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-recolor-arrow.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a right arrow, a Recolor Artwork row that is recolored) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-recolor-arrow-off.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a dashed line without a head, a Recolor Artwork row that is excluded) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-rect.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-rect-cut.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-rect-grid.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-reference-point.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-remove-brush.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-reshape.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-reverse.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-rotate.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-rotate-view.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-rounded-rect.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-rule-evenodd.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-rule-nonzero.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-scale.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-scallop.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-screen-mode.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-selection.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-shape-builder.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-shaper.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-shared-edge.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-shear.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-slice-select.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-slice.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-slide-anchor.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-smooth.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-spiral.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-stroke-center.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-stroke-inside.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-stroke-outside.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-stroke.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-swap.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-swatch-global.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a square with a filled corner, a global process color) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-swatch-kinds.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-swatch-process.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a square, a process color) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-swatch-spot.svg` | VectorCraft contributors | Original work, drawn for VectorCraft (a dot in a ring, a spot color) | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-symbol-screener.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-symbol-scruncher.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-symbol-shifter.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-symbol-sizer.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-symbol-spinner.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-symbol-sprayer.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-symbol-stainer.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-symbol-styler.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-tangent-circle.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-touch-type.svg` | VectorCraft contributors (designed by ham9zah) | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-transform-panel.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-transparency.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-twirl.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-type.svg` | VectorCraft contributors (designed by ham9zah) | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-type-area.svg` | VectorCraft contributors (designed by ham9zah) | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-type-path.svg` | VectorCraft contributors (designed by ham9zah) | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-type-vertical.svg` | VectorCraft contributors (designed by ham9zah) | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-type-vertical-area.svg` | VectorCraft contributors (designed by ham9zah) | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-type-vertical-path.svg` | VectorCraft contributors (designed by ham9zah) | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-warp.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-width-profile.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-width.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-wrinkle.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-zoom-large.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
-| `assets/icons/dc-zoom-small.svg` | VectorCraft contributors | Original work, drawn for VectorCraft | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-actions.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-al-bottom.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-al-center.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-al-hcenter.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-al-left.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-al-right.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-al-top.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-al-vcenter.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-align.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-alignto-artboard.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-alignto-key.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-alignto-selection.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-anchor.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-anchor-smooth.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-appearance.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-arc.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-arc-three-point.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | The Three-Point Arc tool: an arc through its two ends and a third point |
+| `assets/icons/dc-arrow-down.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-arrow-extend.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-arrow-fill.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | The Selection and Direct Selection arrows' fill, painted black or white under their outline |
+| `assets/icons/dc-arrow-left.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-arrow-right.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-arrow-tip.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-arrow-up.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-artboard.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-artboard-options.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-artboards.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-blend.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-blend-align-page.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/icons/dc-blend-align-path.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 | |
+| `assets/icons/dc-bloat.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-blob-brush.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-cap-butt.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-cap-round.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-cap-square.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-center-hide.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-center-show.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-circle-points.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a circle with three dots on its edge) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-clear.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-color-guide.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-contour.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a solid rounded square inside four corner arcs, its offset outline); not derived from any other application's icon | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-corner-tool.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-crystallize.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-cube.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-curvature-circle.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (an arch with the circle that touches it at its top, and that circle's center) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-cycle-sizes.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (two stacked triangles, a panel's Cycle Display Sizes control) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dash-align.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dash-exact.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dimension.svg` | Osama Amin | Original work, drawn for Snipe Vector: a dimension line with arrowheads between two extension lines | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dir-off.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dir-on.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-direct.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dist-bottom.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dist-hcenter.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dist-hspace.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dist-left.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dist-right.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dist-top.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dist-vcenter.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-dist-vspace.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-draw-behind.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-draw-inside.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-draw-normal.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-ellipse.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-fill-area.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector: three crossing lines with the triangle they enclose filled | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-fill-none.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-filter.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-flare.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-folder.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-free-distort.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector: a quadrilateral with a handle on each corner | MIT OR Apache-2.0 | |
+| `assets/icons/dc-free-transform.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-fx.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-gamut.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-grad-conic.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-grad-diamond.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-grad-freeform.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-grad-linear.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-grad-radial.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-grad-stroke-across.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-grad-stroke-along.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-grad-stroke-within.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-gradient.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-graph-area.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-graph-bar.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-graph-column.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-graph-line.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-graph-pie.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-graph-radar.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-graph-scatter.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-graph-stacked-bar.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-graph-stacked-column.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-graphic-styles.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-grid-view.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-group-select.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-guide-horizontal.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a ruler down the left with a line across) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-guide-vertical.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a ruler along the top with a line down) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-help.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a question mark in a circle) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-join-bevel.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-join-miter.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-join-round.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-join.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-knife.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-lasso-enclosing.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-lasso-polygonal.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-lasso.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-line-cut.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-line.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-list-view.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-live-bucket.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-live-select.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-mask-none.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-measure.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-measure-inspect.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-mesh.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-mirror-cut.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-new-fill.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-new-item.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-new-stroke.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-new-sublayer.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector: a layer row with a new-item square nested under it | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-objects-on-path.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector: three small squares along a curve | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-options.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-bullets.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector: three dots, each before a line | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-center.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-justify-all.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-justify-center.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-justify-left.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-justify-right.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-left.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-ltr.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-numbers.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector: the digits 1, 2 and 3, each before a line | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-right.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-para-rtl.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-parametric-shape.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-path-eraser.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pathfinder.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-perspective-select.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-perspective.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pf-crop.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pf-divide.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pf-exclude.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pf-intersect.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pf-merge.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pf-minus-back.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pf-minus-front.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pf-outline.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pf-trim.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pf-unite.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-place-symbol.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-polar-grid.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-polygon.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-print-tiling.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-pucker.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-puppet.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-quick-pen.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a line and a half circle with a dot at each point) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-rearrange.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-recolor-arrow.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a right arrow, a Recolor Artwork row that is recolored) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-recolor-arrow-off.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a dashed line without a head, a Recolor Artwork row that is excluded) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-rect.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-rect-cut.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-rect-grid.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-reference-point.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-remove-brush.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-reshape.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-reverse.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-rotate.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-rotate-view.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-rounded-rect.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-rule-evenodd.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-rule-nonzero.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-scale.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-scallop.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-screen-mode.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-selection.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-shape-builder.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-shaper.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-shared-edge.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-shear.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-slice-select.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-slice.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-slide-anchor.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-smooth.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-spiral.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-stroke-center.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-stroke-inside.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-stroke-outside.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-stroke.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-swap.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-swatch-global.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a square with a filled corner, a global process color) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-swatch-kinds.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-swatch-process.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a square, a process color) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-swatch-spot.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector (a dot in a ring, a spot color) | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-symbol-screener.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-symbol-scruncher.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-symbol-shifter.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-symbol-sizer.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-symbol-spinner.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-symbol-sprayer.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-symbol-stainer.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-symbol-styler.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-tangent-circle.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-touch-type.svg` | Snipe Vector contributors (designed by ham9zah) | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-transform-panel.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-transparency.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-twirl.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-type.svg` | Snipe Vector contributors (designed by ham9zah) | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-type-area.svg` | Snipe Vector contributors (designed by ham9zah) | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-type-path.svg` | Snipe Vector contributors (designed by ham9zah) | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-type-vertical.svg` | Snipe Vector contributors (designed by ham9zah) | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-type-vertical-area.svg` | Snipe Vector contributors (designed by ham9zah) | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-type-vertical-path.svg` | Snipe Vector contributors (designed by ham9zah) | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-warp.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-width-profile.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-width.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-wrinkle.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-zoom-large.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
+| `assets/icons/dc-zoom-small.svg` | Snipe Vector contributors | Original work, drawn for Snipe Vector | MIT OR Apache-2.0 |  |
 | `assets/icons/ellipsis.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/eraser.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/eye-off.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
@@ -394,8 +388,8 @@ Generated-in-code art is original and has no file to list. This covers the defau
 | `assets/icons/paintbrush.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/palette.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/pen-tool.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
-| `assets/icons/pen-tool-add.svg` | Lucide Icons and Contributors; badge by VectorCraft contributors | https://lucide.dev (lucide-static v1.49.0 `pen-tool`; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) | Lucide's pen-tool with a plus badge |
-| `assets/icons/pen-tool-delete.svg` | Lucide Icons and Contributors; badge by VectorCraft contributors | https://lucide.dev (lucide-static v1.49.0 `pen-tool`; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) | Lucide's pen-tool with a minus badge |
+| `assets/icons/pen-tool-add.svg` | Lucide Icons and Contributors; badge by Snipe Vector contributors | https://lucide.dev (lucide-static v1.49.0 `pen-tool`; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) | Lucide's pen-tool with a plus badge |
+| `assets/icons/pen-tool-delete.svg` | Lucide Icons and Contributors; badge by Snipe Vector contributors | https://lucide.dev (lucide-static v1.49.0 `pen-tool`; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) | Lucide's pen-tool with a minus badge |
 | `assets/icons/pencil.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/pilcrow.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/pin.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
@@ -440,44 +434,44 @@ Generated-in-code art is original and has no file to list. This covers the defau
 | `assets/icons/waves.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/x.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC; derived from Feather, also MIT (`assets/icons/LICENSE-lucide.txt`) |  |
 | `assets/icons/zoom-in.svg` | Lucide Icons and Contributors | https://lucide.dev (lucide-static v1.49.0; header kept in file) | ISC; derived from Feather, also MIT (`assets/icons/LICENSE-lucide.txt`) |  |
-| `docs/images/dusk-poster.png` | VectorCraft contributors | Rendered by VectorCraft from `examples/dusk-poster.vectorcraft` | MIT OR Apache-2.0 |  |
-| `examples/dusk-poster.vectorcraft` | VectorCraft contributors | Original artwork built through the VectorCraft command API | MIT OR Apache-2.0 |  |
-| `examples/dusk-poster.svg` | VectorCraft contributors | SVG export of the above | MIT OR Apache-2.0 |  |
-| `docs/images/shot-1-neon.png` | VectorCraft contributors | Screenshot of VectorCraft itself (VectorCraft/Lucide UI icons only), editing `examples/neon-drive.vectorcraft` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-2-ribbons.png` | VectorCraft contributors | Screenshot of VectorCraft itself, editing `examples/ribbons.vectorcraft` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-3-sheet.png` | VectorCraft contributors | Screenshot of VectorCraft itself, editing `examples/feature-sheet.vectorcraft` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-4-bezier.png` | VectorCraft contributors | Screenshot of VectorCraft itself, editing `examples/feature-sheet.vectorcraft` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-5-perspective.png` | VectorCraft contributors | Screenshot of VectorCraft itself, editing `examples/perspective-city.vectorcraft` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-6-revolve.png` | VectorCraft contributors | Screenshot of VectorCraft itself, editing `examples/still-life.vectorcraft` | MIT OR Apache-2.0 |  |
-| `docs/images/shot-7-dimensions.png` | VectorCraft contributors | Screenshot of VectorCraft itself, editing `examples/bracket-drawing.vectorcraft` | MIT OR Apache-2.0 |  |
-| `docs/images/art-still-life.png` | VectorCraft contributors | Rendered by VectorCraft from `examples/still-life.vectorcraft` | MIT OR Apache-2.0 |  |
-| `examples/still-life.vectorcraft` | VectorCraft contributors | Original artwork built through the VectorCraft command API | MIT OR Apache-2.0 |  |
-| `examples/bracket-drawing.vectorcraft` | VectorCraft contributors | Original drawing built through the VectorCraft command API | MIT OR Apache-2.0 |  |
-| `docs/images/art-neon-drive.png` | VectorCraft contributors | Rendered by VectorCraft from `examples/neon-drive.vectorcraft` | MIT OR Apache-2.0 |  |
-| `docs/images/art-ribbons.png` | VectorCraft contributors | Rendered by VectorCraft from `examples/ribbons.vectorcraft` | MIT OR Apache-2.0 |  |
-| `docs/images/art-pathfinder.png` | VectorCraft contributors | Rendered by VectorCraft from `examples/feature-sheet.vectorcraft` (artboard 1) | MIT OR Apache-2.0 |  |
-| `docs/images/art-mesh.png` | VectorCraft contributors | Rendered by VectorCraft from `examples/feature-sheet.vectorcraft` (artboard 2) | MIT OR Apache-2.0 |  |
-| `docs/images/art-repeat.png` | VectorCraft contributors | Rendered by VectorCraft from `examples/feature-sheet.vectorcraft` (artboard 3) | MIT OR Apache-2.0 |  |
-| `docs/images/art-envelope.png` | VectorCraft contributors | Rendered by VectorCraft from `examples/feature-sheet.vectorcraft` (artboard 4) | MIT OR Apache-2.0 |  |
-| `examples/neon-drive.vectorcraft` | VectorCraft contributors | Original artwork built through the VectorCraft command API | MIT OR Apache-2.0 |  |
-| `examples/ribbons.vectorcraft` | VectorCraft contributors | Original artwork built through the VectorCraft command API | MIT OR Apache-2.0 |  |
-| `examples/feature-sheet.vectorcraft` | VectorCraft contributors | Original artwork built through the VectorCraft command API | MIT OR Apache-2.0 |  |
-| `examples/perspective-city.vectorcraft` | VectorCraft contributors | Original artwork built through the VectorCraft command API | MIT OR Apache-2.0 |  |
-| `crates/engine/tests/fixtures/jpeg2000/checker.jp2` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | a 2 × 2 checker encoded with FFmpeg's JPEG 2000 encoder; SHA-256 `3de9c2bb5b8aaec241d939b795002a68eb3d50e41d51c43368000804ad3de057` |
-| `crates/engine/tests/fixtures/jpeg2000/checker-raw.j2k` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | a 2 × 2 checker encoded with FFmpeg's JPEG 2000 encoder; SHA-256 `76fa51ab8ccbc2534098b26b8e7fe16dd886e2b6298ba52d06a6b1bde9b61d9e` |
-| `crates/engine/tests/fixtures/jpeg2000/checker-300ppi.jp2` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | a 2 × 2 checker encoded with FFmpeg's JPEG 2000 encoder; SHA-256 `1b1aeed8975d3cdc832da6ecf5855852d07d0c490105121e61a8aefb31af009b` |
-| `crates/engine/tests/fixtures/heif/quadrants.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | 32 × 32 red, green, blue and white quadrants encoded with libheif's `heif-enc` 1.23.2 (x265); SHA-256 `122d14963fe899daa736cd216902cf4fc8f2192b3a0ba81f94004adcd71a0ff5` |
-| `crates/engine/tests/fixtures/heif/quadrants-alpha.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the quadrants with a transparent right half, encoded with `heif-enc` 1.23.2; SHA-256 `55b5a537401ead742714c3a1bc526559ec8c1ba97cdb7f43ac63f4037167475b` |
-| `crates/engine/tests/fixtures/heif/quadrants-10bit.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the quadrants at 10 bits, encoded with `heif-enc` 1.23.2; SHA-256 `11014848c6a838e5799d87e034eff1b06b816712ed70ba451bd582d72741774f` |
-| `crates/engine/tests/fixtures/heif/quadrants-grid.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | 128 × 128 quadrants as a 2 × 2 grid of 64 × 64 tiles, encoded with `heif-enc` 1.23.2; SHA-256 `5802f8715110954eb9c58d4bdcc10d1200426a48cf726f1b88dfb60da825ba7a` |
-| `crates/engine/tests/fixtures/heif/quadrants-300ppi.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the quadrants with EXIF resolution tags of 300 ppi, encoded with `heif-enc` 1.23.2; SHA-256 `6a344a6de04fc5fceaee46b6e0028b12478c90bdcb6f6f14ed8c86a44cb203d7` |
-| `crates/engine/tests/fixtures/heif/wide-rotated.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | 32 × 16 red and blue halves stored with a quarter-turn rotation, encoded with `heif-enc` 1.23.2; SHA-256 `e3a2c3a9beb4066c13d6deb8e1311805c6aac485fde8784f1ee317dd95b89973` |
-| `crates/engine/tests/fixtures/heif/wide-rotated-300x150.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the rotated halves with EXIF resolution tags of 300 ppi across and 150 ppi down, encoded with `heif-enc` 1.23.2; SHA-256 `79ad7945cd2c1ea9d3e70ac9b93d9a162fd8ce37541a0f3de44e12f04745921d` |
-| `crates/engine/tests/fixtures/heif/tones.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | 32 × 32 quadrants of four mid tones, encoded with `heif-enc` 1.23.2; SHA-256 `29ed7d75fbfbc4c298eb2da3a6b62625a150cd6bfe5b7ff1d847437501b1b4b1` |
-| `crates/engine/tests/fixtures/heif/tones-p3-nclx.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the tones labeled Display P3 in an `nclx` color box, encoded with `heif-enc` 1.23.2; SHA-256 `baeb32ffa58ac1ac29a00c9e388b9281f4acb4695c4681e4933d0ad061447101` |
-| `crates/engine/tests/fixtures/heif/tones-p3-icc.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the tones with VectorCraft's own Display P3 ICC profile (`vectorcraft_color::cms::icc_bytes`), encoded with `heif-enc` 1.23.2; SHA-256 `472e1a123b9515926a8985a04c3f680387e8c410dbf8f7ff0cfb8cb99c89e93b` |
-| `crates/engine/tests/fixtures/heif/tones-p3-icc-only.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the tones with VectorCraft's own Display P3 ICC profile as their only color box, encoded with `heif-enc` 1.23.2; SHA-256 `2654fdd21e56641107db20b3f4d0a66a86420ac040d42ddf55e20f7e789d5c55` |
-| `crates/engine/tests/fixtures/heif/quadrants-grid16.heic` | VectorCraft contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | 32 × 32 quadrants as a 2 × 2 grid of 16 × 16 tiles, each cropped from a 64 × 64 picture, encoded with `heif-enc` 1.23.2; SHA-256 `bd114ee66cdac10142729dc9dddfa1cd96993a5cefa54c2f25b65496652f007f` |
+| `docs/images/dusk-poster.png` | Snipe Vector contributors | Rendered by Snipe Vector from `examples/dusk-poster.snipevector` | MIT OR Apache-2.0 |  |
+| `examples/dusk-poster.snipevector` | Snipe Vector contributors | Original artwork built through the Snipe Vector command API | MIT OR Apache-2.0 |  |
+| `examples/dusk-poster.svg` | Snipe Vector contributors | SVG export of the above | MIT OR Apache-2.0 |  |
+| `docs/images/shot-1-neon.png` | Snipe Vector contributors | Screenshot of the pre-rename app (VectorCraft UI); re-capture pending (see BRANDING-ASSETS-NEEDED.md), editing `examples/neon-drive.snipevector` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-2-ribbons.png` | Snipe Vector contributors | Screenshot of the pre-rename app (VectorCraft UI); re-capture pending (see BRANDING-ASSETS-NEEDED.md), editing `examples/ribbons.snipevector` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-3-sheet.png` | Snipe Vector contributors | Screenshot of the pre-rename app (VectorCraft UI); re-capture pending (see BRANDING-ASSETS-NEEDED.md), editing `examples/feature-sheet.snipevector` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-4-bezier.png` | Snipe Vector contributors | Screenshot of the pre-rename app (VectorCraft UI); re-capture pending (see BRANDING-ASSETS-NEEDED.md), editing `examples/feature-sheet.snipevector` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-5-perspective.png` | Snipe Vector contributors | Screenshot of the pre-rename app (VectorCraft UI); re-capture pending (see BRANDING-ASSETS-NEEDED.md), editing `examples/perspective-city.snipevector` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-6-revolve.png` | Snipe Vector contributors | Screenshot of the pre-rename app (VectorCraft UI); re-capture pending (see BRANDING-ASSETS-NEEDED.md), editing `examples/still-life.snipevector` | MIT OR Apache-2.0 |  |
+| `docs/images/shot-7-dimensions.png` | Snipe Vector contributors | Screenshot of the pre-rename app (VectorCraft UI); re-capture pending (see BRANDING-ASSETS-NEEDED.md), editing `examples/bracket-drawing.snipevector` | MIT OR Apache-2.0 |  |
+| `docs/images/art-still-life.png` | Snipe Vector contributors | Rendered by Snipe Vector from `examples/still-life.snipevector` | MIT OR Apache-2.0 |  |
+| `examples/still-life.snipevector` | Snipe Vector contributors | Original artwork built through the Snipe Vector command API | MIT OR Apache-2.0 |  |
+| `examples/bracket-drawing.snipevector` | Snipe Vector contributors | Original drawing built through the Snipe Vector command API | MIT OR Apache-2.0 |  |
+| `docs/images/art-neon-drive.png` | Snipe Vector contributors | Rendered by Snipe Vector from `examples/neon-drive.snipevector` | MIT OR Apache-2.0 |  |
+| `docs/images/art-ribbons.png` | Snipe Vector contributors | Rendered by Snipe Vector from `examples/ribbons.snipevector` | MIT OR Apache-2.0 |  |
+| `docs/images/art-pathfinder.png` | Snipe Vector contributors | Rendered by Snipe Vector from `examples/feature-sheet.snipevector` (artboard 1) | MIT OR Apache-2.0 |  |
+| `docs/images/art-mesh.png` | Snipe Vector contributors | Rendered by Snipe Vector from `examples/feature-sheet.snipevector` (artboard 2) | MIT OR Apache-2.0 |  |
+| `docs/images/art-repeat.png` | Snipe Vector contributors | Rendered by Snipe Vector from `examples/feature-sheet.snipevector` (artboard 3) | MIT OR Apache-2.0 |  |
+| `docs/images/art-envelope.png` | Snipe Vector contributors | Rendered by Snipe Vector from `examples/feature-sheet.snipevector` (artboard 4) | MIT OR Apache-2.0 |  |
+| `examples/neon-drive.snipevector` | Snipe Vector contributors | Original artwork built through the Snipe Vector command API | MIT OR Apache-2.0 |  |
+| `examples/ribbons.snipevector` | Snipe Vector contributors | Original artwork built through the Snipe Vector command API | MIT OR Apache-2.0 |  |
+| `examples/feature-sheet.snipevector` | Snipe Vector contributors | Original artwork built through the Snipe Vector command API | MIT OR Apache-2.0 |  |
+| `examples/perspective-city.snipevector` | Snipe Vector contributors | Original artwork built through the Snipe Vector command API | MIT OR Apache-2.0 |  |
+| `crates/engine/tests/fixtures/jpeg2000/checker.jp2` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | a 2 × 2 checker encoded with FFmpeg's JPEG 2000 encoder; SHA-256 `3de9c2bb5b8aaec241d939b795002a68eb3d50e41d51c43368000804ad3de057` |
+| `crates/engine/tests/fixtures/jpeg2000/checker-raw.j2k` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | a 2 × 2 checker encoded with FFmpeg's JPEG 2000 encoder; SHA-256 `76fa51ab8ccbc2534098b26b8e7fe16dd886e2b6298ba52d06a6b1bde9b61d9e` |
+| `crates/engine/tests/fixtures/jpeg2000/checker-300ppi.jp2` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | a 2 × 2 checker encoded with FFmpeg's JPEG 2000 encoder; SHA-256 `1b1aeed8975d3cdc832da6ecf5855852d07d0c490105121e61a8aefb31af009b` |
+| `crates/engine/tests/fixtures/heif/quadrants.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | 32 × 32 red, green, blue and white quadrants encoded with libheif's `heif-enc` 1.23.2 (x265); SHA-256 `122d14963fe899daa736cd216902cf4fc8f2192b3a0ba81f94004adcd71a0ff5` |
+| `crates/engine/tests/fixtures/heif/quadrants-alpha.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the quadrants with a transparent right half, encoded with `heif-enc` 1.23.2; SHA-256 `55b5a537401ead742714c3a1bc526559ec8c1ba97cdb7f43ac63f4037167475b` |
+| `crates/engine/tests/fixtures/heif/quadrants-10bit.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the quadrants at 10 bits, encoded with `heif-enc` 1.23.2; SHA-256 `11014848c6a838e5799d87e034eff1b06b816712ed70ba451bd582d72741774f` |
+| `crates/engine/tests/fixtures/heif/quadrants-grid.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | 128 × 128 quadrants as a 2 × 2 grid of 64 × 64 tiles, encoded with `heif-enc` 1.23.2; SHA-256 `5802f8715110954eb9c58d4bdcc10d1200426a48cf726f1b88dfb60da825ba7a` |
+| `crates/engine/tests/fixtures/heif/quadrants-300ppi.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the quadrants with EXIF resolution tags of 300 ppi, encoded with `heif-enc` 1.23.2; SHA-256 `6a344a6de04fc5fceaee46b6e0028b12478c90bdcb6f6f14ed8c86a44cb203d7` |
+| `crates/engine/tests/fixtures/heif/wide-rotated.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | 32 × 16 red and blue halves stored with a quarter-turn rotation, encoded with `heif-enc` 1.23.2; SHA-256 `e3a2c3a9beb4066c13d6deb8e1311805c6aac485fde8784f1ee317dd95b89973` |
+| `crates/engine/tests/fixtures/heif/wide-rotated-300x150.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the rotated halves with EXIF resolution tags of 300 ppi across and 150 ppi down, encoded with `heif-enc` 1.23.2; SHA-256 `79ad7945cd2c1ea9d3e70ac9b93d9a162fd8ce37541a0f3de44e12f04745921d` |
+| `crates/engine/tests/fixtures/heif/tones.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | 32 × 32 quadrants of four mid tones, encoded with `heif-enc` 1.23.2; SHA-256 `29ed7d75fbfbc4c298eb2da3a6b62625a150cd6bfe5b7ff1d847437501b1b4b1` |
+| `crates/engine/tests/fixtures/heif/tones-p3-nclx.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the tones labeled Display P3 in an `nclx` color box, encoded with `heif-enc` 1.23.2; SHA-256 `baeb32ffa58ac1ac29a00c9e388b9281f4acb4695c4681e4933d0ad061447101` |
+| `crates/engine/tests/fixtures/heif/tones-p3-icc.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the tones with VectorCraft's own Display P3 ICC profile (`vectorcraft_color::cms::icc_bytes`), encoded with `heif-enc` 1.23.2; SHA-256 `472e1a123b9515926a8985a04c3f680387e8c410dbf8f7ff0cfb8cb99c89e93b` |
+| `crates/engine/tests/fixtures/heif/tones-p3-icc-only.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | the tones with VectorCraft's own Display P3 ICC profile as their only color box, encoded with `heif-enc` 1.23.2; SHA-256 `2654fdd21e56641107db20b3f4d0a66a86420ac040d42ddf55e20f7e789d5c55` |
+| `crates/engine/tests/fixtures/heif/quadrants-grid16.heic` | Snipe Vector contributors | Original test image authored for VectorCraft's tests | MIT OR Apache-2.0 | 32 × 32 quadrants as a 2 × 2 grid of 16 × 16 tiles, each cropped from a 64 × 64 picture, encoded with `heif-enc` 1.23.2; SHA-256 `bd114ee66cdac10142729dc9dddfa1cd96993a5cefa54c2f25b65496652f007f` |
 
 ## Assets embedded by the PDF backend
 

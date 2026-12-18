@@ -1,4 +1,4 @@
-//! Fonts from the optional craft-fonts build input (<https://github.com/storytold/craft-fonts>).
+//! Fonts from the optional craft-fonts build input (<https://github.com/steve12345585/snipe-fonts>).
 //!
 //! Built with `CRAFT_FONTS_DIR=<craft-fonts checkout>`, [`CRAFT_FONTS`] holds every font in its
 //! manifest (Japanese UI and document fonts, Arabic fonts and Noto Sans Thai); built without it,
@@ -19,7 +19,7 @@ pub static SERVED_FONTS: &[ServedFace] = include!(concat!(env!("OUT_DIR"), "/cra
 
 /// A craft-fonts face the web (wasm32) build fetches from beside the wasm instead of embedding,
 /// listed in `crates/text/web-fonts.txt` (empty unless built with `CRAFT_FONTS_DIR`). Fetched into
-/// the document font database by `apps/vectorcraft-web/src/fonts.rs`; copied into the site by
+/// the document font database by `apps/snipevector-web/src/fonts.rs`; copied into the site by
 /// `cargo xtask web-fonts`.
 pub struct WebFont {
     pub family: &'static str,

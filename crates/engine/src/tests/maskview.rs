@@ -3,7 +3,7 @@
 
 use craft_geom::Affine;
 use serde_json::json;
-use vectorcraft_render::{RenderOptions, Renderer};
+use snipevector_render::{RenderOptions, Renderer};
 
 use crate::*;
 

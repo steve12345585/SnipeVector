@@ -5,8 +5,8 @@
 
 use craft_geom::{PathData, Point, Rect};
 use serde_json::{Value, json};
-use vectorcraft_doc::{LiveShape, NodeKind, TextKind};
-use vectorcraft_tools::{Mods, PointerEvent, PointerKind};
+use snipevector_doc::{LiveShape, NodeKind, TextKind};
+use snipevector_tools::{Mods, PointerEvent, PointerKind};
 
 use crate::*;
 

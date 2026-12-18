@@ -257,15 +257,15 @@ fn tabs_for_spaces(s: &str, n: usize) -> String {
 /// The text placed type gets from a text file, an RTF file or a Word document.
 pub(super) struct Story {
     /// The text in runs of one character formatting; paragraphs are separated by `\n`.
-    pub(super) runs: Vec<vectorcraft_doc::TextRun>,
+    pub(super) runs: Vec<snipevector_doc::TextRun>,
     /// Each paragraph's attributes; empty: the defaults.
-    pub(super) paras: Vec<vectorcraft_doc::ParaStyle>,
+    pub(super) paras: Vec<snipevector_doc::ParaStyle>,
 }
 
 impl Story {
     /// `text` in the default character and paragraph attributes.
     pub(super) fn plain(text: String) -> Self {
-        Self { runs: vec![vectorcraft_doc::TextRun::new(text, vectorcraft_doc::CharStyle::default())], paras: vec![] }
+        Self { runs: vec![snipevector_doc::TextRun::new(text, snipevector_doc::CharStyle::default())], paras: vec![] }
     }
 
     /// The text without its formatting.
@@ -276,8 +276,8 @@ impl Story {
 
 /// The area type of `story` filling `frame` (at the origin; placing moves it), its superscripts,
 /// subscripts and small caps in the proportions of `setup` (Document Setup).
-pub(super) fn area_text(story: Story, frame: Rect, setup: &vectorcraft_doc::DocSetup) -> vectorcraft_doc::TextObject {
-    let mut t = vectorcraft_doc::TextObject::point(Point::ORIGIN, "", vectorcraft_doc::CharStyle::default());
+pub(super) fn area_text(story: Story, frame: Rect, setup: &snipevector_doc::DocSetup) -> snipevector_doc::TextObject {
+    let mut t = snipevector_doc::TextObject::point(Point::ORIGIN, "", snipevector_doc::CharStyle::default());
     if !story.runs.is_empty() {
         t.runs = story.runs;
     }
@@ -290,7 +290,7 @@ pub(super) fn area_text(story: Story, frame: Rect, setup: &vectorcraft_doc::DocS
     if !story.paras.is_empty() {
         t.set_paragraph_styles(story.paras);
     }
-    t.kind = vectorcraft_doc::TextKind::Area { frame: shapes::rectangle(Rect::from_origin_size(Point::ORIGIN, frame.size())) };
+    t.kind = snipevector_doc::TextKind::Area { frame: shapes::rectangle(Rect::from_origin_size(Point::ORIGIN, frame.size())) };
     t.system_layout = setup.system_layout;
     crate::cmd::typecmd::refresh_bounds(&mut t);
     t

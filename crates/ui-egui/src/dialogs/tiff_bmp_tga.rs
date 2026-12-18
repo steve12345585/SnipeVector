@@ -4,11 +4,11 @@
 
 use craft::ui::patterns::form_dialogs::{DialogFields, Param};
 use serde_json::{Map, Value, json};
-use vectorcraft_render::encode::bmp::{self, BmpOptions};
-use vectorcraft_render::encode::jpeg::ColorModel;
-use vectorcraft_render::encode::quantize::{Dither, PaletteOptions, Reduction};
-use vectorcraft_render::encode::tga::{self, TgaOptions};
-use vectorcraft_render::encode::tiff::{ByteOrder, TiffOptions};
+use snipevector_render::encode::bmp::{self, BmpOptions};
+use snipevector_render::encode::jpeg::ColorModel;
+use snipevector_render::encode::quantize::{Dither, PaletteOptions, Reduction};
+use snipevector_render::encode::tga::{self, TgaOptions};
+use snipevector_render::encode::tiff::{ByteOrder, TiffOptions};
 
 use super::png_options::{check, choice};
 

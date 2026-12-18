@@ -3,8 +3,8 @@
 
 use craft_geom::{Point, Vec2};
 use serde_json::json;
-use vectorcraft_doc::NodeKind;
-use vectorcraft_tools::{PointerEvent, PointerKind};
+use snipevector_doc::NodeKind;
+use snipevector_tools::{PointerEvent, PointerKind};
 
 use crate::*;
 

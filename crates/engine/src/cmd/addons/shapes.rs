@@ -13,8 +13,8 @@ use std::ops::RangeInclusive;
 
 use craft_geom::{Affine, FillRule, Point, Rect, shapes};
 use serde_json::{Value, json};
-use vectorcraft_doc::{LiveShape, NodeId, NodeKind};
-use vectorcraft_tools::addons::box3d::CustomShape;
+use snipevector_doc::{LiveShape, NodeId, NodeKind};
+use snipevector_tools::addons::box3d::CustomShape;
 
 use super::super::create::insert_look;
 use super::super::{

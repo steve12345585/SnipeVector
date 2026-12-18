@@ -9,7 +9,7 @@
 //! `mapInvisible` draws the mapped art without the solid's faces.
 //!
 //! The surfaces of Extrude & Bevel (Classic) are numbered through its solids in the order they are
-//! built, each solid's as [`vectorcraft_three_d::extrude_surfaces`] lists them. Revolve (Classic)
+//! built, each solid's as [`snipevector_three_d::extrude_surfaces`] lists them. Revolve (Classic)
 //! has one surface, its swept side (in a group, the side of the member with the longest profile).
 //! A map whose number is past the object's surfaces draws nothing.
 
@@ -18,9 +18,9 @@ use std::sync::Arc;
 
 use craft_geom::{Affine, BezPath, FillRule, PathData, Point, Rect};
 use serde_json::{Map, Value, json};
-use vectorcraft_doc::color::{Color, Paint};
-use vectorcraft_doc::{Appearance, AppearanceItem, Document, FillLayer, Node, NodeId, NodeKind};
-use vectorcraft_three_d::{Extrude, FaceMap, Facet, MapCell, PlanarFace, SolidSurface, SurfaceKind, View};
+use snipevector_doc::color::{Color, Paint};
+use snipevector_doc::{Appearance, AppearanceItem, Document, FillLayer, Node, NodeId, NodeKind};
+use snipevector_three_d::{Extrude, FaceMap, Facet, MapCell, PlanarFace, SolidSurface, SurfaceKind, View};
 
 use super::{
     MAX_ELEMENTS, MAX_SURFACE_CUTS, MAX_SURFACE_POINTS, NotMapped, SURFACE_SEAM, SURFACE_TOLERANCE, Unrolled, counterclockwise, map_path, pieces_of,
@@ -270,7 +270,7 @@ impl<'a> MapArt<'a> {
                     continue;
                 };
                 let Some((bounds, options, view)) = layout.ends else { continue };
-                let Some(map) = vectorcraft_three_d::extrude_face_map(bounds, options, view, end) else { continue };
+                let Some(map) = snipevector_three_d::extrude_face_map(bounds, options, view, end) else { continue };
                 parts.extend(self.end_art(id, m, (end, &map), center, f, &recolor, budget, copies)?);
             } else if let Some(cell) = f.cell.as_deref() {
                 let (Some(m), Some(surface)) = (self.map_of(layout.first + cell.surface), layout.surfaces.get(cell.surface)) else { continue };
@@ -332,12 +332,12 @@ impl<'a> MapArt<'a> {
                     front.move_to(first);
                     part.iter().skip(1).for_each(|p| front.line_to(*p));
                     front.close_path();
-                    let cut = vectorcraft_pathops::boolean(
+                    let cut = snipevector_pathops::boolean(
                         &placed,
                         piece.rule,
                         &PathData::from_bezpath(&front),
                         FillRule::NonZero,
-                        vectorcraft_pathops::BoolOp::Intersect,
+                        snipevector_pathops::BoolOp::Intersect,
                     );
                     rule = FillRule::NonZero;
                     map_path(&cut, map, affine, room)
@@ -695,12 +695,12 @@ fn cell_art(
         let (path, rule) = if whole {
             (path, piece.rule)
         } else {
-            let cut = vectorcraft_pathops::boolean(
+            let cut = snipevector_pathops::boolean(
                 &PathData::from_bezpath(&path),
                 piece.rule,
                 &f.path(),
                 FillRule::NonZero,
-                vectorcraft_pathops::BoolOp::Intersect,
+                snipevector_pathops::BoolOp::Intersect,
             );
             (cut.to_bezpath(), FillRule::NonZero)
         };
@@ -744,7 +744,7 @@ fn el_is_finite(el: &craft_geom::kurbo::PathEl) -> bool {
 fn piece_node(
     id: NodeId,
     mut paint: Paint,
-    (opacity, blend): (f32, vectorcraft_doc::color::BlendMode),
+    (opacity, blend): (f32, snipevector_doc::color::BlendMode),
     (path, rule): (BezPath, FillRule),
     gradient_map: Affine,
     recolor: &dyn Fn(Color) -> Color,
@@ -761,12 +761,12 @@ fn piece_node(
     for item in appearance.items.iter_mut() {
         if let AppearanceItem::Fill(f) = item {
             // Pattern tiles keep their colors: the document's pattern draws them.
-            vectorcraft_doc::recolor::map_paint(&mut f.paint, recolor);
+            snipevector_doc::recolor::map_paint(&mut f.paint, recolor);
         }
     }
     if let (Some(width), Some(AppearanceItem::Fill(f))) = (seam, appearance.items.first()) {
-        let mut stroke = vectorcraft_doc::StrokeLayer::new(f.paint.clone(), width);
-        stroke.join = vectorcraft_doc::LineJoin::Round;
+        let mut stroke = snipevector_doc::StrokeLayer::new(f.paint.clone(), width);
+        stroke.join = snipevector_doc::LineJoin::Round;
         appearance.items.push(AppearanceItem::Stroke(stroke));
     }
     let mut node = Node::path(id, PathData::from_bezpath(&path), appearance);

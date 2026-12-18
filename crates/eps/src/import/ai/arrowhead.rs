@@ -6,11 +6,11 @@
 //! open stroked path with no fill whose anchors and handles all lie on that line, 1 pt wide. The
 //! sample ends where the line stops under the head. The rest of the art that paints is the head;
 //! its tip is its rightmost point, and a symbol unit is one point on a 1 pt stroke at 100 %, so a
-//! unit is the head's weight as it is for VectorCraft's own heads. Art that paints nothing (the
+//! unit is the head's weight as it is for Snipe Vector's own heads. Art that paints nothing (the
 //! frame of the symbol's box, hidden or fully transparent art) is left out.
 
 use craft_geom::{Affine, FillRule, PathData, Point};
-use vectorcraft_doc::{AppearanceItem, CustomArrowhead, Node, NodeKind, StrokeLayer};
+use snipevector_doc::{AppearanceItem, CustomArrowhead, Node, NodeKind, StrokeLayer};
 
 /// The most anchors an arrowhead symbol's art is read with, outlined strokes included, before its
 /// shapes are united.
@@ -41,7 +41,7 @@ pub(super) fn head(name: &str, art: &Node) -> Option<CustomArrowhead> {
         return None;
     }
     let refs: Vec<(&PathData, FillRule)> = parts.shapes.iter().map(|(p, r)| (p, *r)).collect();
-    let area = vectorcraft_pathops::try_unite_all(&refs).ok()?;
+    let area = snipevector_pathops::try_unite_all(&refs).ok()?;
     let b = area.bounds().filter(|b| b.is_finite() && b.height() > 1e-9)?;
     let tip = b.x1;
     // Head units: x back from the tip, y across to the right of the way the head points (down).
@@ -134,7 +134,7 @@ impl Parts {
             self.shapes.push((path.clone(), rule));
         }
         for s in strokes {
-            let outline = vectorcraft_effects::stroke::outline_region(path, rule, s);
+            let outline = snipevector_effects::stroke::outline_region(path, rule, s);
             self.room(outline.anchor_count())?;
             if !outline.subpaths.is_empty() {
                 self.shapes.push((outline, FillRule::NonZero));
@@ -185,8 +185,8 @@ mod tests {
     use std::sync::Arc;
 
     use craft_geom::{PathData, Point, SubPath};
-    use vectorcraft_color::{Color, Paint};
-    use vectorcraft_doc::{Appearance, Node, NodeId, OpacityMask};
+    use snipevector_color::{Color, Paint};
+    use snipevector_doc::{Appearance, Node, NodeId, OpacityMask};
 
     use super::head;
 

@@ -5,7 +5,7 @@
 
 use craft_geom::{FillRule, Point, Rect};
 use kurbo::{BezPath, Shape};
-use vectorcraft_doc::{Document, Node, NodeKind, Unit};
+use snipevector_doc::{Document, Node, NodeKind, Unit};
 
 use super::*;
 

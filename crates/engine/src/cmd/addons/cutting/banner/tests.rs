@@ -4,8 +4,8 @@ use std::sync::Arc;
 
 use craft_geom::{Point, Rect, shapes};
 use serde_json::{Value, json};
-use vectorcraft_color::Paint;
-use vectorcraft_doc::{Appearance, Node, NodeKind};
+use snipevector_color::Paint;
+use snipevector_doc::{Appearance, Node, NodeKind};
 
 use super::{grommet_centers, hem_lines};
 use crate::*;

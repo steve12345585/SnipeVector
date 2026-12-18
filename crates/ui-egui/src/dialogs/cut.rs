@@ -39,13 +39,13 @@ use craft::ui::sections::{DialogRole, FooterButton};
 use craft::ui::text::SelectableText;
 use egui::{Color32, Rect, Stroke, pos2};
 use serde_json::{Map, Value, json};
-use vectorcraft_doc::Selection;
-use vectorcraft_engine::cmd::fileio;
+use snipevector_doc::Selection;
+use snipevector_engine::cmd::fileio;
 
 use super::dxf_options::{check_param, choice_param};
 use super::form;
 use super::host::open_held;
-use crate::{VectorcraftApp, io};
+use crate::{SnipeVectorApp, io};
 
 /// The dialog kind of Cut.
 pub const KIND: &str = "cut";
@@ -59,7 +59,7 @@ const SENDING: &str = "__sending";
 /// How the last send ended: `{ok, message}`.
 const SENT: &str = "__sent";
 /// The `usbDevice` value that sends to the one connected cutter with the chosen machine's USB ids
-/// ([`vectorcraft_cut::device::default_usb_cutter`]).
+/// ([`snipevector_cut::device::default_usb_cutter`]).
 #[cfg(not(target_arch = "wasm32"))]
 const FIRST_CUTTER: &str = "first";
 /// The serial speed by default, bits per second.
@@ -225,7 +225,7 @@ impl Catalog {
     /// nothing.
     #[cfg(not(target_arch = "wasm32"))]
     fn with_ports(mut self) -> Self {
-        use vectorcraft_cut::device::{self, Connection};
+        use snipevector_cut::device::{self, Connection};
         self.usb = device::usb_cutters()
             .unwrap_or_default()
             .into_iter()
@@ -266,7 +266,7 @@ struct Made {
     /// The params of `cut.preview` or `cut.dryRun`.
     params: Value,
     /// The active document; held weakly so that its allocation is not reused for another document while compared.
-    document: Weak<vectorcraft_doc::Document>,
+    document: Weak<snipevector_doc::Document>,
     /// The selection.
     selection: Selection,
 }
@@ -278,7 +278,7 @@ impl PartialEq for Made {
 }
 
 /// What `params` are made from in the active document now.
-fn preview_key(app: &VectorcraftApp, params: &Value) -> Option<Made> {
+fn preview_key(app: &SnipeVectorApp, params: &Value) -> Option<Made> {
     let st = app.session.active()?;
     Some(Made { params: params.clone(), document: Arc::downgrade(&st.doc), selection: st.selection.clone() })
 }
@@ -301,7 +301,7 @@ pub(crate) struct Open {
 
 /// A send running in the background.
 struct Sending {
-    control: Arc<vectorcraft_cut::send::Control>,
+    control: Arc<snipevector_cut::send::Control>,
     /// The bytes sent, or why the send stopped, once it ends.
     done: mpsc::Receiver<Result<usize, String>>,
     thread: Option<std::thread::JoinHandle<()>>,
@@ -319,7 +319,7 @@ impl Drop for Sending {
 }
 
 /// Whether Cut is open.
-pub(crate) fn is_open(app: &VectorcraftApp) -> bool {
+pub(crate) fn is_open(app: &SnipeVectorApp) -> bool {
     app.cut_dialog.is_some() && app.dialogs().is_some_and(|d| d.with(|h| h.get_by_id::<HostedParamDialog>(dialog_id(KIND)).is_some()))
 }
 
@@ -408,17 +408,17 @@ fn connection_rows(catalog: &Catalog, fields: &DialogFields) -> Vec<Param> {
     let kind = connection_kind(fields);
     let mut cutters = vec![(FIRST_CUTTER.to_string(), Label::from(tl!("Cutter for This Machine").to_string()))];
     cutters.extend(catalog.usb.iter().map(|(at, name)| (at.clone(), Label::from(name.clone()))));
-    let usb = if vectorcraft_cut::device::USB { "USB" } else { "USB (unavailable)" };
+    let usb = if snipevector_cut::device::USB { "USB" } else { "USB (unavailable)" };
     let kinds = [("usb", usb), ("serial", "Serial Port"), ("network", "Network"), ("file", "File or Device")];
     vec![
         Param::section(tl!("Connection")),
         choice_param(
             "connection",
             tl!("Connection:"),
-            kinds.into_iter().filter(|(id, _)| vectorcraft_cut::device::USB || kind == "usb" || *id != "usb"),
+            kinds.into_iter().filter(|(id, _)| snipevector_cut::device::USB || kind == "usb" || *id != "usb"),
         ),
         Param::new("usbDevice", tl!("Cutter:"), ParamKind::choice(cutters, Some(FIRST_CUTTER.to_string())))
-            .shown(kind == "usb" && vectorcraft_cut::device::USB),
+            .shown(kind == "usb" && snipevector_cut::device::USB),
         Param::new("serialPort", tl!("Serial Port:"), ParamKind::text(catalog.serial.clone().unwrap_or_default())).shown(kind == "serial"),
         Param::new("baud", tl!("Speed (bits per second):"), ParamKind::int(Some(300), Some(921_600), DEFAULT_BAUD)).shown(kind == "serial"),
         Param::new("address", tl!("Address:"), ParamKind::text("")).shown(kind == "network"),
@@ -427,10 +427,10 @@ fn connection_rows(catalog: &Catalog, fields: &DialogFields) -> Vec<Param> {
 }
 
 /// The kind of connection `fields` choose. When they choose none, it is `usb`, or `serial` in a build
-/// without USB support ([`vectorcraft_cut::device::USB`]).
+/// without USB support ([`snipevector_cut::device::USB`]).
 #[cfg(not(target_arch = "wasm32"))]
 fn connection_kind(fields: &DialogFields) -> &str {
-    fields.text("connection").unwrap_or(if vectorcraft_cut::device::USB { "usb" } else { "serial" })
+    fields.text("connection").unwrap_or(if snipevector_cut::device::USB { "usb" } else { "serial" })
 }
 
 /// The web build sends nothing, so it has no Connection rows.
@@ -442,12 +442,12 @@ fn connection_rows(_: &Catalog, _: &DialogFields) -> Vec<Param> {
 /// Where `fields` send the job: over USB with no cutter chosen, to the cutter of the machine the job
 /// is written for. An error names a value that is missing or out of range.
 #[cfg(not(target_arch = "wasm32"))]
-fn connection(catalog: &Catalog, fields: &DialogFields) -> Result<vectorcraft_cut::device::Connection, String> {
-    use vectorcraft_cut::device::{BAUDS, Connection};
+fn connection(catalog: &Catalog, fields: &DialogFields) -> Result<snipevector_cut::device::Connection, String> {
+    use snipevector_cut::device::{BAUDS, Connection};
     let text = |key: &str| fields.text(key).map(str::trim).filter(|t| !t.is_empty()).map(str::to_string);
     match connection_kind(fields) {
         // A saved choice of USB, in a build without it, until another connection is chosen.
-        "usb" if !vectorcraft_cut::device::USB => Err("USB cutters are not available on this system: choose another connection".to_string()),
+        "usb" if !snipevector_cut::device::USB => Err("USB cutters are not available on this system: choose another connection".to_string()),
         "usb" => Ok(Connection::Usb {
             location: text("usbDevice").filter(|at| at != FIRST_CUTTER),
             machine: catalog.machine(fields).map(|m| m.id.clone()),
@@ -529,7 +529,7 @@ fn params(catalog: &Catalog, fields: &DialogFields) -> Value {
 }
 
 /// The fields Cut opens with: the last settings, over the tool settings of their machine.
-fn opening(app: &VectorcraftApp, catalog: &Arc<Catalog>) -> DialogFields {
+fn opening(app: &SnipeVectorApp, catalog: &Arc<Catalog>) -> DialogFields {
     let saved = app.ui.cut.as_object().cloned().unwrap_or_default();
     let machine =
         saved.get("machine").and_then(Value::as_str).filter(|id| catalog.machines.iter().any(|m| m.id == *id)).unwrap_or(FIRST_USE).to_string();
@@ -542,7 +542,7 @@ fn opening(app: &VectorcraftApp, catalog: &Arc<Catalog>) -> DialogFields {
 }
 
 /// The tool settings remembered for `machine`, with its first language and tool where none are.
-fn preset(app: &VectorcraftApp, catalog: &Catalog, machine: &str) -> Map<String, Value> {
+fn preset(app: &SnipeVectorApp, catalog: &Catalog, machine: &str) -> Map<String, Value> {
     let mut out = app.ui.cut["presets"][machine].as_object().cloned().unwrap_or_default();
     out.retain(|k, _| TOOL_KEYS.contains(&k.as_str()));
     if let Some(m) = catalog.machines.iter().find(|m| m.id == machine) {
@@ -558,7 +558,7 @@ fn preset(app: &VectorcraftApp, catalog: &Catalog, machine: &str) -> Map<String,
 }
 
 /// Open Cut for the selected paths.
-pub fn open(app: &mut VectorcraftApp) -> Result<Value, String> {
+pub fn open(app: &mut SnipeVectorApp) -> Result<Value, String> {
     if app.session.active().is_none() {
         return Err("no document".into());
     }
@@ -607,7 +607,7 @@ fn send_button(fields: &DialogFields) -> FooterButton {
 }
 
 /// Remembers the settings of `fields`: the machine and layout, and the tool settings under the machine.
-fn remember(app: &mut VectorcraftApp, catalog: &Arc<Catalog>, fields: &DialogFields) {
+fn remember(app: &mut SnipeVectorApp, catalog: &Arc<Catalog>, fields: &DialogFields) {
     let mut json = form::json_of(&rows(catalog, fields), fields);
     for key in [PATH, SENDING, SENT] {
         json.remove(key);
@@ -628,7 +628,7 @@ fn remember(app: &mut VectorcraftApp, catalog: &Arc<Catalog>, fields: &DialogFie
 /// A machine chosen in the same request as OK has its tool settings loaded first ([`sync_machine`]).
 /// The file the document was read from, when reading it left things out, is refused when typed in
 /// Path, and asked about first when picked in the save panel.
-fn confirm(app: &mut VectorcraftApp, catalog: &Arc<Catalog>, fields: &DialogFields) -> Result<(), String> {
+fn confirm(app: &mut SnipeVectorApp, catalog: &Arc<Catalog>, fields: &DialogFields) -> Result<(), String> {
     // OK closes the dialog, which would cancel the send and drop its result.
     if app.cut_dialog.as_ref().is_some_and(|o| o.sending.is_some()) {
         return Err(EXPORT_WHILE_SENDING.into());
@@ -670,7 +670,7 @@ fn confirm(app: &mut VectorcraftApp, catalog: &Arc<Catalog>, fields: &DialogFiel
         let mut reply = app.session.execute("cut.export", &p).map_err(|e| e.to_string())?;
         let bytes = io::export::take_output(&mut reply)?;
         io::save::target_path(app, None, &ext, move |app, picked| {
-            let write = move |app: &mut VectorcraftApp, picked: String, bytes: &[u8], reply: Value| {
+            let write = move |app: &mut SnipeVectorApp, picked: String, bytes: &[u8], reply: Value| {
                 io::save::write_reporting(app, &picked, bytes)?;
                 exported(app, picked, reply)
             };
@@ -688,7 +688,7 @@ fn confirm(app: &mut VectorcraftApp, catalog: &Arc<Catalog>, fields: &DialogFiel
 
 /// The reply of a cut file written to `path`: the encoding's warnings, which the preview did not
 /// show, go to the status line.
-fn exported(app: &mut VectorcraftApp, path: String, mut reply: Value) -> Result<Value, String> {
+fn exported(app: &mut SnipeVectorApp, path: String, mut reply: Value) -> Result<Value, String> {
     let warnings: Vec<&str> = reply["warnings"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
     if !warnings.is_empty() {
         app.status(warnings.join("; "));
@@ -698,12 +698,12 @@ fn exported(app: &mut VectorcraftApp, path: String, mut reply: Value) -> Result<
 }
 
 /// The open dialog's fields.
-fn fields_of(app: &VectorcraftApp) -> Option<DialogFields> {
+fn fields_of(app: &SnipeVectorApp) -> Option<DialogFields> {
     app.dialogs()?.with(|h| h.get_by_id::<HostedParamDialog>(dialog_id(KIND)).map(|d| d.fields().clone()))
 }
 
 /// Sets (or, for `None`, clears) the open dialog's `key`.
-fn set_field(app: &VectorcraftApp, key: &str, value: Option<FieldValue>) {
+fn set_field(app: &SnipeVectorApp, key: &str, value: Option<FieldValue>) {
     let Some(dialogs) = app.dialogs() else { return };
     dialogs.with(|h| {
         if let Some(d) = h.get_mut_by_id::<HostedParamDialog>(dialog_id(KIND)) {
@@ -716,7 +716,7 @@ fn set_field(app: &VectorcraftApp, key: &str, value: Option<FieldValue>) {
 }
 
 /// Dry Run: shows the program the open dialog's settings write, as text, and remembers the settings.
-pub(crate) fn dry_run(app: &mut VectorcraftApp) -> Result<Value, String> {
+pub(crate) fn dry_run(app: &mut SnipeVectorApp) -> Result<Value, String> {
     let catalog = app.cut_dialog.as_ref().map(|o| Arc::clone(&o.catalog)).ok_or("Cut is not open")?;
     let fields = fields_of(app).ok_or("Cut is not open")?;
     // A machine chosen since the last frame: its tool settings are loaded before they are remembered under it.
@@ -736,7 +736,7 @@ pub(crate) fn dry_run(app: &mut VectorcraftApp) -> Result<Value, String> {
 /// fields name, in the background, and remembers the settings. An error when a send already runs,
 /// a value is missing, or the job is refused.
 #[cfg(not(target_arch = "wasm32"))]
-fn start_send(app: &mut VectorcraftApp) -> Result<(), String> {
+fn start_send(app: &mut SnipeVectorApp) -> Result<(), String> {
     let catalog = app.cut_dialog.as_ref().map(|o| Arc::clone(&o.catalog)).ok_or("Cut is not open")?;
     if app.cut_dialog.as_ref().is_some_and(|o| o.sending.is_some()) {
         return Err("a job is being sent already".into());
@@ -745,25 +745,25 @@ fn start_send(app: &mut VectorcraftApp) -> Result<(), String> {
     let connection = connection(&catalog, &fields)?;
     let p = params(&catalog, &fields);
     let file = match &connection {
-        vectorcraft_cut::device::Connection::File { path } => Some(path.to_string_lossy().into_owned()),
+        snipevector_cut::device::Connection::File { path } => Some(path.to_string_lossy().into_owned()),
         _ => None,
     };
     // Checked here, on the thread whose access is in force, before the send's own thread opens it.
     if let Some(file) = &file {
-        vectorcraft_engine::file_access::check_write(file)?;
+        snipevector_engine::file_access::check_write(file)?;
     }
-    let (plan, program) = vectorcraft_engine::cmd::cutjob::program(&app.session, &p, file.as_deref()).map_err(|e| e.to_string())?;
+    let (plan, program) = snipevector_engine::cmd::cutjob::program(&app.session, &p, file.as_deref()).map_err(|e| e.to_string())?;
     let written_to = file.clone();
     remember(app, &catalog, &fields);
-    let control = Arc::new(vectorcraft_cut::send::Control::default());
+    let control = Arc::new(snipevector_cut::send::Control::default());
     let (tell, done) = mpsc::channel();
     let shared = Arc::clone(&control);
     let ctx = app.ui_ctx.clone();
     let language = plan.language;
     let thread = std::thread::Builder::new()
-        .name("vectorcraft-cut-send".into())
+        .name("snipevector-cut-send".into())
         .spawn(move || {
-            let sent = vectorcraft_cut::send::send(|| connection.open(), language, &program, &shared).map_err(|e| e.to_string());
+            let sent = snipevector_cut::send::send(|| connection.open(), language, &program, &shared).map_err(|e| e.to_string());
             // The dialog may have closed, and the receiver with it.
             let _ = tell.send(sent);
             if let Some(ctx) = ctx {
@@ -782,7 +782,7 @@ fn start_send(app: &mut VectorcraftApp) -> Result<(), String> {
 /// Send or Cancel Send: cancels the running send, or starts one and shows why it could not start.
 /// Only the person at the keyboard starts a send: a press that automation sent (a control or MCP
 /// request, or injected input) is refused and starts nothing.
-fn send_pressed(app: &mut VectorcraftApp) {
+fn send_pressed(app: &mut SnipeVectorApp) {
     if let Some(sending) = app.cut_dialog.as_ref().and_then(|o| o.sending.as_ref()) {
         sending.control.cancel();
         return;
@@ -799,8 +799,8 @@ fn send_pressed(app: &mut VectorcraftApp) {
 }
 
 /// Shows the running send's stage and progress in the open dialog, or its result once it has ended.
-fn show_sending(app: &mut VectorcraftApp) {
-    use vectorcraft_cut::send::Stage;
+fn show_sending(app: &mut SnipeVectorApp) {
+    use snipevector_cut::send::Stage;
     let Some(sending) = app.cut_dialog.as_mut().and_then(|o| o.sending.as_mut()) else { return };
     let ended = match sending.done.try_recv() {
         Ok(result) => Some(result),
@@ -858,7 +858,7 @@ fn closed_while_sending(sending: &Sending) -> String {
 
 /// Waits for the running send to end, for tests: the send's own thread is the handshake.
 #[cfg(test)]
-fn wait_for_send(app: &mut VectorcraftApp) {
+fn wait_for_send(app: &mut SnipeVectorApp) {
     if let Some(thread) = app.cut_dialog.as_mut().and_then(|o| o.sending.as_mut()).and_then(|s| s.thread.take()) {
         let _ = thread.join();
     }
@@ -878,7 +878,7 @@ fn tools_of(fields: &DialogFields) -> DialogFields {
 /// Loads the selected machine's tool settings when the machine changes and returns the updated
 /// fields and whether the machine changed. It keeps tool settings whose values changed or that
 /// the request named alongside the machine, including settings given their current values.
-fn synced(app: &mut VectorcraftApp, fields: DialogFields) -> (DialogFields, bool) {
+fn synced(app: &mut SnipeVectorApp, fields: DialogFields) -> (DialogFields, bool) {
     let named = app.dialogs().and_then(|d| d.with(|h| h.get_mut_by_id::<HostedParamDialog>(dialog_id(KIND)).map(|d| d.take_named())));
     let named = named.unwrap_or_default();
     let Some(open) = app.cut_dialog.as_ref() else { return (fields, false) };
@@ -913,7 +913,7 @@ fn synced(app: &mut VectorcraftApp, fields: DialogFields) -> (DialogFields, bool
 
 /// Loads the tool settings of a machine chosen in `fields` since the last call into the open dialog
 /// ([`synced`]) → the dialog's fields after that.
-fn sync_machine(app: &mut VectorcraftApp, fields: DialogFields) -> DialogFields {
+fn sync_machine(app: &mut SnipeVectorApp, fields: DialogFields) -> DialogFields {
     match synced(app, fields) {
         (fields, true) => fields_of(app).unwrap_or(fields),
         (fields, false) => fields,
@@ -922,7 +922,7 @@ fn sync_machine(app: &mut VectorcraftApp, fields: DialogFields) -> DialogFields 
 
 /// Before each `ui.dialog.set`: loads the tool settings of a machine that earlier requests chose, so the fields the
 /// next request names are judged against that request alone.
-pub(crate) fn sync(app: &mut VectorcraftApp) {
+pub(crate) fn sync(app: &mut SnipeVectorApp) {
     if app.cut_dialog.is_some()
         && let Some(fields) = fields_of(app)
     {
@@ -932,7 +932,7 @@ pub(crate) fn sync(app: &mut VectorcraftApp) {
 
 /// Once per frame while Cut is open: answers Dry Run, loads a newly chosen machine's tool settings, and
 /// runs `cut.preview` again when the fields, the selection or the document have changed.
-pub(crate) fn pump(app: &mut VectorcraftApp, ctx: &egui::Context) {
+pub(crate) fn pump(app: &mut SnipeVectorApp, ctx: &egui::Context) {
     let Some(open) = app.cut_dialog.take() else { return };
     let Some(dialogs) = app.dialogs() else { return };
     let Some(action) = dialogs.with(|h| h.get_mut_by_id::<HostedParamDialog>(dialog_id(KIND)).map(|d| d.take_action())) else {

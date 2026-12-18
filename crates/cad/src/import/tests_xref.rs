@@ -7,8 +7,8 @@ use std::collections::HashMap;
 
 use craft_geom::Point;
 use kurbo::ParamCurve;
-use vectorcraft_color::Paint;
-use vectorcraft_doc::{Document, Node, NodeKind, Unit};
+use snipevector_color::Paint;
+use snipevector_doc::{Document, Node, NodeKind, Unit};
 
 use super::*;
 

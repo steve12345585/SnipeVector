@@ -674,7 +674,7 @@ impl crate::Node {
 #[cfg(test)]
 mod tests {
     use craft_geom::{PathData, shapes};
-    use vectorcraft_color::{Color, Paint};
+    use snipevector_color::{Color, Paint};
 
     use super::*;
     use crate::{Arrowhead, Document, Node, StrokeAlign, hit};

@@ -6,9 +6,9 @@
 use std::sync::Arc;
 
 use craft_geom::{Affine, Point};
-use vectorcraft_color::{Color, Paint};
-use vectorcraft_doc::live::GradientMesh;
-use vectorcraft_doc::{Node, NodeId, NodeKind};
+use snipevector_color::{Color, Paint};
+use snipevector_doc::live::GradientMesh;
+use snipevector_doc::{Node, NodeId, NodeKind};
 
 use super::graphics::Space;
 use super::interp::{Interp, matrix_of};

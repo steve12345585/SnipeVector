@@ -8,9 +8,9 @@ use egui::vec2;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use serde_json::json;
-use vectorcraft_engine::Session;
+use snipevector_engine::Session;
 
-use crate::VectorcraftApp;
+use crate::SnipeVectorApp;
 use crate::i18n::LangExt as _;
 use crate::tests::panel_harness::Panel;
 use crate::tests_labels::painted_text;
@@ -20,7 +20,7 @@ struct Folder(std::path::PathBuf);
 
 impl Folder {
     fn new(name: &str) -> Self {
-        let dir = std::env::temp_dir().join(format!("vectorcraft-ui-links-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("snipevector-ui-links-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         Self(dir)
@@ -79,8 +79,8 @@ fn png(w: u32, h: u32) -> Vec<u8> {
 }
 
 /// A document with a linked `linked.png` and an embedded `embedded.png` (the selection).
-fn app(dir: &Folder) -> (VectorcraftApp, u64, u64) {
-    let mut app = VectorcraftApp::new(Session::new(), Default::default());
+fn app(dir: &Folder) -> (SnipeVectorApp, u64, u64) {
+    let mut app = SnipeVectorApp::new(Session::new(), Default::default());
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     let a = dir.file("linked.png", &png(300, 200));
     let b = dir.file("embedded.png", &png(40, 20));
@@ -89,14 +89,14 @@ fn app(dir: &Folder) -> (VectorcraftApp, u64, u64) {
     (app, linked, embedded)
 }
 
-type Rig = Harness<'static, VectorcraftApp>;
+type Rig = Harness<'static, SnipeVectorApp>;
 
 /// The Links panel of `app` in a headless window, after two settled frames.
-fn rig(app: VectorcraftApp) -> Rig {
+fn rig(app: SnipeVectorApp) -> Rig {
     let mut h = Harness::builder()
         .with_size(vec2(280.0, 500.0))
         .with_accessibility_check(false)
-        .build_ui_state(|ui, app: &mut VectorcraftApp| super::links::show(app, ui), app);
+        .build_ui_state(|ui, app: &mut SnipeVectorApp| super::links::show(app, ui), app);
     h.run_steps(2);
     h
 }
@@ -118,7 +118,7 @@ fn command(h: &mut Rig, id: &str, params: serde_json::Value) {
 }
 
 /// The selected objects' ids, in ascending order.
-fn selected(app: &VectorcraftApp) -> Vec<u64> {
+fn selected(app: &SnipeVectorApp) -> Vec<u64> {
     let mut ids: Vec<u64> = app.session.active().unwrap().selection.objects.iter().map(|id| id.0).collect();
     ids.sort_unstable();
     ids
@@ -289,7 +289,7 @@ fn copy_info_copies_the_file_names_of_the_links() {
 #[test]
 fn a_link_inside_a_symbol_is_listed_and_picked_in_the_panel() {
     let dir = Folder::new("nested");
-    let mut app = VectorcraftApp::new(Session::new(), Default::default());
+    let mut app = SnipeVectorApp::new(Session::new(), Default::default());
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     let inside = dir.file("inside.png", &png(30, 20));
     let id = app.run("file.place", json!({"path": inside, "at": [100, 100]})).unwrap()["ids"][0].as_u64().unwrap();
@@ -361,7 +361,7 @@ fn a_nested_rows_tooltip_names_what_holds_it() {
 #[test]
 fn a_mask_rows_tooltip_names_its_object_inside_a_symbol() {
     let dir = Folder::new("mask-owner");
-    let mut app = VectorcraftApp::new(Session::new(), Default::default());
+    let mut app = SnipeVectorApp::new(Session::new(), Default::default());
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     let rect = app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 60, "height": 60})).unwrap()["id"].as_u64().unwrap();
     let mask = dir.file("mask.png", &png(20, 20));
@@ -372,7 +372,7 @@ fn a_mask_rows_tooltip_names_its_object_inside_a_symbol() {
     let list = app.run("links.list", json!({})).unwrap();
     let row = list["links"].as_array().unwrap().iter().find(|r| r["name"] == "mask.png").unwrap_or_else(|| panic!("{list}")).clone();
     assert_eq!(row["owner"]["kind"], "symbol", "{list}");
-    let owner = vectorcraft_doc::NodeId(row["owner"]["maskOf"].as_u64().unwrap_or_else(|| panic!("{list}")));
+    let owner = snipevector_doc::NodeId(row["owner"]["maskOf"].as_u64().unwrap_or_else(|| panic!("{list}")));
     let doc = app.session.active().unwrap().doc.clone();
     assert!(doc.node(owner).is_none(), "the masked object is outside the layer tree");
     let name = super::layers::shown_name(&app, doc.stored_node(owner).unwrap().0, crate::i18n::current());
@@ -388,7 +388,7 @@ fn a_mask_rows_tooltip_names_its_object_inside_a_symbol() {
 #[test]
 fn a_row_in_a_stored_brushs_art_finds_its_object() {
     let dir = Folder::new("brush-art");
-    let mut app = VectorcraftApp::new(Session::new(), Default::default());
+    let mut app = SnipeVectorApp::new(Session::new(), Default::default());
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     let leaf = dir.file("leaf.png", &png(30, 20));
     let id = app.run("file.place", json!({"path": leaf, "at": [100, 100]})).unwrap()["ids"][0].as_u64().unwrap();
@@ -402,7 +402,7 @@ fn a_row_in_a_stored_brushs_art_finds_its_object() {
     assert!(doc.mounted_art.is_empty(), "the brush's art is not set on the document");
     let found = super::links::stored_objects(doc, [row].into());
     assert_eq!(found.iter().map(|(id, _)| *id).collect::<Vec<_>>(), [row]);
-    assert!(matches!(found[0].1.kind, vectorcraft_doc::NodeKind::Image(_)), "{:?}", found[0].1.kind);
+    assert!(matches!(found[0].1.kind, snipevector_doc::NodeKind::Image(_)), "{:?}", found[0].1.kind);
 }
 
 /// The rows of a linked and an embedded image in the layer tree find their objects, and their
@@ -419,9 +419,9 @@ fn the_rows_of_images_in_the_layer_tree_have_thumbnails() {
     let thumbs = super::layers::NodeThumbs::new(&doc, |id| cache.row_node(&doc, id));
     let request = ThumbRequest::for_cell(24.0, 1.0);
     for id in [linked, embedded] {
-        let node = cache.row_node(&doc, vectorcraft_doc::NodeId(id)).unwrap_or_else(|| panic!("row {id} finds its object"));
-        assert!(matches!(node.kind, vectorcraft_doc::NodeKind::Image(_)), "{:?}", node.kind);
-        let key = super::layers::NodeThumb { uid: st.uid, node: vectorcraft_doc::NodeId(id) };
+        let node = cache.row_node(&doc, snipevector_doc::NodeId(id)).unwrap_or_else(|| panic!("row {id} finds its object"));
+        assert!(matches!(node.kind, snipevector_doc::NodeKind::Image(_)), "{:?}", node.kind);
+        let key = super::layers::NodeThumb { uid: st.uid, node: snipevector_doc::NodeId(id) };
         match thumbs.render(&key, &request) {
             ThumbRender::Ready(img) => assert!(img.pixels.iter().any(|p| p.a() > 0), "row {id}'s thumbnail shows the image"),
             ThumbRender::Later(_) => {}
@@ -470,7 +470,7 @@ fn a_long_link_location_fits_the_minimum_width_float() {
     let path = subfolder.join("Éléments.png");
     std::fs::write(&path, png(30, 20)).unwrap();
     for locale in ["en", "fr", "de"] {
-        let mut app = VectorcraftApp::new(Session::new(), Default::default());
+        let mut app = SnipeVectorApp::new(Session::new(), Default::default());
         app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
         let placed = app.run("file.place", json!({"path": path, "at": [100, 100]})).unwrap();
         let info = app.run("links.info", json!({"id": placed["ids"][0]})).unwrap();
@@ -500,7 +500,7 @@ fn link_infos_location_row_shows_the_file_in_its_folder() {
         r.borrow_mut().push(p.to_string());
         Ok(())
     }));
-    let path = |app: &mut VectorcraftApp, id: u64| app.run("links.info", json!({"id": id})).unwrap()["path"].as_str().unwrap().to_string();
+    let path = |app: &mut SnipeVectorApp, id: u64| app.run("links.info", json!({"id": id})).unwrap()["path"].as_str().unwrap().to_string();
     let (linked_path, other_path) = (path(&mut app, linked), path(&mut app, other));
     let mut h = Panel::new(app, super::links::show);
     let select = |h: &mut Panel, ids: &[u64]| {
@@ -692,7 +692,7 @@ fn placement_options_dialog_keeps_the_links_it_opened_on_when_the_selection_chan
     let second = app.run("file.place", json!({"path": c, "at": [200, 150]})).unwrap()["ids"][0].as_u64().unwrap();
     app.run("links.placementOptions", json!({"ids": [first], "preserve": "fill"})).unwrap();
     app.run("links.placementOptions", json!({"ids": [second], "preserve": "bounds"})).unwrap();
-    let placement = |app: &mut VectorcraftApp, id: u64| app.run("links.placementOptions", json!({"ids": [id]})).unwrap()["placement"].clone();
+    let placement = |app: &mut SnipeVectorApp, id: u64| app.run("links.placementOptions", json!({"ids": [id]})).unwrap()["placement"].clone();
     let second_before = placement(&mut app, second);
 
     app.run("select.set", json!({"ids": [first]})).unwrap();
@@ -707,7 +707,7 @@ fn placement_options_dialog_keeps_the_links_it_opened_on_when_the_selection_chan
 }
 
 /// Two linked images, the first with preserve `fill` and the second with `bounds`, in a window.
-fn two_links(dir: &Folder) -> (VectorcraftApp, u64, u64) {
+fn two_links(dir: &Folder) -> (SnipeVectorApp, u64, u64) {
     let (app, first, _) = app(dir);
     let mut app = crate::testing::windowed(app);
     let c = dir.file("second.png", &png(60, 40));
@@ -717,7 +717,7 @@ fn two_links(dir: &Folder) -> (VectorcraftApp, u64, u64) {
     (app, first, second)
 }
 
-fn preserve_of(app: &mut VectorcraftApp, id: u64) -> serde_json::Value {
+fn preserve_of(app: &mut SnipeVectorApp, id: u64) -> serde_json::Value {
     app.run("links.placementOptions", json!({"ids": [id]})).unwrap()["placement"]["preserve"].clone()
 }
 
@@ -785,7 +785,7 @@ fn properties_shows_the_selected_image_and_its_link_actions() {
 fn replace_image_uses_browser_picker_bytes_and_fits_them_in_one_undo_step() {
     use crate::tests::picks::{poll, scripted};
     use craft_geom::Rect;
-    use vectorcraft_doc::{NodeId, NodeKind};
+    use snipevector_doc::{NodeId, NodeKind};
 
     let dir = Folder::new("replace-browser-bytes");
     let (mut app, linked, _) = app(&dir);
@@ -818,7 +818,7 @@ fn replace_image_uses_browser_picker_bytes_and_fits_them_in_one_undo_step() {
 #[test]
 fn replace_image_with_a_desktop_path_remains_linked() {
     use crate::tests::picks::{poll, scripted};
-    use vectorcraft_doc::{NodeId, NodeKind};
+    use snipevector_doc::{NodeId, NodeKind};
 
     let dir = Folder::new("replace-desktop-path");
     let (mut app, _, embedded) = app(&dir);
@@ -838,14 +838,14 @@ fn replace_image_with_a_desktop_path_remains_linked() {
 
 /// The Properties panel and the Control bar, each drawn over `app` in a room wide enough for its
 /// image controls (a narrow Control bar drops its lower ranks).
-fn image_surfaces(app: impl Fn() -> VectorcraftApp) -> [(&'static str, Panel); 2] {
+fn image_surfaces(app: impl Fn() -> SnipeVectorApp) -> [(&'static str, Panel); 2] {
     let mut bar = Panel::new(app(), crate::chrome::control_bar);
     bar.room(vec2(2200.0, 200.0)).frame();
     [("Properties", Panel::new(app(), super::properties::show)), ("Control bar", bar)]
 }
 
 /// Whether image `id` is embedded.
-fn is_embedded(app: &mut VectorcraftApp, id: u64) -> bool {
+fn is_embedded(app: &mut SnipeVectorApp, id: u64) -> bool {
     app.run("links.info", json!({"id": id})).unwrap()["status"] == "embedded"
 }
 
@@ -856,7 +856,7 @@ fn embed_takes_several_selected_linked_images() {
     let dir = Folder::new("embed-several");
     let placed = Cell::new(0);
     let app = || {
-        let mut app = VectorcraftApp::new(Session::new(), Default::default());
+        let mut app = SnipeVectorApp::new(Session::new(), Default::default());
         app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
         for i in 0..2 {
             placed.set(placed.get() + 1);
@@ -920,7 +920,7 @@ fn several_images_leave_dcs_images_out_of_embed() {
     let dir = Folder::new("dcs-several");
     let placed = Cell::new(0);
     let setup = |with: &'static str| {
-        let mut app = VectorcraftApp::new(Session::new(), Default::default());
+        let mut app = SnipeVectorApp::new(Session::new(), Default::default());
         app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
         placed.set(placed.get() + 1);
         let dcs = dir.file(&format!("plates-{}.eps", placed.get()), &dcs_file());
@@ -941,7 +941,7 @@ fn several_images_leave_dcs_images_out_of_embed() {
         let app = alone();
         let st = app.session.active().unwrap();
         let id = st.selection.objects[0];
-        assert!(matches!(st.doc.node(id).unwrap().kind, vectorcraft_doc::NodeKind::Image(_)), "placed as one image");
+        assert!(matches!(st.doc.node(id).unwrap().kind, snipevector_doc::NodeKind::Image(_)), "placed as one image");
     }
     for (surface, h) in image_surfaces(alone) {
         assert!(h.shows("Edit Original") && !h.shows("Embed"), "{surface}: one DCS image");
@@ -974,7 +974,7 @@ fn links_panel_leaves_dcs_images_out_of_embed() {
     let dir = Folder::new("dcs-links-panel");
     let placed = Cell::new(0);
     let setup = || {
-        let mut app = VectorcraftApp::new(Session::new(), Default::default());
+        let mut app = SnipeVectorApp::new(Session::new(), Default::default());
         app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
         placed.set(placed.get() + 1);
         let dcs = dir.file(&format!("plates-{}.eps", placed.get()), &dcs_file());

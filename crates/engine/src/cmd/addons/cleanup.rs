@@ -11,8 +11,8 @@ mod text;
 
 use craft_geom::{PathData, SubPath};
 use serde_json::{Map, Value, json};
-use vectorcraft_doc::{Document, LockedArtboards, Node, NodeId, NodeKind};
-use vectorcraft_pathops::addons as po;
+use snipevector_doc::{Document, LockedArtboards, Node, NodeId, NodeKind};
+use snipevector_pathops::addons as po;
 
 use self::checks::{Kind, MAX_OBJECTS, Outcome, Scope, set_path};
 use super::super::edit::selected_roots;

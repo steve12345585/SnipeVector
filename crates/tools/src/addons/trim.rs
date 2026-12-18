@@ -16,8 +16,8 @@ pub mod plan;
 
 use craft_geom::{BezPath, PathData, Point, Rect};
 use serde_json::{Value, json};
-use vectorcraft_doc::NodeId;
-use vectorcraft_pathops::addons::pathtools as pt;
+use snipevector_doc::NodeId;
+use snipevector_pathops::addons::pathtools as pt;
 
 use self::plan::{Limits, Pick, Stretches};
 use crate::builder::HIGHLIGHT_RED;
@@ -305,7 +305,7 @@ mod tests {
     use crate::testutil::*;
     use craft_geom::kurbo::{ParamCurve, PathSeg};
     use craft_geom::shapes;
-    use vectorcraft_doc::{Appearance, Document, Node, Selection};
+    use snipevector_doc::{Appearance, Document, Node, Selection};
 
     fn ev(kind: PointerKind, x: f64, y: f64) -> PointerEvent {
         PointerEvent::new(kind, x, y)

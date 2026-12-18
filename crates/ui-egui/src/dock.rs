@@ -6,7 +6,7 @@ use craft::ui::layout_components::Stack;
 use egui::Ui;
 
 use crate::state::DockTab;
-use crate::{VectorcraftApp, panels};
+use crate::{SnipeVectorApp, panels};
 
 /// The panels whose bodies show in a `MemoView` ([`memoized`]): a frame that changes none of what [`BodyInputs`] holds
 /// replays the body instead of running it again.
@@ -32,7 +32,7 @@ const MEMOIZED: [&str; 17] = [
 
 /// Panel `id`'s contents in the room its group gives it; content taller than the group scrolls in
 /// the group's body.
-pub(crate) fn panel_body(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
+pub(crate) fn panel_body(app: &mut SnipeVectorApp, ui: &mut Ui, id: &str) {
     match DockTab::from_id(id) {
         Some(DockTab::Properties) => panels::properties::show(app, ui),
         Some(DockTab::Layers) => memoized(app, ui, id, layers_body),
@@ -70,7 +70,7 @@ pub(crate) fn panel_body(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
 /// message that wraps onto one more line there kept a bar it did not need. This case is temporary: the craft-libs pin
 /// bump that includes craft-libs#4898, which fixes the measuring run, removes it and the two `shows_only_empty_state`
 /// helpers.
-fn empty_state_only(app: &VectorcraftApp, id: &str) -> bool {
+fn empty_state_only(app: &SnipeVectorApp, id: &str) -> bool {
     match id {
         "character" => panels::character::shows_only_empty_state(app),
         "paragraph" => panels::paragraph::shows_only_empty_state(app),
@@ -95,7 +95,7 @@ fn icon_panel_body(p: &mut BodyProps<'_>, ui: &mut Ui) {
 /// Shows panel `id`'s `body`: in a `MemoView` keyed on [`BodyInputs`] for a panel in [`MEMOIZED`], directly for any
 /// other. What the body picks it carries out on the app in the run that picks it: a view runs in every pass the pointer
 /// or the focus engages it.
-fn memoized(app: &mut VectorcraftApp, ui: &mut Ui, id: &str, body: fn(&mut BodyProps<'_>, &mut Ui)) {
+fn memoized(app: &mut SnipeVectorApp, ui: &mut Ui, id: &str, body: fn(&mut BodyProps<'_>, &mut Ui)) {
     #[cfg(test)]
     let memoized = MEMOIZED.contains(&id) && !tests::shown_directly();
     #[cfg(not(test))]
@@ -113,7 +113,7 @@ fn memoized(app: &mut VectorcraftApp, ui: &mut Ui, id: &str, body: fn(&mut BodyP
 #[derive(MemoProps)]
 struct BodyProps<'a> {
     #[memo_props(covered_by = "inputs", reason = "the bodies read the app only where BodyInputs follows it")]
-    app: &'a mut VectorcraftApp,
+    app: &'a mut SnipeVectorApp,
     /// The panel's id.
     id: &'a str,
     /// `None` for a body shown directly.
@@ -161,7 +161,7 @@ struct BodyInputs {
     /// While a gesture previews its edit (a scrubbed field, a drag on the canvas) or a tool computes its edit, the
     /// pass: a preview can change what new art takes without a command, so the bodies run in every pass until it ends.
     live: Option<u64>,
-    /// The fonts and hyphenation exceptions ([`vectorcraft_text::layout_inputs`]).
+    /// The fonts and hyphenation exceptions ([`snipevector_text::layout_inputs`]).
     fonts: u64,
     /// The plug-ins installed.
     plugins: u64,
@@ -171,7 +171,7 @@ struct BodyInputs {
 
 impl BodyInputs {
     /// The inputs of panel `id`'s body.
-    fn of(app: &VectorcraftApp, ctx: &egui::Context, id: &str) -> Self {
+    fn of(app: &SnipeVectorApp, ctx: &egui::Context, id: &str) -> Self {
         let swatches = id == "swatches";
         let live = app.session.active().is_some_and(|d| d.interaction.is_some()) || app.session.tool_waiting();
         BodyInputs {
@@ -190,8 +190,8 @@ impl BodyInputs {
             swatches: swatches.then(|| panels::swatches::BodyInputs::of(app)),
             swatch_libraries_open: swatches.then(|| panels::library_panel::any_open::<panels::swatches::SwatchLibraries>(&app.ui)),
             font_preview: app.font_preview_owner.is_some(),
-            fonts: vectorcraft_text::layout_inputs(),
-            plugins: vectorcraft_plugins::registry::revision(),
+            fonts: snipevector_text::layout_inputs(),
+            plugins: snipevector_plugins::registry::revision(),
             lang: crate::i18n::current(),
         }
     }
@@ -203,9 +203,9 @@ mod tests {
 
     use egui::Ui;
     use serde_json::json;
-    use vectorcraft_engine::Session;
+    use snipevector_engine::Session;
 
-    use crate::VectorcraftApp;
+    use crate::SnipeVectorApp;
     use crate::tests::panel_harness::Panel;
 
     thread_local! {
@@ -231,17 +231,17 @@ mod tests {
         DIRECT.with(Cell::get)
     }
 
-    fn draw(app: &mut VectorcraftApp, ui: &mut Ui) {
+    fn draw(app: &mut SnipeVectorApp, ui: &mut Ui) {
         super::panel_body(app, ui, SHOWN.with(|s| *s.borrow()));
     }
 
     /// Panel `id` over a document with a rectangle selected, after its first frames.
     fn panel(id: &'static str) -> Panel {
         SHOWN.with(|s| *s.borrow_mut() = id);
-        let mut app = VectorcraftApp::new(Session::new(), Default::default());
+        let mut app = SnipeVectorApp::new(Session::new(), Default::default());
         // The scan of the installed fonts, which the app starts, changes the fonts' generation when it ends, and the
         // bodies' inputs hold that generation: wait for it, or an idle frame that it ends in runs the body.
-        vectorcraft_text::FontDb::global().family_list();
+        snipevector_text::FontDb::global().family_list();
         app.run("file.new", json!({"width": 200, "height": 200})).unwrap();
         app.run("shape.rectangle", json!({"x": 10, "y": 10, "width": 50, "height": 50})).unwrap();
         let mut panel = Panel::new(app, draw);
@@ -427,16 +427,16 @@ mod tests {
     }
 
     /// The Character or Paragraph empty state, drawn without a scroll body; [`UNSCROLLED_HEIGHT`] holds its height.
-    fn draw_unscrolled(app: &mut VectorcraftApp, ui: &mut Ui) {
+    fn draw_unscrolled(app: &mut SnipeVectorApp, ui: &mut Ui) {
         let top = ui.min_rect().top();
         crate::panels::show_icon_panel(app, ui, SHOWN.with(|s| *s.borrow()));
         UNSCROLLED_HEIGHT.with(|h| h.set(ui.min_rect().bottom() - top));
     }
 
     /// Panel `id` drawn by `draw` over a document with nothing selected, in `room`.
-    fn empty_panel(id: &'static str, draw: fn(&mut VectorcraftApp, &mut Ui), room: egui::Vec2) -> Panel {
+    fn empty_panel(id: &'static str, draw: fn(&mut SnipeVectorApp, &mut Ui), room: egui::Vec2) -> Panel {
         SHOWN.with(|s| *s.borrow_mut() = id);
-        let mut app = VectorcraftApp::new(Session::new(), Default::default());
+        let mut app = SnipeVectorApp::new(Session::new(), Default::default());
         app.run("file.new", json!({"width": 200, "height": 200})).unwrap();
         let mut panel = Panel::new(app, draw);
         panel.room(room);

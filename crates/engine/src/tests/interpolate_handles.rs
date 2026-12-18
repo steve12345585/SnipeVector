@@ -5,7 +5,7 @@
 
 use craft_geom::{Anchor, PathData, Point};
 use serde_json::json;
-use vectorcraft_tools::{PointerEvent, PointerKind};
+use snipevector_tools::{PointerEvent, PointerKind};
 
 use super::history;
 use crate::*;

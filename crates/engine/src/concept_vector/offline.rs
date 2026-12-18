@@ -1,6 +1,6 @@
 //! The built-in provider: Concept to Vector styles made with Image Trace on this computer.
 //!
-//! Each style is a fixed set of Image Trace settings of VectorCraft's own, and Detail (0 to 100)
+//! Each style is a fixed set of Image Trace settings of Snipe Vector's own, and Detail (0 to 100)
 //! moves its Paths, Noise and color count within that style's range. The image is decoded once and
 //! traced once per style; an image over [`MAX_PIXELS`] is scaled down first, aspect kept, and
 //! each variation says so. The paths are mapped back to the image's own pixel size.
@@ -9,7 +9,7 @@ use std::sync::Arc;
 
 use craft_geom::kurbo::common::solve_cubic;
 use craft_geom::{Affine, Anchor, CubicBez, ParamCurve, PathData, Point, SubPath};
-use vectorcraft_trace as tr;
+use snipevector_trace as tr;
 
 use super::{Capabilities, MAX_ANCHORS, MAX_PATHS, Output, Parts, ProviderError, Request, Steps, Style, Variation, VectorPath};
 
@@ -232,11 +232,11 @@ impl Decoded {
                 .map(|tp| {
                     let mut tp = within_image(tp, size);
                     if let Some(width) = tp.stroke.take() {
-                        tp.path = vectorcraft_pathops::outline_stroke(
+                        tp.path = snipevector_pathops::outline_stroke(
                             &tp.path,
                             width,
-                            vectorcraft_pathops::Cap::Butt,
-                            vectorcraft_pathops::Join::Round,
+                            snipevector_pathops::Cap::Butt,
+                            snipevector_pathops::Join::Round,
                             4.0,
                         );
                     }

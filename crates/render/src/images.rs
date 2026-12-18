@@ -14,8 +14,8 @@
 use std::collections::HashMap;
 use std::sync::{Arc, LazyLock, Mutex, MutexGuard, Weak};
 
-use vectorcraft_doc::ImageBlob;
-use vectorcraft_doc::cmyk::Inks;
+use snipevector_doc::ImageBlob;
+use snipevector_doc::cmyk::Inks;
 use vello_cpu::Pixmap;
 use vello_cpu::color::PremulRgba8;
 

@@ -3,9 +3,9 @@
 
 use craft_geom::{CubicBez, PathData, PathEl, Point};
 use serde_json::json;
-use vectorcraft_doc::NodeKind;
-use vectorcraft_engine::{Session, ViewInfo};
-use vectorcraft_tools::{Overlay, PointerEvent, PointerKind};
+use snipevector_doc::NodeKind;
+use snipevector_engine::{Session, ViewInfo};
+use snipevector_tools::{Overlay, PointerEvent, PointerKind};
 
 fn session() -> Session {
     let mut s = Session::new();

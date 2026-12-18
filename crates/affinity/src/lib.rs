@@ -1,4 +1,4 @@
-//! The Affinity reader is `craft-affinity` (storytold/craft-libs). This crate keeps its name so
+//! The Affinity reader is `craft-affinity` (steve12345585/snipe-libs). This crate keeps its name so
 //! the corpus tests and fuzz targets under it, and the CI job that runs them, still build.
 #![forbid(unsafe_code)]
 #![doc(test(attr(forbid(unsafe_code))))]

@@ -1,12 +1,12 @@
 use serde_json::json;
-use vectorcraft_engine::Session;
+use snipevector_engine::Session;
 
-use crate::VectorcraftApp;
+use crate::SnipeVectorApp;
 use crate::addons::dialogs::tests::{confirm, dialog_id, frame, open_item, read, set};
 
 /// A window's app with three type objects in a column, selected.
-fn app() -> (VectorcraftApp, Vec<u64>) {
-    let mut app = crate::testing::windowed(VectorcraftApp::new(Session::new(), Default::default()));
+fn app() -> (SnipeVectorApp, Vec<u64>) {
+    let mut app = crate::testing::windowed(SnipeVectorApp::new(Session::new(), Default::default()));
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     let ids: Vec<u64> = (0..3)
         .map(|i| app.run("text.create", json!({"x": 40, "y": 60 + 40 * i, "text": "Seat 0", "size": 20})).unwrap()["id"].as_u64().unwrap())
@@ -15,11 +15,11 @@ fn app() -> (VectorcraftApp, Vec<u64>) {
     (app, ids)
 }
 
-fn texts(app: &VectorcraftApp, ids: &[u64]) -> Vec<String> {
+fn texts(app: &SnipeVectorApp, ids: &[u64]) -> Vec<String> {
     let state = app.session.active().unwrap();
     ids.iter()
-        .map(|id| match &state.doc.node(vectorcraft_doc::NodeId(*id)).unwrap().kind {
-            vectorcraft_doc::NodeKind::Text(t) => t.plain_text(),
+        .map(|id| match &state.doc.node(snipevector_doc::NodeId(*id)).unwrap().kind {
+            snipevector_doc::NodeKind::Text(t) => t.plain_text(),
             _ => panic!("not text"),
         })
         .collect()

@@ -1,8 +1,8 @@
 //! Rendering helpers and image comparison with a perceptual tolerance.
 
 use craft_geom::{Affine, Rect};
-use vectorcraft_doc::Document;
-use vectorcraft_render::{RenderOptions, Rendered, Renderer};
+use snipevector_doc::Document;
+use snipevector_render::{RenderOptions, Rendered, Renderer};
 
 /// A straight-alpha RGBA8 image.
 #[derive(Clone, Debug, PartialEq)]

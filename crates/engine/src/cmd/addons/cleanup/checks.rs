@@ -4,10 +4,10 @@
 use std::collections::{HashMap, HashSet};
 
 use craft_geom::{PathData, Point, Rect};
-use vectorcraft_color::BlendMode;
-use vectorcraft_doc::appearance::AppearanceItem;
-use vectorcraft_doc::{Appearance, Document, Knockout, Node, NodeExtras, NodeId, NodeKind, Selection, SymbolBoxes};
-use vectorcraft_pathops::addons as po;
+use snipevector_color::BlendMode;
+use snipevector_doc::appearance::AppearanceItem;
+use snipevector_doc::{Appearance, Document, Knockout, Node, NodeExtras, NodeId, NodeKind, Selection, SymbolBoxes};
+use snipevector_pathops::addons as po;
 
 use super::super::super::edit::outermost;
 use super::super::super::layer::{empty_artboards, remove_artboards};

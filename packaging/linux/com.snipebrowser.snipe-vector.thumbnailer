@@ -1,0 +1,4 @@
+[Thumbnailer Entry]
+TryExec=snipevector-cli
+Exec=snipevector-cli thumbnail --size %s %i %o
+MimeType=application/x-snipevector;application/x-vectorcraft;application/x-snipevector-template;

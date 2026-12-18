@@ -12,9 +12,9 @@ use std::sync::Arc;
 
 use craft_geom::{Rect, shapes};
 use serde_json::{Value, json};
-use vectorcraft_color::Paint;
-use vectorcraft_color::swatch::REGISTRATION;
-use vectorcraft_doc::{Appearance, Document, Node, NodeId, NodeKind};
+use snipevector_color::Paint;
+use snipevector_color::swatch::REGISTRATION;
+use snipevector_doc::{Appearance, Document, Node, NodeId, NodeKind};
 
 use super::super::super::edit::selected_roots;
 use super::super::super::object::choice;

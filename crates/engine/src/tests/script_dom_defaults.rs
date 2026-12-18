@@ -1,8 +1,8 @@
 //! The script object model's document defaults for new art and `scaleFactor`.
 
 use serde_json::{Value, json};
-use vectorcraft_color::{Color, Paint};
-use vectorcraft_doc::LineCap;
+use snipevector_color::{Color, Paint};
+use snipevector_doc::LineCap;
 
 use crate::*;
 

@@ -6,7 +6,7 @@
 
 use craft_geom::{FillRule, PathData, Point, Rect, SubPath, shapes};
 use kurbo::{BezPath, Shape as _};
-use vectorcraft_pathops::{PathfinderOp, Shape, pathfinder};
+use snipevector_pathops::{PathfinderOp, Shape, pathfinder};
 
 fn shapes_of(n: usize, seed: u64) -> Vec<Shape> {
     let mut r = seed | 1;

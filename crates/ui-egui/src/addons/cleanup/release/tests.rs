@@ -1,15 +1,15 @@
 use serde_json::json;
-use vectorcraft_doc::{NodeId, NodeKind};
-use vectorcraft_engine::Session;
+use snipevector_doc::{NodeId, NodeKind};
+use snipevector_engine::Session;
 
-use crate::VectorcraftApp;
+use crate::SnipeVectorApp;
 use crate::addons::dialogs::tests as host;
 use crate::tests::panel_harness::Panel as Harness;
 
 /// An app with a window and a selected group holding a rectangle and a compound path of two; the
 /// group, the rectangle and the compound path.
-fn app() -> (VectorcraftApp, NodeId, NodeId, NodeId) {
-    let mut app = crate::testing::windowed(VectorcraftApp::new(Session::new(), Default::default()));
+fn app() -> (SnipeVectorApp, NodeId, NodeId, NodeId) {
+    let mut app = crate::testing::windowed(SnipeVectorApp::new(Session::new(), Default::default()));
     app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
     let mut rect = |x| NodeId(app.run("shape.rectangle", json!({"x": x, "y": 10, "width": 20, "height": 20})).unwrap()["id"].as_u64().unwrap());
     let (a, p, q) = (rect(10), rect(50), rect(55));
@@ -21,11 +21,11 @@ fn app() -> (VectorcraftApp, NodeId, NodeId, NodeId) {
 }
 
 /// The objects directly in the first layer.
-fn top(app: &VectorcraftApp) -> Vec<NodeId> {
+fn top(app: &SnipeVectorApp) -> Vec<NodeId> {
     app.session.doc().unwrap().doc.layers[0].children().unwrap().iter().map(|n| n.id).collect()
 }
 
-fn undo_len(app: &VectorcraftApp) -> usize {
+fn undo_len(app: &SnipeVectorApp) -> usize {
     app.session.doc().unwrap().history.undo.len()
 }
 

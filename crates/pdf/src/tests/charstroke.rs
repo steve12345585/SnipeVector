@@ -1,8 +1,8 @@
 //! Strokes on type in PDF: the characters' and the object's strokes keep their join and dashes.
 
 use craft_geom::Point;
-use vectorcraft_color::{Color, Paint};
-use vectorcraft_doc::{AppearanceItem, CharStyle, Dash, Document, LineJoin, Node, NodeKind, StrokeLayer, TextObject};
+use snipevector_color::{Color, Paint};
+use snipevector_doc::{AppearanceItem, CharStyle, Dash, Document, LineJoin, Node, NodeKind, StrokeLayer, TextObject};
 
 use crate::*;
 

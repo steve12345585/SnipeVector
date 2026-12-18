@@ -2,9 +2,9 @@ use craft::automation::ControlChannel;
 use craft::automation::screenshot::{DocumentId, Finished, settle_ms};
 use craft::ui::runtime::windows::WindowHost;
 use serde_json::json;
-use vectorcraft_engine::file_access::AutomationRoots;
+use snipevector_engine::file_access::AutomationRoots;
 
-use super::{VectorcraftApp, file_access};
+use super::{SnipeVectorApp, file_access};
 use crate::control;
 use crate::services::WriteFn;
 
@@ -27,7 +27,7 @@ fn write_automation_file(
     })
 }
 
-impl VectorcraftApp {
+impl SnipeVectorApp {
     /// Once per host iteration: answers the finished captures and runs the control requests the
     /// transport queued, each inside the automation roots. The requests that wait for injected
     /// input are answered by [`Self::poll_input`].
@@ -70,7 +70,7 @@ impl VectorcraftApp {
             let roots = self.automation_roots.clone();
             self.ui.answering_control = true;
             // Guarded per request: a panic must not stop the requests behind it.
-            let answer = file_access::confine(roots.as_ref(), || vectorcraft_engine::guard::catch_panic(|| control::handle(self, ctx, &req)));
+            let answer = file_access::confine(roots.as_ref(), || snipevector_engine::guard::catch_panic(|| control::handle(self, ctx, &req)));
             self.ui.answering_control = false;
             handled += 1;
             let reply = match answer {

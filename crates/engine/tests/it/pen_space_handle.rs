@@ -2,9 +2,9 @@
 
 use craft_geom::{Anchor, AnchorKind, PathData, Point};
 use serde_json::json;
-use vectorcraft_doc::NodeId;
-use vectorcraft_engine::{Session, ViewInfo};
-use vectorcraft_tools::{Cursor, Mods, PointerEvent, PointerKind, ToolKey};
+use snipevector_doc::NodeId;
+use snipevector_engine::{Session, ViewInfo};
+use snipevector_tools::{Cursor, Mods, PointerEvent, PointerKind, ToolKey};
 
 fn view() -> ViewInfo {
     ViewInfo {
@@ -190,7 +190,7 @@ fn pen_space_type_on_path_without_space_stays_text() {
     s.execute("select.set", &json!({"ids": [id.0]})).unwrap();
     s.select_tool("directSelection", view()).unwrap();
     let text_path = |s: &Session| match &s.doc().unwrap().doc.node(id).unwrap().kind {
-        vectorcraft_doc::NodeKind::Text(text) => {
+        snipevector_doc::NodeKind::Text(text) => {
             assert_eq!(text.plain_text(), "Along");
             text.type_path().expect("the object remains type on a path")
         }

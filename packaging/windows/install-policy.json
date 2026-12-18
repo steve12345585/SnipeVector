@@ -1,38 +1,38 @@
 {
-  "id": "vectorcraft",
-  "name": "VectorCraft",
+  "id": "snipevector",
+  "name": "Snipe Vector",
   "upgradeCode": "601C6437-08AE-4645-ADCC-27F036C2EA2F",
   "sources": [
-    "vectorcraft.wxs"
+    "snipevector.wxs"
   ],
-  "icon": "assets/app-icon/vectorcraft.ico",
+  "icon": "assets/app-icon/snipevector.ico",
   "localization": [
-    "vectorcraft.en-us.wxl"
+    "snipevector.en-us.wxl"
   ],
   "extensions": [
     "UI",
     "Util"
   ],
   "payloads": [
-    "vectorcraft-cli.exe",
-    "vectorcraft.exe"
+    "snipevector-cli.exe",
+    "snipevector.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\vectorcraft.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\snipevector.exe",
       "",
-      "[#VectorcraftExe]"
+      "[#SnipeVectorExe]"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\Snipe Vector",
       "InstallDir",
       "[INSTALLFOLDER]"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\Snipe Vector",
       "DesktopShortcut",
       "#1"
     ]

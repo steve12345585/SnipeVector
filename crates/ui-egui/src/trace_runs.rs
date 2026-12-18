@@ -11,7 +11,7 @@
 //! settings changed meanwhile or File › Revert replaced the document's content: then nothing
 //! changes and the status bar says to trace it again. The
 //! control channel, MCP and scripts run the commands at once, and so does every trace on the web,
-//! in unit tests that don't set `off_the_ui_thread`, and with `VECTORCRAFT_SYNC_OPEN` set
+//! in unit tests that don't set `off_the_ui_thread`, and with `SNIPEVECTOR_SYNC_OPEN` set
 //! ([`available`]).
 
 use std::sync::Arc;
@@ -19,12 +19,12 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{Receiver, TryRecvError, channel};
 
 use serde_json::{Value, json};
-use vectorcraft_doc::NodeId;
-use vectorcraft_doc::cancel::CancelToken;
-use vectorcraft_engine::EngineError;
-use vectorcraft_engine::cmd::{TraceRun, Traced};
+use snipevector_doc::NodeId;
+use snipevector_doc::cancel::CancelToken;
+use snipevector_engine::EngineError;
+use snipevector_engine::cmd::{TraceRun, Traced};
 
-use crate::{VectorcraftApp, export_progress};
+use crate::{SnipeVectorApp, export_progress};
 
 /// What the status bar and the progress window say.
 const LABEL: &str = "Tracing the image";
@@ -36,7 +36,7 @@ type Done = (TraceRun, Result<Traced, String>);
 pub struct Running {
     /// [`crate::export_progress::now`] when it started: the progress window's delay counts from it.
     pub(crate) started: f64,
-    /// The document it traces in ([`vectorcraft_engine::DocState::uid`]) and the object.
+    /// The document it traces in ([`snipevector_engine::DocState::uid`]) and the object.
     doc: u64,
     target: NodeId,
     /// Its Cancel.
@@ -85,14 +85,14 @@ pub(crate) fn traced_with_notes(n: usize, first: &str) -> String {
 
 /// Does `app` trace off the UI thread? Where documents open off it ([`crate::opening::available`]),
 /// and in the unit tests that set `off_the_ui_thread`.
-pub fn available(app: &VectorcraftApp) -> bool {
+pub fn available(app: &SnipeVectorApp) -> bool {
     app.trace_runs.off_the_ui_thread || crate::opening::available()
 }
 
 /// Traces with `command` (`imageTrace.make` or `imageTrace.makeAndExpand`) and its params `p` on a
 /// thread of its own → `{background: true, status}`; `from_panel` when the Image Trace panel asks.
 /// Where no thread can run it, at once (the command's result).
-pub fn start(app: &mut VectorcraftApp, command: &str, p: Value, from_panel: bool) -> Result<Value, String> {
+pub fn start(app: &mut SnipeVectorApp, command: &str, p: Value, from_panel: bool) -> Result<Value, String> {
     if !available(app) {
         return app.run(command, p);
     }
@@ -110,7 +110,7 @@ pub fn start(app: &mut VectorcraftApp, command: &str, p: Value, from_panel: bool
     let steps = Arc::new([AtomicU64::new(0), AtomicU64::new(0)]);
     let counts = Arc::clone(&steps);
     std::thread::Builder::new()
-        .name("vectorcraft-trace".into())
+        .name("snipevector-trace".into())
         .spawn(move || {
             let [done_now, total_now] = &*counts;
             let report = |done: u64, total: u64| {
@@ -118,7 +118,7 @@ pub fn start(app: &mut VectorcraftApp, command: &str, p: Value, from_panel: bool
                 total_now.store(total, Ordering::Relaxed);
                 !stop.is_cancelled()
             };
-            let traced = vectorcraft_engine::guard::catch_panic(|| run.run(&report))
+            let traced = snipevector_engine::guard::catch_panic(|| run.run(&report))
                 .map_err(|msg| format!("internal error: {msg} (please report this bug)"))
                 .and_then(|r| r.map_err(|e| e.to_string()));
             // The app may have quit meanwhile: nothing to hand it to.
@@ -139,7 +139,7 @@ pub fn start(app: &mut VectorcraftApp, command: &str, p: Value, from_panel: bool
 /// Applies the traces that are done (each frame), in the order they were started. Not while a
 /// dialog is open (its OK acts on the active document, which a trace's result changes), nor while
 /// an interaction is open or a tool drags with the pointer button held, as [`crate::placing::poll`].
-pub fn poll(app: &mut VectorcraftApp) {
+pub fn poll(app: &mut SnipeVectorApp) {
     if app.asking_dialog_open() || app.session.in_interaction() || (app.session.tool_busy() && app.session.pointer_held()) {
         return;
     }
@@ -159,7 +159,7 @@ pub fn poll(app: &mut VectorcraftApp) {
 
 /// Waits for each trace running to end and leaves what it handed back for [`poll`] to apply.
 #[cfg(test)]
-pub(crate) fn wait_until_done(app: &mut VectorcraftApp) {
+pub(crate) fn wait_until_done(app: &mut SnipeVectorApp) {
     for r in &mut app.trace_runs.running {
         let (tx, done) = channel();
         if let Ok(handed) = r.done.recv() {
@@ -172,7 +172,7 @@ pub(crate) fn wait_until_done(app: &mut VectorcraftApp) {
 /// Waits for each trace running to end, in the order they were started, and applies it as
 /// [`poll`] does once it is done.
 #[cfg(test)]
-pub(crate) fn finish_all(app: &mut VectorcraftApp) {
+pub(crate) fn finish_all(app: &mut SnipeVectorApp) {
     while let Some(r) = app.trace_runs.running.first() {
         let done = r.done.recv().ok();
         land(app, 0, done);
@@ -180,7 +180,7 @@ pub(crate) fn finish_all(app: &mut VectorcraftApp) {
 }
 
 /// Takes trace `i`, which has ended with `done`, off the list and applies it.
-fn land(app: &mut VectorcraftApp, i: usize, done: Option<Done>) {
+fn land(app: &mut SnipeVectorApp, i: usize, done: Option<Done>) {
     let r = app.trace_runs.running.remove(i);
     // The status bar no longer says it is tracing.
     if app.ui.status == format!("{}…", crate::i18n::msg(LABEL)) {
@@ -192,7 +192,7 @@ fn land(app: &mut VectorcraftApp, i: usize, done: Option<Done>) {
 /// Applies trace `r`'s result in its document, which becomes the active one again, as its command
 /// would while the object, its image and the settings are as they were and the document was not
 /// reverted; else why it has none, in the status bar.
-fn finish(app: &mut VectorcraftApp, r: Running, done: Option<Done>) {
+fn finish(app: &mut SnipeVectorApp, r: Running, done: Option<Done>) {
     // Cancel changes nothing, even when the trace ended just before it.
     if r.token.is_cancelled() {
         if !r.superseded {
@@ -234,7 +234,7 @@ fn finish(app: &mut VectorcraftApp, r: Running, done: Option<Done>) {
 
 /// The progress window's Cancel (also Esc): every trace running stops at its next colour and
 /// changes nothing → `{cancelled: n}`.
-pub fn cancel_all(app: &mut VectorcraftApp) -> Value {
+pub fn cancel_all(app: &mut SnipeVectorApp) -> Value {
     let mut n = 0;
     for r in app.trace_runs.running.iter().filter(|r| !r.token.is_cancelled()) {
         r.token.cancel();
@@ -245,7 +245,7 @@ pub fn cancel_all(app: &mut VectorcraftApp) -> Value {
 
 /// The progress window's Continue in Background: the traces go on, shown in the status bar only
 /// → `{hidden: n}`.
-pub fn hide_all(app: &mut VectorcraftApp) -> Value {
+pub fn hide_all(app: &mut SnipeVectorApp) -> Value {
     let mut n = 0;
     for r in app.trace_runs.running.iter_mut().filter(|r| r.shown()) {
         r.hidden = true;
@@ -255,18 +255,18 @@ pub fn hide_all(app: &mut VectorcraftApp) -> Value {
 }
 
 /// Is a trace running that hasn't been cancelled?
-pub fn any_running(app: &VectorcraftApp) -> bool {
+pub fn any_running(app: &SnipeVectorApp) -> bool {
     app.trace_runs.running.iter().any(|r| !r.token.is_cancelled())
 }
 
 /// Is a trace running that the progress window shows?
-pub fn any_shown(app: &VectorcraftApp) -> bool {
+pub fn any_shown(app: &SnipeVectorApp) -> bool {
     app.trace_runs.running.iter().any(Running::shown)
 }
 
 /// The progress window of the first trace it shows; `export_progress::show` decides when it
 /// shows and runs the command of the button pressed.
-pub(crate) fn shown(app: &VectorcraftApp) -> Option<export_progress::Shown> {
+pub(crate) fn shown(app: &SnipeVectorApp) -> Option<export_progress::Shown> {
     let first = app.trace_runs.running.iter().find(|r| r.shown())?;
     let fraction = first.fraction();
     let step = if fraction.is_some() { tl!("Tracing the colors…") } else { tl!("Preparing the image…") };

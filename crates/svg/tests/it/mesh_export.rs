@@ -4,11 +4,11 @@
 
 use craft_geom::{Rect, shapes};
 use craft_svg::tree::draw::resvg;
-use vectorcraft_color::Color;
-use vectorcraft_doc::live::{GradientMesh, MeshAppearance};
-use vectorcraft_doc::{Document, Node, NodeKind};
-use vectorcraft_svg::{ExportOptions, export};
-use vectorcraft_testkit::raster::{Image, channel_diff, render_artboard};
+use snipevector_color::Color;
+use snipevector_doc::live::{GradientMesh, MeshAppearance};
+use snipevector_doc::{Document, Node, NodeKind};
+use snipevector_svg::{ExportOptions, export};
+use snipevector_testkit::raster::{Image, channel_diff, render_artboard};
 
 /// A 200 × 200 pt document with a `rows` × `cols` mesh over (20, 20)–(180, 180), each point
 /// coloured by `color(row, col)`.

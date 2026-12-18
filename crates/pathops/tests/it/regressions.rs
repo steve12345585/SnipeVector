@@ -3,7 +3,7 @@
 
 use craft_geom::{Anchor, FillRule, PathData, SubPath};
 use kurbo::{BezPath, Shape as _};
-use vectorcraft_pathops::*;
+use snipevector_pathops::*;
 
 const NZ: FillRule = FillRule::NonZero;
 

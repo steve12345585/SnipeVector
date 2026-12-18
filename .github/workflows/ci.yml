@@ -27,7 +27,7 @@ jobs:
   gate:
     if: github.event.action != 'labeled' || github.event.label.name == 'full-ci'
     # Tracks @main so suite-wide CI fixes reach every app without a PR in each repository.
-    uses: storytold/craft-common-actions/.github/workflows/gate.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/gate.yml@main
     with:
       # Same craft-fonts commit as release.yml.
       craft-fonts-ref: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c
@@ -44,12 +44,12 @@ jobs:
       # The workspace crates also build without line tables. A panic still names its file and line.
       dev-debug: "0"
       # The `build (<os>)` job builds every shard's tests with one cargo command, which compiles
-      # vectorcraft-engine's and vectorcraft-ui-egui's library test harnesses one at a time and
+      # snipevector-engine's and snipevector-ui-egui's library test harnesses one at a time and
       # alone (xtask/src/rustc_lock.rs), and writes one nextest archive per shard with that shard's
       # test binaries (`cargo xtask ci archive`), then runs the doctests and the tests
       # built without the bundled fonts (`cargo xtask ci after-archive`), whose second build of the
       # workspace crates the build job's cache entry keeps. Five test legs download their own archive and
-      # run it without building: shards 1 and 2 each run half of vectorcraft-ui-egui's tests, and
+      # run it without building: shards 1 and 2 each run half of snipevector-ui-egui's tests, and
       # shards 3 to 5 the tests of their own crates (xtask/src/shards.rs). The `lint (<os>)` leg
       # runs the other `cargo xtask ci` steps beside them, with a dependency cache of its own.
       # `gate (<os>)` passes when the build and every test leg that ran passed; `lint (<os>)` is a
@@ -67,10 +67,10 @@ jobs:
       # shard's crates, as xtask/src/shards.rs › GROUPS does.
       select-tests: true
       shard-members: |
-        vectorcraft-ui-egui
-        vectorcraft-ui-egui
-        vectorcraft-engine
-        vectorcraft vectorcraft-web vectorcraft-cli vectorcraft-mcp xtask vectorcraft-eps vectorcraft-render vectorcraft-three-d
+        snipevector-ui-egui
+        snipevector-ui-egui
+        snipevector-engine
+        snipevector snipevector-web snipevector-cli snipevector-mcp xtask snipevector-eps snipevector-render snipevector-three-d
         (rest)
       # The dependency cache also keeps the compiled workspace crates and their library and binary
       # test executables (not the integration tests' executables), so a pull request's build

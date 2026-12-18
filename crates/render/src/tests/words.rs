@@ -5,9 +5,9 @@
 use std::cell::Cell;
 
 use craft_geom::shapes;
-use vectorcraft_color::{BlendMode as Blend, Color, Paint};
-use vectorcraft_doc::pattern::pattern_paint;
-use vectorcraft_doc::{Appearance, ColorMode, Node, PatternDef};
+use snipevector_color::{BlendMode as Blend, Color, Paint};
+use snipevector_doc::pattern::pattern_paint;
+use snipevector_doc::{Appearance, ColorMode, Node, PatternDef};
 
 use crate::group::FINISHED;
 use crate::*;

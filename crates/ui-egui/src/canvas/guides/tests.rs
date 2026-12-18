@@ -2,10 +2,10 @@ use super::*;
 use crate::canvas::grid::{document_grid, grid_look, pixel_grid};
 use craft::ui::canvas_controls::GridLine;
 use serde_json::json;
-use vectorcraft_engine::Session;
+use snipevector_engine::Session;
 
-fn app() -> VectorcraftApp {
-    let mut app = VectorcraftApp::new(Session::new(), Default::default());
+fn app() -> SnipeVectorApp {
+    let mut app = SnipeVectorApp::new(Session::new(), Default::default());
     app.session.execute("file.new", &json!({"width": 400, "height": 300})).unwrap();
     app.ui.view.guides = true;
     app.ui.view.grid = true;
@@ -19,7 +19,7 @@ fn tokens() -> Tokens {
     tokens.expect("the pass ran")
 }
 
-fn shown_of(app: &VectorcraftApp) -> Option<Shown> {
+fn shown_of(app: &SnipeVectorApp) -> Option<Shown> {
     shown(app, app.session.active().unwrap(), &tokens())
 }
 

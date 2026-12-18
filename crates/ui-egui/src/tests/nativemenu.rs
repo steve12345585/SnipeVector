@@ -8,17 +8,17 @@ use std::rc::Rc;
 use craft::menu::{Backend, Chord, Dispatch, Event as MenuEvent, Item, MenuBar, MenuRole, NativeMenu, Node, mac_layout};
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, vec2};
 use serde_json::json;
-use vectorcraft_engine::Session;
-use vectorcraft_engine::cmd::prefscmds::PREF_CATEGORIES;
+use snipevector_engine::Session;
+use snipevector_engine::cmd::prefscmds::PREF_CATEGORIES;
 
-use crate::{VectorcraftApp, menus};
+use crate::{SnipeVectorApp, menus};
 
 /// A new app, after the installed fonts' scan it starts has ended: until then Type › Font lists
 /// only the loaded fonts (#5483), and a scan that ends part way through a test adds items between
 /// two reads of the menus.
-fn app(doc: bool) -> VectorcraftApp {
-    let mut app = VectorcraftApp::new(Session::new(), Default::default());
-    vectorcraft_text::FontDb::global().family_list();
+fn app(doc: bool) -> SnipeVectorApp {
+    let mut app = SnipeVectorApp::new(Session::new(), Default::default());
+    snipevector_text::FontDb::global().family_list();
     if doc {
         app.run("file.new", json!({"width": 400, "height": 300})).unwrap();
         app.run("shape.rectangle", json!({"x": 20, "y": 20, "width": 37, "height": 40})).unwrap();
@@ -148,7 +148,7 @@ impl Fake {
 /// The app with the fake native menu (or none), driven a whole frame at a time like the desktop
 /// app.
 struct Mac {
-    app: VectorcraftApp,
+    app: SnipeVectorApp,
     fake: Fake,
     ctx: egui::Context,
     time: f64,
@@ -253,7 +253,7 @@ fn click(at: Pos2, pressed: bool) -> Event {
 /// alongside can bump them (a font it adds, the installed fonts' scan ending), and the app then
 /// reads the menus again, so every step whose menu reads a test counts runs inside `drag`.
 fn undisturbed<R>(drag: impl Fn(&mut Mac) -> R) -> (Mac, R) {
-    let fonts = vectorcraft_text::FontDb::global();
+    let fonts = snipevector_text::FontDb::global();
     let generations = || (crate::menus::plugin_revision(), fonts.generation(), fonts.installed_fonts_ready());
     for _ in 0..20 {
         let mut m = Mac::new(true);
@@ -390,8 +390,8 @@ fn applying_a_dialog_preview_reads_the_menus() {
 /// next frame read them again, with no click or key, so Type › Font lists them.
 #[test]
 fn fonts_that_load_read_the_menus_again() {
-    use vectorcraft_text::test_fonts as t;
-    let db = vectorcraft_text::FontDb::global();
+    use snipevector_text::test_fonts as t;
+    let db = snipevector_text::FontDb::global();
     // A test font no other test loaded yet, so adding it changes the fonts.
     let fonts = [t::vertical_font(true), t::two_axis_font(), t::variable_font()];
     let mut m = Mac::new(true);
@@ -410,7 +410,7 @@ fn the_font_menu_preview_reads_the_menus_when_it_ends() {
     use crate::font_menu::{apply_preview, end_previews};
     let owner = egui::Id::unique("font-menu-preview-test");
     // The app reads the menus after each step as at the end of a frame.
-    let read = |m: &mut Mac, step: &dyn Fn(&mut VectorcraftApp)| {
+    let read = |m: &mut Mac, step: &dyn Fn(&mut SnipeVectorApp)| {
         let synced = m.fake.synced();
         step(&mut m.app);
         menus::native::sync(&mut m.app, &m.ctx);
@@ -420,7 +420,7 @@ fn the_font_menu_preview_reads_the_menus_when_it_ends() {
         m.app.run("select.none", json!({})).unwrap();
         m.app.run("text.create", json!({"x": 50, "y": 50, "text": "Hi"})).unwrap();
         m.frame(vec![]);
-        let shows = |font: &'static str| move |app: &mut VectorcraftApp| apply_preview(app, owner, Preview::Shows(font.into()), None);
+        let shows = |font: &'static str| move |app: &mut SnipeVectorApp| apply_preview(app, owner, Preview::Shows(font.into()), None);
         assert_eq!(read(m, &shows("Source Serif 4")), 1, "the menus were read as the preview began");
         let between = read(m, &shows("Source Sans 3")) + read(m, &shows("Inter"));
         let ended = read(m, &|app| end_previews(app, &[owner]));
@@ -437,8 +437,8 @@ fn the_font_menu_preview_reads_the_menus_when_it_ends() {
 /// the release the key equivalent makes is what tells the paste. Each press pastes once.
 #[test]
 fn a_key_equivalent_paste_pastes_a_picture_from_another_app() {
-    use vectorcraft_doc::NodeKind;
-    use vectorcraft_engine::cmd::clipboard::PNG;
+    use snipevector_doc::NodeKind;
+    use snipevector_engine::cmd::clipboard::PNG;
     let (mut app, board) = super::sysclip::app();
     super::sysclip::copy_elsewhere(&board, vec![(PNG, super::sysclip::blue_png())]);
     let fake = Fake::default();
@@ -466,7 +466,7 @@ fn a_native_undo_and_redo_key_equivalent_each_change_the_canvas_once() {
     let mut m = Mac::new(true);
     m.ctx.options_mut(|o| o.max_passes = std::num::NonZeroUsize::MIN);
     let id = m.app.run("shape.rectangle", json!({"x": 200, "y": 150, "width": 20, "height": 20})).unwrap()["id"].as_u64().unwrap();
-    let id = vectorcraft_doc::NodeId(id);
+    let id = snipevector_doc::NodeId(id);
     m.frame(vec![]);
     for (chord, shift, present) in [("Cmd+Z", false, false), ("Cmd+Shift+Z", true, true)] {
         let mut modifiers = if crate::keymap::platform().is_mac() { Modifiers::MAC_CMD } else { Modifiers::CTRL };

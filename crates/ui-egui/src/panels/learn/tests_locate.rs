@@ -3,26 +3,26 @@
 
 use craft::ui::runtime::keys::{self, Intent};
 use serde_json::json;
-use vectorcraft_engine::Session;
+use snipevector_engine::Session;
 
 use super::locate::{Home, LIFETIME, Target, take_reveal, tidy, wanted};
-use crate::VectorcraftApp;
+use crate::SnipeVectorApp;
 use crate::toolbar::{self, Owner};
 
-fn app() -> VectorcraftApp {
-    VectorcraftApp::new(Session::new(), Default::default())
+fn app() -> SnipeVectorApp {
+    SnipeVectorApp::new(Session::new(), Default::default())
 }
 
 fn ctx() -> egui::Context {
     crate::testing::ui_context()
 }
 
-fn locate(app: &mut VectorcraftApp, tool: &str) -> serde_json::Value {
+fn locate(app: &mut SnipeVectorApp, tool: &str) -> serde_json::Value {
     app.run("learn.locateTool", json!({"tool": tool})).unwrap()
 }
 
 /// One pass at `time`, then `tidy`.
-fn pass(app: &mut VectorcraftApp, ctx: &egui::Context, time: f64, events: Vec<egui::Event>) {
+fn pass(app: &mut SnipeVectorApp, ctx: &egui::Context, time: f64, events: Vec<egui::Event>) {
     ctx.run_ui(egui::RawInput { time: Some(time), events, ..Default::default() }, |ui| tidy(app, ui.ctx())).textures_delta.clear();
 }
 

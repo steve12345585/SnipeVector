@@ -19,10 +19,10 @@ use std::sync::Arc;
 use craft_geom::{FillRule, PathData, Point, Rect, SubPath, shapes};
 use kurbo::BezPath;
 use serde_json::{Value, json};
-use vectorcraft_doc::intertwine::tier_at;
-use vectorcraft_doc::{AppearanceItem, Document, Node, NodeId, NodeKind};
-use vectorcraft_effects as effects;
-use vectorcraft_pathops as po;
+use snipevector_doc::intertwine::tier_at;
+use snipevector_doc::{AppearanceItem, Document, Node, NodeId, NodeKind};
+use snipevector_effects as effects;
+use snipevector_pathops as po;
 
 use crate::{Action, Cursor, Mods, Overlay, PointerEvent, PointerKind, Tool, ToolContext, ToolKey};
 
@@ -379,7 +379,7 @@ pub fn create(id: &str) -> Option<Box<dyn Tool>> {
 
 #[cfg(test)]
 mod tests {
-    use vectorcraft_doc::{Appearance, NodeId};
+    use snipevector_doc::{Appearance, NodeId};
 
     use super::*;
 

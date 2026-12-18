@@ -3,8 +3,8 @@
 //! space, placed by the transform and filled.
 
 use craft_geom::{Affine, FillRule, Rect, shapes};
-use vectorcraft_color::{Color, Gradient, GradientKind, GradientPaint, GradientStop, Paint};
-use vectorcraft_doc::{Appearance, CharStyle, Dash, LineJoin, Node, NodeId, StrokeAlign};
+use snipevector_color::{Color, Gradient, GradientKind, GradientPaint, GradientStop, Paint};
+use snipevector_doc::{Appearance, CharStyle, Dash, LineJoin, Node, NodeId, StrokeAlign};
 
 use crate::*;
 
@@ -31,7 +31,7 @@ fn square() -> Node {
 }
 
 fn area(n: &Node) -> f64 {
-    vectorcraft_pathops::area(n.path_data().unwrap(), FillRule::NonZero).abs()
+    snipevector_pathops::area(n.path_data().unwrap(), FillRule::NonZero).abs()
 }
 
 fn near(a: Rect, b: Rect) -> bool {

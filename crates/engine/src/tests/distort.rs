@@ -2,8 +2,8 @@
 
 use craft_geom::{PathData, Point, Rect, Shape};
 use serde_json::{Value, json};
-use vectorcraft_tools::distort::perspective::{PerspectiveGrid, Plane};
-use vectorcraft_tools::{Mods, PointerEvent, PointerKind, ToolKey};
+use snipevector_tools::distort::perspective::{PerspectiveGrid, Plane};
+use snipevector_tools::{Mods, PointerEvent, PointerKind, ToolKey};
 
 use crate::*;
 

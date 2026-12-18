@@ -8,13 +8,13 @@
 
 use craft_geom::{BezPath, Point};
 use serde_json::{Value, json};
-use vectorcraft_doc::{NodeId, NodeKind};
-use vectorcraft_pathops::addons::pathtools::{Follow, MergePlan, MergePreview, ends_at, merge_preview, stretches_at};
+use snipevector_doc::{NodeId, NodeKind};
+use snipevector_pathops::addons::pathtools::{Follow, MergePlan, MergePreview, ends_at, merge_preview, stretches_at};
 
 use crate::builder::HIGHLIGHT_RED;
 use crate::{Action, Cursor, Mods, Overlay, PointerEvent, PointerKind, Tool, ToolContext, ToolKey};
 
-pub use vectorcraft_pathops::addons::pathtools::{COINCIDENCE, MAX_COINCIDENCE};
+pub use snipevector_pathops::addons::pathtools::{COINCIDENCE, MAX_COINCIDENCE};
 
 /// The tool's id.
 pub const ID: &str = "sharedEdge";
@@ -231,7 +231,7 @@ mod tests {
     use super::*;
     use crate::testutil::*;
     use craft_geom::{PathData, SubPath};
-    use vectorcraft_doc::{Appearance, Document, Node, Selection};
+    use snipevector_doc::{Appearance, Document, Node, Selection};
 
     /// A lower and an upper square sharing the edge x = 100 from y = 0 to y = 100; `gap` pushes the
     /// upper one right. → (the document, the lower one, the upper one).

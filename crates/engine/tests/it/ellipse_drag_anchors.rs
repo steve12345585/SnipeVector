@@ -2,9 +2,9 @@
 
 use craft_geom::{AnchorKind, Rect};
 use serde_json::{Value, json};
-use vectorcraft_doc::{LiveShape, Node, NodeId};
-use vectorcraft_engine::{Session, ViewInfo};
-use vectorcraft_tools::{Mods, PointerEvent, PointerKind, ToolKey};
+use snipevector_doc::{LiveShape, Node, NodeId};
+use snipevector_engine::{Session, ViewInfo};
+use snipevector_tools::{Mods, PointerEvent, PointerKind, ToolKey};
 
 fn run(s: &mut Session, command: &str, params: Value) -> Value {
     s.execute(command, &params).unwrap()

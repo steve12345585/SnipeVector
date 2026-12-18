@@ -69,7 +69,7 @@ commands:
                   show where test corpora live; --download fetches PngSuite into corpus/pngsuite,
                   --affinity the pinned public Affinity documents into corpus/affinity, --scripts
                   the pinned public scripts of xtask/script-corpus.txt into corpus/scripts
-  bundle          build dist/VectorCraft.app (macOS) with assets/app-icon/vectorcraft.icns
+  bundle          build dist/Snipe Vector.app (macOS) with assets/app-icon/snipevector.icns
   ico <out.ico> <png>...
                   pack PNGs into a Windows .ico (used by packaging/icons.sh)
   scripts --pass-rate [--report <path>]
@@ -78,7 +78,7 @@ commands:
                   file); script failures never fail it, and without the corpus it skips
   stats [--exact] count tests and lines per crate (--exact: ask the test harness via `-- --list`)
   test262         fetch the pinned ECMAScript conformance suite into corpus/test262 (sha256
-                  verified), parse its ES5 subset with vectorcraft-js and run the ES5 language
+                  verified), parse its ES5 subset with snipevector-js and run the ES5 language
                   and built-in tests its interpreter supports and the String, Number, RegExp
                   and Date built-ins tests, printing the counts; then fetch json2.js into
                   corpus/json2 (sha256 verified) and run it
@@ -169,20 +169,20 @@ fn run(mut cmd: Command, what: &str) -> Result<(), String> {
     if status.success() { Ok(()) } else { Err(format!("{what}: exited with {status}")) }
 }
 
-/// `vectorcraft-ui-egui` and `vectorcraft-mcp` without their default features leave
-/// vectorcraft-text's bundled fonts out: no crate they depend on turns them on (docs/development.md
+/// `snipevector-ui-egui` and `snipevector-mcp` without their default features leave
+/// snipevector-text's bundled fonts out: no crate they depend on turns them on (docs/development.md
 /// › Leaving out the bundled fonts). The same tree with the default features must show them, so a
 /// change in cargo tree's output can't make the check pass by finding nothing.
 fn libraries_without_bundled_fonts() -> Result<(), String> {
-    ["vectorcraft-ui-egui", "vectorcraft-mcp"].into_iter().try_for_each(without_bundled_fonts)
+    ["snipevector-ui-egui", "snipevector-mcp"].into_iter().try_for_each(without_bundled_fonts)
 }
 
-/// `package` shows vectorcraft-text's `bundled-fonts` in its feature tree with its default features
+/// `package` shows snipevector-text's `bundled-fonts` in its feature tree with its default features
 /// and nowhere without them, for any target.
 fn without_bundled_fonts(package: &str) -> Result<(), String> {
-    const FEATURE: &str = "vectorcraft-text feature \"bundled-fonts\"";
+    const FEATURE: &str = "snipevector-text feature \"bundled-fonts\"";
     let tree = |defaults: bool| -> Result<String, String> {
-        let mut args = vec!["tree", "-p", package, "--target", "all", "-e", "features,normal", "-i", "vectorcraft-text"];
+        let mut args = vec!["tree", "-p", package, "--target", "all", "-e", "features,normal", "-i", "snipevector-text"];
         if !defaults {
             args.insert(3, "--no-default-features");
         }
@@ -411,7 +411,7 @@ fn gate_number(what: &str, key: &str) -> Result<usize, String> {
 
 /// `cargo xtask ci shard`: shard `GATE_SHARD` of `GATE_SHARDS` (1-based, as the shared gate
 /// workflow sets them). A shard runs the tests of its crates, and the i18n report where it tests
-/// vectorcraft-ui-egui; a part of a split runs its share of the tests, and only part 1 the report.
+/// snipevector-ui-egui; a part of a split runs its share of the tests, and only part 1 the report.
 ///
 /// With `NEXTEST_ARCHIVE_FILE` set (the gate's shard legs), it runs the tests of that archive,
 /// which `ci archive` built for this shard after the shard checks, and leaves the doctests to
@@ -429,7 +429,7 @@ fn cmd_ci_shard() -> Result<(), String> {
     eprintln!("ci shard {shard}/{count}: the tests of {}{share}", shards::describe(&runs));
     let first = part.is_none_or(|p| p.is_first());
     let report =
-        runs.iter().find(|r| r.targets == shards::Targets::All && r.crates.iter().any(|m| m.name == "vectorcraft-ui-egui")).filter(|_| first);
+        runs.iter().find(|r| r.targets == shards::Targets::All && r.crates.iter().any(|m| m.name == "snipevector-ui-egui")).filter(|_| first);
     let mut steps: Vec<Step> = Vec::new();
     if let Some(file) = archive {
         let tests = file.clone();
@@ -474,7 +474,7 @@ fn cmd_ci_shard() -> Result<(), String> {
 /// archive is a copy of part 1's.
 ///
 /// The build runs its compiles through [`rustc_lock`], so the library test harnesses of
-/// vectorcraft-engine and vectorcraft-ui-egui (about 13 and 10 GiB of memory each to compile)
+/// snipevector-engine and snipevector-ui-egui (about 13 and 10 GiB of memory each to compile)
 /// each compile alone, and the build fits in the 16 GB hosted runner.
 ///
 /// In a leg that saves the cache, the build records its units in `CRAFT_CACHE_UNITS`
@@ -655,23 +655,23 @@ fn ci_steps() -> Vec<Step> {
                 libraries_without_bundled_fonts()?;
                 // The panels without their interface faces lint clean.
                 let mut c = cargo();
-                c.args(["clippy", "-p", "vectorcraft-ui-egui", "--no-default-features", "--all-targets", "--", "-D", "warnings"]);
-                run(c, "cargo clippy -p vectorcraft-ui-egui --no-default-features --all-targets -- -D warnings")
+                c.args(["clippy", "-p", "snipevector-ui-egui", "--no-default-features", "--all-targets", "--", "-D", "warnings"]);
+                run(c, "cargo clippy -p snipevector-ui-egui --no-default-features --all-targets -- -D warnings")
             }),
         ),
         (
             "no-bundled-fonts-tests",
             Box::new(|| {
-                // vectorcraft-text as such an embedder builds it, and the panels without their
+                // snipevector-text as such an embedder builds it, and the panels without their
                 // interface faces still bind every family they draw in. In a leg that saves the
                 // cache the builds record their units (xtask/src/cache_units.rs), so the entry
                 // keeps the workspace crates built without the fonts.
                 let mut c = cargo();
-                c.args(["test", "-p", "vectorcraft-text", "--no-default-features", "--test", "without_bundled_fonts"]);
-                cache_units::run(c, "cargo test -p vectorcraft-text --no-default-features --test without_bundled_fonts")?;
+                c.args(["test", "-p", "snipevector-text", "--no-default-features", "--test", "without_bundled_fonts"]);
+                cache_units::run(c, "cargo test -p snipevector-text --no-default-features --test without_bundled_fonts")?;
                 let mut c = cargo();
-                c.args(["test", "-p", "vectorcraft-ui-egui", "--no-default-features", "--test", "install_fonts"]);
-                cache_units::run(c, "cargo test -p vectorcraft-ui-egui --no-default-features --test install_fonts")
+                c.args(["test", "-p", "snipevector-ui-egui", "--no-default-features", "--test", "install_fonts"]);
+                cache_units::run(c, "cargo test -p snipevector-ui-egui --no-default-features --test install_fonts")
             }),
         ),
         ("pdf-deps", Box::new(|| pdf_deps::run(&root()))),
@@ -717,7 +717,7 @@ Tests that use a corpus skip cleanly when it is absent.
                      verified: the JavaScript parser's and interpreter's ES5 subsets. Fetch and run:
                      cargo xtask test262
   corpus/json2/      json2.js, the public-domain JSON polyfill, at a pinned commit, sha256 verified:
-                     compared with vectorcraft-js's JSON. Fetch and run: cargo xtask test262
+                     compared with snipevector-js's JSON. Fetch and run: cargo xtask test262
   corpus/scripts/    public scripts from MIT and Apache-2.0 repositories at pinned commits, each
                      with its repository's license file, sha256 verified (xtask/script-corpus.txt):
                      the script host's headless pass rate. Fetch: cargo xtask corpus --scripts;
@@ -735,12 +735,12 @@ Tests that use a corpus skip cleanly when it is absent.
 /// The interface shows them in English, so a gap never fails it; only a scan that finds nothing does.
 fn cmd_i18n_report() -> Result<(), String> {
     let mut c = cargo();
-    c.args(["test", "-p", "vectorcraft-ui-egui", "--lib", "--", "i18n::tests::untranslated_report", "--exact", "--nocapture"]);
-    run(c, "cargo test -p vectorcraft-ui-egui --lib -- i18n::tests::untranslated_report --exact --nocapture")
+    c.args(["test", "-p", "snipevector-ui-egui", "--lib", "--", "i18n::tests::untranslated_report", "--exact", "--nocapture"]);
+    run(c, "cargo test -p snipevector-ui-egui --lib -- i18n::tests::untranslated_report --exact --nocapture")
 }
 
 /// [`cmd_i18n_report`] in `ci`, selecting the packages and targets the test stage did so it
-/// reuses that build: with `-p vectorcraft-ui-egui --lib` alone cargo resolves features
+/// reuses that build: with `-p snipevector-ui-egui --lib` alone cargo resolves features
 /// differently and recompiled for about 3.5 minutes. Every other test binary runs with no test
 /// matching the filter.
 fn cmd_ci_i18n_report() -> Result<(), String> {
@@ -755,7 +755,7 @@ fn i18n_report_packages(select: &[String], shown: &str) -> Result<(), String> {
 }
 
 /// [`cmd_ci_i18n_report`] from the nextest archive `file` of a `ci shard` that tests
-/// vectorcraft-ui-egui.
+/// snipevector-ui-egui.
 fn i18n_report_archive(file: &Path) -> Result<(), String> {
     let mut c = cargo();
     c.args(["nextest", "run", "--archive-file"]).arg(file).arg("--workspace-remap").arg(root());

@@ -1,6 +1,6 @@
 //! The geometry of a trap (Pathfinder › Trap): the thin strip where one colour is spread into the
 //! area of an adjoining colour, so a slight misregistration on press leaves no paper gap between
-//! them. See `vectorcraft_effects::trap` for which colour spreads and how the strip is painted.
+//! them. See `snipevector_effects::trap` for which colour spreads and how the strip is painted.
 
 use craft_geom::{FillRule, PathData};
 use kurbo::Affine;

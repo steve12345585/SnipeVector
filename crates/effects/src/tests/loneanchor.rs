@@ -4,8 +4,8 @@
 
 use std::sync::Arc;
 
-use vectorcraft_color::{Color, Paint};
-use vectorcraft_doc::{Appearance, Document, Node, NodeId, NodeKind, Symbol};
+use snipevector_color::{Color, Paint};
+use snipevector_doc::{Appearance, Document, Node, NodeId, NodeKind, Symbol};
 
 use super::*;
 

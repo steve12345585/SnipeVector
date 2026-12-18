@@ -3,7 +3,7 @@
 
 use craft_geom::kurbo::Shape;
 use serde_json::{Value, json};
-use vectorcraft_doc::{LiveShape, NodeId, NodeKind};
+use snipevector_doc::{LiveShape, NodeId, NodeKind};
 
 use crate::Session;
 

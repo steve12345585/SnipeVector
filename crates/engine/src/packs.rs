@@ -1,5 +1,5 @@
 //! Language packs (#4936, RFC-0011): the spelling dictionary, hyphenation patterns and licence
-//! texts of a language other than English, published by storytold/craft-i18n and installed into the
+//! texts of a language other than English, published by steve12345585/Snipe-i18n and installed into the
 //! Craft apps' shared font store (craft-libs `craft-font-store`, item kind `language-pack`), where
 //! craft-proof reads them (`craft_proof::packs`). A pack installed by another Craft app is used
 //! here too, since the apps share the store.
@@ -108,7 +108,7 @@ pub fn backend() -> Option<Arc<dyn Backend>> {
 }
 
 /// Use the Craft apps' shared font store for packs, as an agent's store (it can't turn downloads
-/// on): the desktop app and `vectorcraft-cli` call it at startup. Without a per-user folder there
+/// on): the desktop app and `snipevector-cli` call it at startup. Without a per-user folder there
 /// are no packs.
 pub fn use_font_store() {
     let env = craft_font_catalog::FontEnv::from_process();
@@ -447,7 +447,7 @@ fn pack_candidates(tag: &str) -> Vec<String> {
 /// packs), pinned by the sha256 of its `index.json`. The font store reads
 /// `CRAFT_LANGUAGE_PACK_INDEX` itself, to try packs from a test index (testing only).
 pub const PACK_INDEX: craft_font_store::PackIndexPin = craft_font_store::PackIndexPin {
-    url: "https://github.com/storytold/craft-i18n/releases/download/language-packs-2/index.json",
+    url: "https://github.com/steve12345585/Snipe-i18n/releases/download/language-packs-2/index.json",
     sha256: "b35c7aef0591177f18233b551da16035dcd615549ff874e169ffd19f16fea74b",
 };
 

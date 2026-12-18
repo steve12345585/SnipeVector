@@ -1,5 +1,5 @@
 # Release pipeline: every push to `release` builds signed installers for every platform and
-# creates or updates the draft GitHub Release "VectorCraft v<version>". See docs/releasing.md.
+# creates or updates the draft GitHub Release "Snipe Vector v<version>". See docs/releasing.md.
 name: Release
 
 on:
@@ -29,7 +29,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: storytold/craft-common-actions/.github/workflows/refresh-contributors.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/refresh-contributors.yml@main
 
   release:
     needs: credits
@@ -37,11 +37,11 @@ jobs:
       contents: write
       packages: write
     # Intentionally tracked at @main (not SHA-pinned) so org-wide CI improvements, security fixes, and build optimizations propagate without PR churn across all craftapp repos.
-    uses: storytold/craft-common-actions/.github/workflows/release.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/release.yml@main
     with:
       dry-run: ${{ github.event_name == 'schedule' }}
-      app-name: vectorcraft
-      app-title: VectorCraft
+      app-name: snipevector
+      app-title: Snipe Vector
       macos-runner: macos-15
       macos-split-build: true
       craft-fonts-ref: 16bbfc3d451fad51971ca3f2a28c1e69e279b67c

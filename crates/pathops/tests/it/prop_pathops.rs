@@ -5,9 +5,9 @@ use crate::common;
 
 use craft_geom::{FillRule, PathData, Point, Rect};
 use proptest::prelude::*;
-use vectorcraft_pathops::*;
-use vectorcraft_testkit::geom::{directed_hausdorff, grid, hausdorff, polygon_area, rel_close};
-use vectorcraft_testkit::strategies::{
+use snipevector_pathops::*;
+use snipevector_testkit::geom::{directed_hausdorff, grid, hausdorff, polygon_area, rel_close};
+use snipevector_testkit::strategies::{
     arb_closed_shape, arb_convex_polygon, arb_ellipse, arb_rect, arb_smooth_curve, arb_star_polygon, polygon_path,
 };
 

@@ -8,9 +8,9 @@
 
 use craft_geom::{PathData, Point, SubPath};
 use serde_json::{Value, json};
-use vectorcraft_doc::Dash;
-use vectorcraft_pathops::addons::pathtools::{self as tools, AnchorSpacing, CloseMode, ExtendMode, SMOOTH_RATIO, SegmentKind};
-use vectorcraft_pathops::addons::{PT_PER_TOLERANCE, retract_tiny_handles, simplify_keep_shape};
+use snipevector_doc::Dash;
+use snipevector_pathops::addons::pathtools::{self as tools, AnchorSpacing, CloseMode, ExtendMode, SMOOTH_RATIO, SegmentKind};
+use snipevector_pathops::addons::{PT_PER_TOLERANCE, retract_tiny_handles, simplify_keep_shape};
 
 use crate::catalog::{EffectInfo, Lengths};
 use crate::stroke;

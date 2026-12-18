@@ -2,7 +2,7 @@
 
 use craft_geom::{FillRule, PathData, Rect};
 use serde_json::{Value, json};
-use vectorcraft_doc::NodeKind;
+use snipevector_doc::NodeKind;
 
 use crate::*;
 
@@ -46,7 +46,7 @@ fn geometry(s: &Session, id: NodeId) -> (PathData, FillRule) {
 
 fn area(s: &Session, id: NodeId) -> f64 {
     let (p, r) = geometry(s, id);
-    vectorcraft_pathops::area(&p, r)
+    snipevector_pathops::area(&p, r)
 }
 
 fn bounds(s: &Session, id: NodeId) -> Rect {
@@ -239,7 +239,7 @@ fn cut_commands_need_paths() {
 }
 
 mod tools {
-    use vectorcraft_tools::{Mods, PointerEvent, PointerKind, ToolKey};
+    use snipevector_tools::{Mods, PointerEvent, PointerKind, ToolKey};
 
     use super::*;
     use crate::tooling::ViewInfo;

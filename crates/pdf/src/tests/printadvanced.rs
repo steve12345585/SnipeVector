@@ -6,9 +6,9 @@ use std::sync::Arc;
 use craft::pdf::syntax::Pdf;
 use craft_geom::{Rect, shapes};
 use serde_json::{Value, json};
-use vectorcraft_color::cms::{self, Cms, ColorSettings, DEVICE_CMYK, GENERIC_CMYK, Intent};
-use vectorcraft_color::{Color, Paint};
-use vectorcraft_doc::{Appearance, Document, Node};
+use snipevector_color::cms::{self, Cms, ColorSettings, DEVICE_CMYK, GENERIC_CMYK, Intent};
+use snipevector_color::{Color, Paint};
+use snipevector_doc::{Appearance, Document, Node};
 
 use crate::*;
 

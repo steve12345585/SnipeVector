@@ -2,9 +2,9 @@
 
 use craft_geom::{AnchorKind, Point};
 use serde_json::json;
-use vectorcraft_doc::{Node, NodeId, NodeKind};
-use vectorcraft_engine::{Session, ViewInfo};
-use vectorcraft_tools::{Cursor, Mods, PointerEvent, PointerKind};
+use snipevector_doc::{Node, NodeId, NodeKind};
+use snipevector_engine::{Session, ViewInfo};
+use snipevector_tools::{Cursor, Mods, PointerEvent, PointerKind};
 
 fn session() -> Session {
     let mut s = Session::new();

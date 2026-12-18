@@ -7,8 +7,8 @@ use std::collections::{HashMap, HashSet};
 
 use craft_geom::kurbo::{Line, PathSeg};
 use craft_geom::{PathData, Point, Rect, SubPath, hit};
-use vectorcraft_doc::{Document, NodeId, NodeKind};
-use vectorcraft_pathops::addons::pathtools as pt;
+use snipevector_doc::{Document, NodeId, NodeKind};
+use snipevector_pathops::addons::pathtools as pt;
 
 /// What picks the stretches to remove.
 #[derive(Clone, Debug, PartialEq)]
@@ -341,7 +341,7 @@ pub fn plan_joined(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use vectorcraft_doc::{Appearance, Node};
+    use snipevector_doc::{Appearance, Node};
 
     fn row(y: f64, segments: usize) -> PathData {
         PathData::single(SubPath::polyline(&(0..=segments).map(|i| Point::new(i as f64 * 0.01, y)).collect::<Vec<_>>(), false))

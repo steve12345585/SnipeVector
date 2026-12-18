@@ -40,8 +40,8 @@
 use craft_geom::{BezPath, ParamCurve, Point};
 use kurbo::{CubicBez, ParamCurveNearest, Shape};
 use serde_json::{Value, json};
-use vectorcraft_doc::{Document, NodeId};
-use vectorcraft_pathops::addons::pathtools::{SegmentCircle, circles_of_radius, circles_through};
+use snipevector_doc::{Document, NodeId};
+use snipevector_pathops::addons::pathtools::{SegmentCircle, circles_of_radius, circles_through};
 
 use crate::{Action, Cursor, Mods, Overlay, PointerEvent, PointerKind, Tool, ToolContext, ToolKey};
 
@@ -810,7 +810,7 @@ mod tests {
     use super::*;
     use crate::testutil::*;
     use craft_geom::{PathData, SubPath};
-    use vectorcraft_doc::{Appearance, Document, MAX_COORD, Node, Selection};
+    use snipevector_doc::{Appearance, Document, MAX_COORD, Node, Selection};
 
     /// Two open lines, (100, 100)–(300, 100) and (100, 140)–(300, 140), and an L from (100, 300)
     /// over to (300, 300) and down to (300, 400).

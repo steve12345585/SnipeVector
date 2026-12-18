@@ -4,9 +4,9 @@ on:
     paths:
       - "Cargo.toml"
       - "Cargo.lock"
-      - "apps/vectorcraft/Cargo.toml"
-      - "apps/vectorcraft/src/printing.rs"
-      - "apps/vectorcraft/src/printing/**"
+      - "apps/snipevector/Cargo.toml"
+      - "apps/snipevector/src/printing.rs"
+      - "apps/snipevector/src/printing/**"
       - "crates/ui-egui/Cargo.toml"
       - "crates/ui-egui/src/print.rs"
       - "crates/ui-egui/src/tests/printps.rs"
@@ -17,9 +17,9 @@ on:
     paths:
       - "Cargo.toml"
       - "Cargo.lock"
-      - "apps/vectorcraft/Cargo.toml"
-      - "apps/vectorcraft/src/printing.rs"
-      - "apps/vectorcraft/src/printing/**"
+      - "apps/snipevector/Cargo.toml"
+      - "apps/snipevector/src/printing.rs"
+      - "apps/snipevector/src/printing/**"
       - "crates/ui-egui/Cargo.toml"
       - "crates/ui-egui/src/print.rs"
       - "crates/ui-egui/src/tests/printps.rs"
@@ -39,7 +39,7 @@ jobs:
   # manual runs on main save the cache; pull requests restore it and never save one.
   windows:
     # Tracks @main so suite-wide CI fixes reach every app without a PR in each repository.
-    uses: storytold/craft-common-actions/.github/workflows/gate.yml@main
+    uses: steve12345585/snipe-common-actions/.github/workflows/gate.yml@main
     with:
       os: '["windows-2022"]'
       # A run that finds no cache builds everything cold, which took 76 to 126 minutes.
@@ -54,12 +54,12 @@ jobs:
       targets: ""
       # Both test runs select the same two packages, so Cargo resolves features once and the
       # second run reuses the first run's dependencies. The first runs every test of the app
-      # (`--bin vectorcraft --test it`), the second the UI crate's `tests::printps` tests. A filter
+      # (`--bin snipevector --test it`), the second the UI crate's `tests::printps` tests. A filter
       # that matches nothing still passes, so the printps run fails unless some test ran.
       command: |
         set -o pipefail
-        cargo clippy --locked -p vectorcraft --all-targets -- -D warnings
-        cargo test --locked -p vectorcraft -p vectorcraft-ui-egui --bin vectorcraft --test it
+        cargo clippy --locked -p snipevector --all-targets -- -D warnings
+        cargo test --locked -p snipevector -p snipevector-ui-egui --bin snipevector --test it
         log="$RUNNER_TEMP/printps.log"
-        cargo test --locked -p vectorcraft -p vectorcraft-ui-egui --lib -- tests::printps | tee "$log"
+        cargo test --locked -p snipevector -p snipevector-ui-egui --lib -- tests::printps | tee "$log"
         grep -Eq 'test result: ok\. [1-9][0-9]* passed' "$log" || { echo "::error::tests::printps matched no tests"; exit 1; }
