@@ -7,7 +7,7 @@ blocked dependency. Delete sections as they are resolved.
 
 ## Deleted (POTATO-approved)
 
-The 8 `docs/brand/artcraft-*` files (ArtCraft trademark marks) were removed via
+The 8 `docs/brand/artcraft-*` files (Snipe trademark marks) were removed via
 `git rm` after the Snipe replacements were placed. Recoverable from git history
 if ever needed for provenance. `docs/brand/` now holds only
 `LICENSE-brand.txt`, `snipe-vector-icon.png`, `snipe-vector-wordmark.png`.

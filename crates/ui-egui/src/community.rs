@@ -26,12 +26,13 @@ pub fn discord_button(app: &mut SnipeVectorApp, ui: &mut Ui) {
 
 /// The website, app page and GitHub links as (English label, URL), in that order: the one source
 /// About and Home list them from.
-pub fn link_urls(app: &mut SnipeVectorApp) -> [(&'static str, String); 3] {
+pub fn link_urls(app: &mut SnipeVectorApp) -> [(&'static str, String); 4] {
     let l = app.session.execute("help.links", &serde_json::json!({})).unwrap_or_default();
     let url = |k: &str| l[k].as_str().unwrap_or("").to_string();
     [
         (tl!("Snipe Vector website"), url("website")),
         (tl!("Snipe Vector on the web"), url("appPage")),
+        (tl!("Support forums"), url("forum")),
         (tl!("Source code on GitHub"), url("github")),
     ]
 }
@@ -59,7 +60,7 @@ mod tests {
         let mut app = SnipeVectorApp::new(snipevector_engine::Session::new(), Default::default());
         let ctx = crate::testing::ui_context();
         let mut opened = vec![];
-        for id in ["help.discord", "help.website", "help.appPage", "help.github"] {
+        for id in ["help.discord", "help.forum", "help.website", "help.appPage", "help.github"] {
             crate::menus::invoke(&mut app, id, serde_json::json!({}));
             opened.extend(opened_in_frame(&mut app, &ctx));
         }
@@ -67,6 +68,7 @@ mod tests {
             opened,
             [
                 "https://discord.gg/vs3eh5YhX",
+                "https://snipesearch.proboards.com/board/11/snipevector",
                 "https://github.com/steve12345585/SnipeVector",
                 "https://github.com/steve12345585/SnipeVector",
                 "https://github.com/steve12345585/SnipeVector"

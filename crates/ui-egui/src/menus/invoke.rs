@@ -125,7 +125,7 @@ pub fn invoke(app: &mut SnipeVectorApp, id: &str, p: Value) {
         return;
     }
     // Help links: the command returns the URL; a menu click opens it (agents just get the URL).
-    if matches!(id, "help.discord" | "help.website" | "help.appPage" | "help.github") {
+    if matches!(id, "help.discord" | "help.forum" | "help.website" | "help.appPage" | "help.github") {
         app.open_link(id);
         return;
     }

@@ -849,6 +849,7 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                 c("Search Commands…", "help.commandPalette"),
                 Sep,
                 c("Join Our Discord", "help.discord"),
+                c("Support Forums", "help.forum"),
                 c("Snipe Website", "help.website"),
                 c("Snipe Vector on the Web", "help.appPage"),
                 c("Snipe Vector on GitHub", "help.github"),
@@ -947,6 +948,7 @@ fn app_menu() -> Vec<Node> {
     vec![
         c("About Snipe Vector", "help.about").role(ItemRole::About).platforms(mac),
         c("Join Our Discord", "help.discord").platforms(mac),
+        c("Support Forums", "help.forum").platforms(mac),
         sub("Settings", settings).role(ItemRole::Settings).platforms(mac),
         sub("Language", language).role(ItemRole::Language).platforms(mac),
         sub("Appearance", appearance).role(ItemRole::Appearance).platforms(mac),

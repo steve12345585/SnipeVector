@@ -361,7 +361,7 @@ And **Snipe Hub**, the launcher and update channel for the suite.
 
 Snipe Vector is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
 Copyright (c) 2026 Snipe Group Limited and the Snipe Vector contributors. Based on VectorCraft,
-Copyright (c) 2026 ArtCraft Team and the VectorCraft contributors. Required notices are in [NOTICE](NOTICE).
+Copyright (c) 2026 Snipe team and the VectorCraft contributors. Required notices are in [NOTICE](NOTICE).
 
 Bundled fonts, icons, images and other assets keep their own open licenses; each one is listed
 with its author, source and license in [ASSETS.md](ASSETS.md). Release builds also embed the
