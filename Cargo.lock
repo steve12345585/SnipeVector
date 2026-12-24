@@ -1540,7 +1540,7 @@ name = "craft-dwg"
 version = "0.1.0"
 source = "git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48#58ec84fbcff4e92afb72cd27483ea1526528db48"
 dependencies = [
- "acadrust 0.6.9 (git+https://github.com/steve12345585/snipe-acadrust?rev=468b9d8e317755209020d5d3f2f1c8a76210c47f)",
+ "acadrust",
  "craft-dxf",
  "log",
 ]
@@ -2146,7 +2146,7 @@ source = "git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb
 dependencies = [
  "fax",
  "hayro-ccitt",
- "hayro-jbig2 0.3.0 (git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48)",
+ "hayro-jbig2",
  "thiserror 2.0.21",
 ]
 
@@ -3906,6 +3906,7 @@ name = "hayro-jbig2"
 version = "0.3.0"
 source = "git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48#58ec84fbcff4e92afb72cd27483ea1526528db48"
 dependencies = [
+ "fearless_simd",
  "hayro-ccitt",
 ]
 
@@ -3930,7 +3931,7 @@ source = "git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb
 dependencies = [
  "flate2",
  "hayro-ccitt",
- "hayro-jbig2 0.3.0 (git+https://github.com/steve12345585/snipe-libs?rev=58ec84fbcff4e92afb72cd27483ea1526528db48)",
+ "hayro-jbig2",
  "hayro-jpeg2000",
  "memchr",
  "rustc-hash 2.1.3",
@@ -7552,7 +7553,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "arboard",
  "block2 0.6.2",
@@ -7597,7 +7598,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-affinity"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-affinity",
  "craft-image-codecs",
@@ -7607,14 +7608,14 @@ dependencies = [
 
 [[package]]
 name = "snipevector-apischema"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "snipevector-brush"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "kurbo 0.13.1",
@@ -7626,9 +7627,9 @@ dependencies = [
 
 [[package]]
 name = "snipevector-cad"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
- "acadrust 0.6.9 (git+https://github.com/steve12345585/snipe-acadrust?rev=468b9d8e317755209020d5d3f2f1c8a76210c47f)",
+ "acadrust",
  "craft-docpath",
  "craft-dwg",
  "craft-dxf",
@@ -7649,7 +7650,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-cli"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft",
  "craft-dwg",
@@ -7674,7 +7675,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-color"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-cms",
  "craft-color-ui",
@@ -7690,7 +7691,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-cut"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "craft-plotter",
@@ -7707,7 +7708,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-doc"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "chrono",
  "craft-geom",
@@ -7731,7 +7732,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-effects"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "craft-image-codecs",
@@ -7753,7 +7754,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-engine"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "apple-native-keyring-store",
  "cfb",
@@ -7828,7 +7829,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-eps"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-eps",
  "craft-geom",
@@ -7860,7 +7861,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-format"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "craft-gzip",
@@ -7878,7 +7879,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-js"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "chrono",
  "craft-xml",
@@ -7889,7 +7890,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-mcp"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft",
  "craft-geom",
@@ -7910,7 +7911,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-metafile"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "craft-image-codecs",
@@ -7927,7 +7928,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-pathops"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "kurbo 0.13.1",
@@ -7939,7 +7940,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-pdf"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "aes 0.8.4",
  "chrono",
@@ -7976,7 +7977,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-plugin-worker"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "js-sys",
  "snipevector-plugins",
@@ -7986,7 +7987,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-plugins"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "craft-image-codecs",
@@ -8009,7 +8010,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-render"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "bytemuck",
  "craft-geom",
@@ -8041,7 +8042,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-scriptcheck"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "proptest",
  "unicode-properties",
@@ -8049,7 +8050,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-svg"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-docpath",
  "craft-geom",
@@ -8082,7 +8083,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-testkit"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "craft-image-codecs",
@@ -8101,7 +8102,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-text"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft",
  "craft-font-store",
@@ -8128,7 +8129,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-three-d"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "craft-pbr",
@@ -8138,7 +8139,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-thumbnail-handler"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "png 0.18.1",
  "windows",
@@ -8147,7 +8148,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-tools"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "craft-image-codecs",
@@ -8165,7 +8166,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-trace"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-geom",
  "craft-image-codecs",
@@ -8178,7 +8179,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-ui-egui"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "brotli 9.1.3",
  "brotli-decompressor 6.3.2",
@@ -8222,7 +8223,7 @@ dependencies = [
 
 [[package]]
 name = "snipevector-web"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft",
  "craft-web-api",
@@ -10246,7 +10247,7 @@ checksum = "9440ea3e5aeabb0ac63af70daf835274065238cdd0cec83418f417eae38bacee"
 
 [[package]]
 name = "xtask"
-version = "0.25.6"
+version = "0.25.8"
 dependencies = [
  "craft-fonts-build",
  "serde_json",
@@ -10595,4 +10596,3 @@ dependencies = [
  "syn 3.0.9",
  "winnow",
 ]
-

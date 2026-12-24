@@ -12,6 +12,15 @@
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.snipebrowser.snipe-vector.png")),
     accent: Some([0xe8, 0x57, 0x3f]),
+    id: "snipevector",
+    name: "Snipe Vector",
+    tagline: "Vector illustration",
+    repo: "steve12345585/SnipeVector",
+    former_ids: &["vectorcraft"],
+    former_names: &["VectorCraft"],
+    developer: "Snipe Group Limited",
+    bundle_id_override: Some("com.snipebrowser.snipe-vector"),
+
     ..craft::update::suite::VECTORCRAFT
 };
 
